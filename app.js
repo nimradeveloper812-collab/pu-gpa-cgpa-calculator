@@ -395,11 +395,11 @@ function renderActiveSemesterSubjects() {
 
     card.innerHTML = `
       <div class="subject-top">
-        <input type="text" class="subject-name-input" placeholder="Subject ${courseIdx + 1} (optional)">
-        <select class="select-credits" aria-label="Credit hours">
+        <input type="text" class="subject-name-input" placeholder="Subject ${courseIdx + 1} (optional)" aria-label="Subject ${courseIdx + 1} name">
+        <select class="select-credits" aria-label="Subject ${courseIdx + 1} credit hours">
           ${[1, 2, 3, 4, 5, 6].map(ch => `<option value="${ch}" ${course.credits === ch ? 'selected' : ''}>${ch} CH</option>`).join('')}
         </select>
-        <button class="btn-remove-course" title="Remove subject" aria-label="Remove subject">
+        <button class="btn-remove-course" title="Remove subject" aria-label="Remove Subject ${courseIdx + 1}">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -407,7 +407,7 @@ function renderActiveSemesterSubjects() {
         <div class="subject-entry-area">
           ${course.mode === 'marks' ? `
             <div class="marks-input-wrap">
-              <input type="number" inputmode="decimal" step="0.1" min="0" max="100" class="input-marks" placeholder="Marks 0–100">
+              <input type="number" inputmode="decimal" step="0.1" min="0" max="100" class="input-marks" placeholder="Marks 0–100" aria-label="Subject ${courseIdx + 1} marks">
               <button type="button" class="btn-open-comp" title="Mid / Sessional / Final Calculator" aria-label="Open marks breakdown calculator">
                 <i class="fa-solid fa-calculator"></i>
               </button>
@@ -688,7 +688,21 @@ function setActiveTab(semNum) {
   updateAllCalculations();
 }
 
-function switchView(viewId) {
+const VIEW_HASH_MAP = {
+  '#gpa': 'viewCalculator',
+  '#semesters': 'viewSemesters',
+  '#quick-cgpa': 'viewQuick',
+  '#rules': 'viewRules'
+};
+
+const VIEW_TO_HASH = {
+  viewCalculator: '#gpa',
+  viewSemesters: '#semesters',
+  viewQuick: '#quick-cgpa',
+  viewRules: '#rules'
+};
+
+function switchView(viewId, updateHash = true) {
   appState.activeView = viewId;
 
   document.querySelectorAll('.app-view').forEach(view => {
@@ -702,6 +716,13 @@ function switchView(viewId) {
     nav.classList.toggle('active', isSelected);
     nav.setAttribute('aria-selected', isSelected ? 'true' : 'false');
   });
+
+  if (updateHash && window.history && typeof window.history.replaceState === 'function') {
+    const nextHash = VIEW_TO_HASH[viewId] || '#gpa';
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash);
+    }
+  }
 
   updateTopbarScrollState();
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1090,6 +1111,15 @@ function initApp() {
   renderActiveSemesterSubjects();
   updateAllCalculations();
   attachEventListeners();
+
+  const initialView = VIEW_HASH_MAP[window.location.hash];
+  if (initialView) {
+    switchView(initialView, false);
+  }
+  window.addEventListener('hashchange', () => {
+    const targetView = VIEW_HASH_MAP[window.location.hash];
+    if (targetView) switchView(targetView, false);
+  });
 }
 
 document.addEventListener('DOMContentLoaded', initApp);

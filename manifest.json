@@ -1,0 +1,25 @@
+{
+  "name": "University of the Punjab Gujranwala Campus GPA & CGPA Calculator",
+  "short_name": "PU GPA App",
+  "description": "Calculate semester GPA, overall CGPA, OPM%, and academic standing for University of the Punjab, Gujranwala Campus.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fa",
+  "theme_color": "#08284d",
+  "icons": [
+    {
+      "src": "pu_logo.png",
+      "sizes": "436x448",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

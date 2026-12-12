@@ -1,4 +1,4 @@
-# Robots.txt for Punjab University (PU) GPA & CGPA Calculator
+# Robots.txt for University of the Punjab, Gujranwala Campus - GPA & CGPA Calculator
 User-agent: *
 Allow: /
 
