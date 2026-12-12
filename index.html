@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>GPA &amp; CGPA Calculator | Semester Grade Tool</title>
-  <meta name="description" content="Calculate your semester GPA and overall CGPA instantly with automatic ceiling rounding, grading scale table, and academic standing status.">
-  <meta name="keywords" content="GPA calculator, CGPA calculator, semester GPA, marks to GPA, grading scale, CGPA formula, target CGPA">
-  <meta name="author" content="GPA &amp; CGPA Calculator">
+  <title>University of the Punjab Gujranwala Campus | GPA &amp; CGPA Calculator</title>
+  <meta name="description" content="GPA &amp; CGPA Calculator for University of the Punjab, Gujranwala Campus. Calculate semester GPA, overall CGPA, OPM, and academic standing instantly.">
+  <meta name="keywords" content="University of the Punjab Gujranwala Campus GPA calculator, PUGC CGPA calculator, Punjab University GPA calculator, semester GPA, CGPA formula">
+  <meta name="author" content="NimraDev (nimradev.site)">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#08284d">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,26 +18,24 @@
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="GPA &amp; CGPA Calculator | Semester Grade Tool">
-  <meta property="og:description" content="Calculate your semester GPA and cumulative CGPA instantly with automatic ceiling rounding and grading scale criteria.">
+  <meta property="og:title" content="University of the Punjab Gujranwala Campus | GPA &amp; CGPA Calculator">
+  <meta property="og:description" content="Calculate your semester GPA and cumulative CGPA instantly for University of the Punjab, Gujranwala Campus.">
   <meta property="og:url" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/">
-  <meta property="og:site_name" content="GPA &amp; CGPA Calculator">
-  <meta property="og:image" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/logo.svg">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="GPA &amp; CGPA Calculator Graduation Cap Logo">
+  <meta property="og:site_name" content="PU Gujranwala Campus GPA &amp; CGPA Calculator">
+  <meta property="og:image" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/pu_logo.png">
+  <meta property="og:image:alt" content="University of the Punjab Emblem">
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="GPA &amp; CGPA Calculator">
+  <meta name="twitter:title" content="University of the Punjab Gujranwala Campus | GPA &amp; CGPA Calculator">
   <meta name="twitter:description" content="Calculate your semester GPA and cumulative CGPA instantly with automatic ceiling rounding.">
-  <meta name="twitter:image" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/logo.svg">
+  <meta name="twitter:image" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/pu_logo.png">
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="icon" type="image/png" href="pu_logo.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -46,12 +44,12 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "GPA & CGPA Calculator",
+    "name": "University of the Punjab Gujranwala Campus GPA & CGPA Calculator",
     "url": "https://punjab-university-gpa-cgpa-calculator.nimradev.site/",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires HTML5 and JavaScript",
-    "description": "Accurate semester GPA and cumulative CGPA calculator with 4.00 grading scale, ceiling rounding rules, and academic standing guidelines.",
+    "description": "Semester GPA and cumulative CGPA calculator for University of the Punjab, Gujranwala Campus with 4.00 grading scale, ceiling rounding, and academic standing guidelines.",
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "4.9",
@@ -66,13 +64,15 @@
     },
     "author": {
       "@type": "Organization",
-      "name": "NimraDev Labs",
-      "url": "https://nimradev.site/"
+      "name": "NimraDev",
+      "url": "https://nimradev.site/",
+      "email": "nimra.developer.8122005@gmail.com"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "NimraDev Labs",
-      "url": "https://nimradev.site/"
+      "name": "NimraDev",
+      "url": "https://nimradev.site/",
+      "email": "nimra.developer.8122005@gmail.com"
     }
   }
   </script>
@@ -191,10 +191,13 @@
     <!-- Sticky Mobile App Top Bar -->
     <header class="app-topbar">
       <div class="topbar-brand">
-        <img src="logo.svg" alt="GPA Calculator Logo" class="topbar-logo">
+        <div class="topbar-logo-wrap">
+          <img src="pu_logo.png" alt="University of the Punjab Logo" class="topbar-logo">
+        </div>
         <div class="topbar-titles">
+          <span class="topbar-uni">UNIVERSITY OF THE PUNJAB</span>
           <h1 class="topbar-title">GPA &amp; CGPA Calculator</h1>
-          <span class="topbar-subtitle" id="topbarSubtitle">4.00 Grading Scale</span>
+          <span class="topbar-subtitle" id="topbarSubtitle">Gujranwala Campus</span>
         </div>
       </div>
 
@@ -441,7 +444,7 @@
       <section class="app-view" id="viewRules" role="tabpanel" aria-labelledby="navRules" hidden>
         <div class="view-header">
           <h2 class="view-title">Grading Scale &amp; Rules</h2>
-          <p class="view-subtitle">4.00 Semester Grading System for BS &amp; ADP Programs</p>
+          <p class="view-subtitle">University of the Punjab, Gujranwala Campus &middot; BS &amp; ADP System</p>
         </div>
 
         <!-- Ceiling Rule Highlight -->
@@ -455,7 +458,7 @@
 
         <!-- Grading Table -->
         <div class="app-card">
-          <h3 class="card-heading-sm"><i class="fa-solid fa-table-list"></i> Grading Scale Table</h3>
+          <h3 class="card-heading-sm"><i class="fa-solid fa-table-list"></i> Official Grading Scale Table</h3>
           <div class="table-wrap">
             <table class="rules-table">
               <thead>
@@ -511,12 +514,36 @@
             </details>
           </div>
         </div>
-
-        <!-- Clean Credit -->
-        <footer class="rules-footer">
-          <span>A <a href="https://nimradev.site/" target="_blank" rel="noopener">NimraDev Labs</a> Project &middot; Semester GPA &amp; CGPA</span>
-        </footer>
       </section>
+
+      <!-- Professional Developer Credit & Contact Footer -->
+      <footer class="dev-footer" aria-label="Developer Credit and Contact">
+        <div class="dev-uni-row">
+          <img src="pu_logo.png" alt="University of the Punjab Emblem" class="dev-uni-crest">
+          <div>
+            <div class="dev-uni-name">UNIVERSITY OF THE PUNJAB</div>
+            <div class="dev-uni-campus">Gujranwala Campus</div>
+          </div>
+        </div>
+
+        <div class="dev-divider"></div>
+
+        <div class="dev-credit-block">
+          <span class="dev-eyebrow">Developed by</span>
+          <strong class="dev-author">NimraDev</strong>
+          <p class="dev-hire-text">Want to get a website, web app, or custom tool built? Contact us:</p>
+          <div class="dev-contact-list">
+            <a href="https://nimradev.site/" target="_blank" rel="noopener noreferrer" class="dev-contact-pill">
+              <i class="fa-solid fa-globe"></i>
+              <span>nimradev.site</span>
+            </a>
+            <a href="mailto:nimra.developer.8122005@gmail.com" class="dev-contact-pill">
+              <i class="fa-solid fa-envelope"></i>
+              <span>nimra.developer.8122005@gmail.com</span>
+            </a>
+          </div>
+        </div>
+      </footer>
 
     </main>
 

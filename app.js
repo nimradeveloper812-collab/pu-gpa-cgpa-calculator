@@ -918,11 +918,16 @@ function prepareAndTriggerPrint() {
 
   container.innerHTML = `
     <div style="font-family:Arial,sans-serif;padding:24px;max-width:850px;margin:0 auto;color:#0f172a;">
-      <h2 style="text-align:center;color:#08284d;margin:0 0 20px;font-size:16pt;border-bottom:2.5px solid #08284d;padding-bottom:10px;">
-        GPA &amp; CGPA Result Sheet
-      </h2>
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;border-bottom:2.5px solid #08284d;padding-bottom:12px;margin-bottom:20px;">
+        <img src="pu_logo.png" alt="University of the Punjab" style="width:52px;height:52px;object-fit:contain;">
+        <div style="text-align:left;">
+          <div style="font-size:13pt;font-weight:800;color:#08284d;letter-spacing:0.03em;">UNIVERSITY OF THE PUNJAB</div>
+          <div style="font-size:10.5pt;font-weight:700;color:#0082ba;">Gujranwala Campus &middot; GPA &amp; CGPA Result Sheet</div>
+        </div>
+      </div>
       ${semHtml}
-      <div style="margin-top:20px;border-top:2.5px solid #08284d;padding-top:12px;text-align:right;">
+      <div style="margin-top:20px;border-top:2.5px solid #08284d;padding-top:12px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:9pt;color:#64748b;">Developed by NimraDev (nimradev.site)</span>
         <span style="font-size:18pt;font-weight:800;color:#08284d;">CGPA: ${finalCGPA}</span>
       </div>
     </div>`;
