@@ -268,6 +268,47 @@ body {
   display: none;
 }
 
+.calculator-help {
+  margin-top: 16px;
+}
+
+.grading-guide {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.grading-guide h1 {
+  margin-top: 12px;
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  line-height: 1.2;
+}
+
+.grading-guide h2 {
+  font-size: 1.2rem;
+}
+
+.grading-guide .app-card {
+  margin-top: 16px;
+}
+
+.grading-guide p,
+.calculator-help p {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.grading-guide a,
+.calculator-help a {
+  color: #005782;
+}
+
+.grading-guide caption {
+  padding: 8px;
+  text-align: left;
+}
+
 /* ==========================================================================
    Tab 1: Unified Score Hero Card
    ========================================================================== */

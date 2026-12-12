@@ -3,10 +3,16 @@
 </p>
 
 <h1 align="center">University of the Punjab (PU)</h1>
-<h3 align="center">Official GPA & CGPA Calculator & Academic Standing Checker</h3>
+<h3 align="center">GPA &amp; CGPA Calculator for Gujranwala Campus</h3>
 
 <p align="center">
-  An academic calculator tailored specifically for students and faculty of the <strong>University of the Punjab (PU)</strong>, adhering strictly to official PU Examination Regulations, Grading System, and Promotion/Probation Policies.
+  A student calculator by NimraDev for semester GPA, cumulative CGPA, OPM and academic standing at the <strong>University of the Punjab (PU)</strong>, Gujranwala Campus.
+</p>
+
+<p align="center">
+  <a href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/">Open the GPA &amp; CGPA calculator</a>
+  ·
+  <a href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/pu-grading-scale.html">Read the grading scale and formulas</a>
 </p>
 
 <p align="center">

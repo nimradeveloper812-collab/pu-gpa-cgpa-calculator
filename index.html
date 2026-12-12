@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>PU GPA &amp; CGPA Calculator — Punjab University Gujranwala</title>
-  <meta name="description" content="Calculate your Punjab University (PU) Gujranwala Campus semester GPA, overall CGPA, OPM%, and academic standing with official ceiling rounding rules.">
-  <meta name="keywords" content="PU GPA calculator, Punjab University Gujranwala Campus GPA calculator, PUGC CGPA calculator, PU grading scale, Punjab University CGPA formula">
+  <title>Punjab University GPA &amp; CGPA Calculator | PUGC</title>
+  <meta name="description" content="Free GPA and CGPA calculator for Punjab University Gujranwala Campus. Enter course marks or grades and credit hours to calculate results for up to 8 semesters.">
   <meta name="author" content="NimraDev (nimradev.site)">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#08284d">
@@ -18,10 +17,10 @@
   <link rel="apple-touch-icon" href="pu_logo.png">
 
   <!-- Open Graph / Social Media Meta Tags -->
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="en_PK">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PU GPA &amp; CGPA Calculator — Punjab University Gujranwala Campus">
-  <meta property="og:description" content="Calculate your Punjab University (PU) Gujranwala Campus semester GPA, overall CGPA, and OPM% instantly with official grading rules.">
+  <meta property="og:title" content="Punjab University GPA &amp; CGPA Calculator | PUGC">
+  <meta property="og:description" content="Free GPA and CGPA calculator for Punjab University Gujranwala Campus. Enter course marks or grades and credit hours to calculate results for up to 8 semesters.">
   <meta property="og:url" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/">
   <meta property="og:site_name" content="PU Gujranwala Campus GPA &amp; CGPA Calculator">
   <meta property="og:image" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/pu_logo.png">
@@ -31,9 +30,8 @@
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="PU GPA &amp; CGPA Calculator — Punjab University Gujranwala">
-  <meta name="twitter:description" content="Calculate your Punjab University (PU) Gujranwala Campus semester GPA and CGPA instantly with official ceiling rounding.">
   <meta name="twitter:image" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/pu_logo.png">
+  <meta name="twitter:image:alt" content="University of the Punjab emblem">
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,14 +42,16 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Structured Data 1: WebApplication Schema (Google Policy Compliant) -->
+  <!-- Calculator and site identity -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
+    "@id": "https://punjab-university-gpa-cgpa-calculator.nimradev.site/#calculator",
     "name": "PU GPA & CGPA Calculator — University of the Punjab Gujranwala Campus",
     "alternateName": ["PUGC GPA Calculator", "Punjab University CGPA Calculator"],
     "url": "https://punjab-university-gpa-cgpa-calculator.nimradev.site/",
+    "isPartOf": { "@id": "https://punjab-university-gpa-cgpa-calculator.nimradev.site/#website" },
     "inLanguage": "en",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "All",
@@ -89,60 +89,12 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://punjab-university-gpa-cgpa-calculator.nimradev.site/#website",
     "name": "PU Gujranwala Campus GPA & CGPA Calculator",
     "url": "https://punjab-university-gpa-cgpa-calculator.nimradev.site/"
   }
   </script>
 
-  <!-- Structured Data 3: FAQPage Schema (Matches visible FAQs) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How is Semester GPA calculated at University of the Punjab?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Multiply each subject's Credit Hours by its earned Grade Points (GP), sum them up, and divide by total credit hours: GPA = ∑(CH × GP) ÷ ∑CH."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the fraction ceiling rounding rule?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Any fraction in course marks counts as 1 full mark — for example, 71.4 rounds up to 72 (Grade B, 3.00 GP) and 64.1 rounds up to 65 (Grade B-, 2.70 GP)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is CGPA calculated across multiple semesters?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "CGPA is calculated directly from all individual courses across included semesters: CGPA = ∑(Credits × GP) ÷ ∑Credits, rather than averaging semester GPAs."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What happens if I get an F or D grade?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "An F (below 50%, 0.00 GP) requires mandatory course repetition. A D (50–54%, 1.00 GP) only needs to be repeated if your overall CGPA is below 2.00."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is OPM (Obtained Percentage Marks) and minimum graduation CGPA?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "OPM is your credit-weighted average percentage across subjects: OPM = ∑(CH × Marks) ÷ ∑CH. A minimum 2.00 CGPA is required to earn a BS (4-Year) or ADP (2-Year) degree."
-        }
-      }
-    ]
-  }
-  </script>
 </head>
 <body>
   <div class="app-shell">
@@ -263,6 +215,13 @@
         <button class="btn-add-subject" id="btnAddCourse">
           <i class="fa-solid fa-plus"></i> Add Subject
         </button>
+
+        <section class="app-card calculator-help" aria-labelledby="calculator-help-title">
+          <h2 class="card-heading" id="calculator-help-title">How to calculate your PU GPA and CGPA</h2>
+          <p>Choose a semester and enter each subject’s credit hours and either its marks out of 100 or its letter grade. The calculator uses Punjab University’s 4.00 grading scale to work out your semester GPA and cumulative CGPA across the semesters you include.</p>
+          <p>Use this free student tool for up to eight semesters at Punjab University Gujranwala Campus. See the <a href="pu-grading-scale.html">PU grading scale and worked GPA and CGPA examples</a> to check the math.</p>
+        </section>
+        <noscript><p>Enable JavaScript to calculate your results, or use the <a href="pu-grading-scale.html">GPA and CGPA formulas</a> to calculate them by hand.</p></noscript>
 
       </section>
 
@@ -405,6 +364,7 @@
         <div class="view-header">
           <h2 class="view-title">Grading Scale &amp; Rules</h2>
           <p class="view-subtitle">University of the Punjab, Gujranwala Campus &middot; BS &amp; ADP System</p>
+          <p><a href="pu-grading-scale.html">Read the grading guide with worked examples</a></p>
         </div>
 
         <!-- Ceiling Rule Highlight -->
@@ -456,7 +416,7 @@
           </ul>
         </div>
 
-        <!-- Compact FAQs (Matches FAQPage Schema) -->
+        <!-- Compact FAQs -->
         <div class="app-card">
           <h3 class="card-heading-sm"><i class="fa-solid fa-circle-question"></i> Common Questions</h3>
           <div class="faq-list">
@@ -591,6 +551,6 @@
   <!-- PRINT TRANSCRIPT CONTAINER (Only visible when printing) -->
   <div class="print-transcript" id="printTranscript"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
