@@ -544,14 +544,14 @@ body {
 .subjects-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .subject-card {
   background: var(--bg-card);
   border: 1.5px solid var(--border-color);
-  border-radius: 16px;
-  padding: 11px 12px;
+  border-radius: 15px;
+  padding: 10px 11px;
   box-shadow: var(--shadow-card);
   transition: var(--transition);
 }
@@ -564,15 +564,15 @@ body {
 .subject-top {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 9px;
+  gap: 6px;
+  margin-bottom: 8px;
 }
 
 .subject-name-input {
   flex: 1;
   min-width: 0;
-  height: 34px;
-  padding: 4px 8px;
+  height: 32px;
+  padding: 3px 6px;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
@@ -586,7 +586,7 @@ body {
 .subject-name-input::placeholder {
   color: var(--text-muted);
   font-weight: 600;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
 }
 
 .subject-name-input:focus {
@@ -596,14 +596,14 @@ body {
 }
 
 .select-credits {
-  height: 34px;
-  padding: 0 10px;
+  height: 30px;
+  padding: 0 9px;
   border-radius: 999px;
   border: 1px solid var(--border-color);
   background: var(--bg-muted);
   color: var(--brand-navy);
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 800;
   cursor: pointer;
   flex-shrink: 0;
@@ -615,16 +615,16 @@ body {
 }
 
 .btn-remove-course {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
   border: none;
   background: transparent;
   color: #9fb0c2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   cursor: pointer;
   flex-shrink: 0;
   transition: var(--transition);
@@ -637,8 +637,8 @@ body {
 
 .subject-bottom {
   display: flex;
-  align-items: stretch;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
 }
 
 .subject-entry-area {
@@ -646,52 +646,22 @@ body {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-
-/* Segmented Mode Toggle: Marks | Grade */
-.mode-switch {
-  display: inline-grid;
-  grid-template-columns: 1fr 1fr;
-  align-self: flex-start;
-  background: var(--bg-muted);
-  padding: 2px;
-  border-radius: 9px;
-  gap: 2px;
-}
-
-.mode-btn {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 7px;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.mode-btn.active {
-  background: #ffffff;
-  color: var(--brand-navy);
-  box-shadow: 0 1px 3px rgba(8, 40, 77, 0.1);
+  gap: 4px;
 }
 
 .marks-input-wrap {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .input-marks {
   flex: 1;
   min-width: 0;
-  height: 44px;
-  padding: 0 12px;
+  height: 42px;
+  padding: 0 11px;
   border: 1.5px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 11px;
   background: var(--bg-app);
   font-family: inherit;
   font-size: 16px;
@@ -699,6 +669,12 @@ body {
   color: var(--brand-navy);
   font-variant-numeric: tabular-nums;
   transition: var(--transition);
+}
+
+.input-marks::placeholder {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .input-marks:focus {
@@ -709,16 +685,16 @@ body {
 }
 
 .btn-open-comp {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 40px;
+  height: 42px;
+  border-radius: 11px;
   border: 1.5px solid var(--border-color);
   background: var(--bg-app);
   color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   cursor: pointer;
   flex-shrink: 0;
   transition: var(--transition);
@@ -730,12 +706,34 @@ body {
   color: var(--brand-blue);
 }
 
-.select-grade {
-  width: 100%;
-  height: 44px;
-  padding: 0 10px;
+.btn-mode-pill {
+  height: 42px;
+  padding: 0 9px;
+  border-radius: 11px;
   border: 1.5px solid var(--border-color);
-  border-radius: 12px;
+  background: var(--bg-muted);
+  color: var(--brand-navy);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.btn-mode-pill:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+  background: var(--brand-blue-soft);
+}
+
+.select-grade {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 9px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 11px;
   background: var(--bg-app);
   font-family: inherit;
   font-size: 16px;
@@ -759,16 +757,17 @@ body {
 
 /* Right-side live Grade + GP Pill */
 .subject-result-box {
-  min-width: 84px;
-  padding: 8px 10px;
-  border-radius: 12px;
+  min-width: 72px;
+  min-height: 42px;
+  padding: 5px 8px;
+  border-radius: 11px;
   background: var(--bg-app);
   border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
   flex-shrink: 0;
   text-align: center;
 }
@@ -918,7 +917,7 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 15px;
-  padding: 12px 14px;
+  padding: 11px 13px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -927,8 +926,16 @@ body {
   transition: var(--transition);
 }
 
+.sem-overview-card.has-marks {
+  border-left: 4px solid var(--brand-blue);
+}
+
+.sem-overview-card.is-empty-sem {
+  opacity: 0.74;
+}
+
 .sem-overview-card.is-excluded {
-  opacity: 0.62;
+  opacity: 0.52;
   background: #f8fafc;
 }
 
@@ -1362,80 +1369,39 @@ body {
 }
 
 /* ==========================================================================
-   Professional Developer Credit & Contact Footer
+   Clean Developer Credit & Contact Footer
    ========================================================================== */
 .dev-footer {
-  margin-top: 22px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 18px;
-  padding: 15px 14px;
-  box-shadow: var(--shadow-card);
+  margin-top: 24px;
+  padding: 16px 6px 6px;
+  border-top: 1px solid var(--border-color);
   text-align: center;
 }
 
-.dev-uni-row {
+.dev-credit-row {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  text-align: left;
-}
-
-.dev-uni-crest {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
-  border-radius: 8px;
-  flex-shrink: 0;
-}
-
-.dev-uni-name {
-  font-size: 0.74rem;
-  font-weight: 800;
-  color: var(--brand-navy);
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-}
-
-.dev-uni-campus {
-  font-size: 0.73rem;
-  font-weight: 700;
-  color: var(--brand-blue);
-  line-height: 1.2;
-}
-
-.dev-divider {
-  height: 1px;
-  background: var(--border-color);
-  margin: 12px 0;
-}
-
-.dev-credit-block {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .dev-eyebrow {
-  font-size: 0.66rem;
-  font-weight: 800;
+  font-size: 0.68rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
 }
 
 .dev-author {
-  font-size: 0.96rem;
+  font-size: 0.88rem;
   font-weight: 800;
   color: var(--brand-navy);
 }
 
 .dev-hire-text {
-  font-size: 0.77rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
-  max-width: 320px;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .dev-contact-list {
@@ -1443,19 +1409,19 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 7px;
-  margin-top: 8px;
+  margin-top: 9px;
 }
 
 .dev-contact-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 12px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: var(--brand-blue-soft);
-  border: 1px solid var(--brand-blue-border);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   color: var(--brand-navy);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-decoration: none;
   transition: var(--transition);

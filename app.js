@@ -31,7 +31,7 @@ const GRADE_TO_GP_MAP = {
 
 const STORAGE_KEY = 'GPA_CGPA_MOBILE_V1';
 const TOTAL_SEMESTERS = 8;
-const DEFAULT_COURSES_PER_SEM = 5;
+const DEFAULT_COURSES_PER_SEM = 4;
 
 const appState = {
   activeTab: 1,
@@ -400,34 +400,34 @@ function renderActiveSemesterSubjects() {
           ${[1, 2, 3, 4, 5, 6].map(ch => `<option value="${ch}" ${course.credits === ch ? 'selected' : ''}>${ch} CH</option>`).join('')}
         </select>
         <button class="btn-remove-course" title="Remove subject" aria-label="Remove subject">
-          <i class="fa-solid fa-trash-can"></i>
+          <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
       <div class="subject-bottom">
         <div class="subject-entry-area">
-          <div class="mode-switch" role="group" aria-label="Input mode">
-            <button type="button" class="mode-btn ${course.mode === 'marks' ? 'active' : ''}" data-mode="marks">Marks</button>
-            <button type="button" class="mode-btn ${course.mode === 'grade' ? 'active' : ''}" data-mode="grade">Grade</button>
-          </div>
           ${course.mode === 'marks' ? `
             <div class="marks-input-wrap">
-              <input type="number" inputmode="decimal" step="0.1" min="0" max="100" class="input-marks" placeholder="Marks (0–100)">
-              <button type="button" class="btn-open-comp" title="Calculate from Mid, Sessional & Final" aria-label="Open marks breakdown calculator">
+              <input type="number" inputmode="decimal" step="0.1" min="0" max="100" class="input-marks" placeholder="Marks 0–100">
+              <button type="button" class="btn-open-comp" title="Mid / Sessional / Final Calculator" aria-label="Open marks breakdown calculator">
                 <i class="fa-solid fa-calculator"></i>
               </button>
+              <button type="button" class="btn-mode-pill" data-next-mode="grade" title="Switch to Grade selection">Grade</button>
             </div>
             <div class="ceiling-hint" id="ceilHint_${semIdx}_${courseIdx}" ${ev.isOverMax ? 'style="color:#c92a2a;"' : ''} ${ev.roundedFrom !== null || ev.isOverMax ? '' : 'hidden'}>
               ${ev.isOverMax ? 'Max 100 marks (capped at 100)' : (ev.roundedFrom !== null ? `Rounded: ${ev.roundedFrom} &rarr; ${ev.effectiveMarks}` : '')}
             </div>
           ` : `
-            <select class="select-grade" aria-label="Select letter grade">
-              ${gradeOptions}
-            </select>
+            <div class="marks-input-wrap">
+              <select class="select-grade" aria-label="Select letter grade">
+                ${gradeOptions}
+              </select>
+              <button type="button" class="btn-mode-pill" data-next-mode="marks" title="Switch to Marks input">Marks</button>
+            </div>
           `}
         </div>
         <div class="subject-result-box">
           <span class="grade-pill ${ev.css}" id="cellGrade_${semIdx}_${courseIdx}">${ev.hasValue ? ev.grade : '--'}</span>
-          <span class="gp-subtext" id="cellGP_${semIdx}_${courseIdx}">${ev.hasValue ? ev.gp.toFixed(2) + ' GP' : 'GP'}</span>
+          <span class="gp-subtext" id="cellGP_${semIdx}_${courseIdx}" ${ev.hasValue ? '' : 'hidden'}>${ev.hasValue ? ev.gp.toFixed(2) + ' GP' : ''}</span>
           <span class="repeat-tag ${ev.grade === 'F' ? 'is-fail' : 'is-low'}" id="cellRepeat_${semIdx}_${courseIdx}" ${ev.hasValue && (ev.grade === 'F' || ev.grade === 'D') ? '' : 'hidden'}>
             ${ev.grade === 'F' ? 'Repeat (F)' : (ev.grade === 'D' ? 'Low Pass' : '')}
           </span>
@@ -450,16 +450,15 @@ function renderActiveSemesterSubjects() {
       updateAllCalculations();
     });
 
-    card.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const nextMode = btn.dataset.mode;
-        if (course.mode === nextMode) return;
-        course.mode = nextMode;
+    const modeBtn = card.querySelector('.btn-mode-pill');
+    if (modeBtn) {
+      modeBtn.addEventListener('click', () => {
+        course.mode = modeBtn.dataset.nextMode === 'grade' ? 'grade' : 'marks';
         saveStateToStorage();
         renderActiveSemesterSubjects();
         updateAllCalculations();
       });
-    });
+    }
 
     if (course.mode === 'marks') {
       const marksInput = card.querySelector('.input-marks');
@@ -513,7 +512,8 @@ function updateSingleSubjectDisplay(semIdx, courseIdx) {
     gradeEl.className = `grade-pill ${ev.css}`;
   }
   if (gpEl) {
-    gpEl.textContent = ev.hasValue ? `${ev.gp.toFixed(2)} GP` : 'GP';
+    gpEl.hidden = !ev.hasValue;
+    gpEl.textContent = ev.hasValue ? `${ev.gp.toFixed(2)} GP` : '';
   }
   if (repeatEl) {
     if (ev.hasValue && ev.grade === 'F') {
@@ -562,7 +562,7 @@ function renderSemestersOverview(metrics) {
   metrics.perSem.forEach(({ sem, semNum, stats }, idx) => {
     const hasMarks = stats.evaluatedCourses > 0;
     const card = document.createElement('div');
-    card.className = `sem-overview-card ${!sem.included ? 'is-excluded' : ''}`;
+    card.className = `sem-overview-card ${hasMarks ? 'has-marks' : 'is-empty-sem'} ${!sem.included ? 'is-excluded' : ''}`;
 
     card.innerHTML = `
       <div class="sem-ov-info">
@@ -1073,6 +1073,16 @@ function attachEventListeners() {
     });
   });
   document.getElementById('btnCalculateTarget')?.addEventListener('click', calculateTargetGPA);
+  document.getElementById('btnResetTarget')?.addEventListener('click', () => {
+    targetFieldsTouched = false;
+    const goalEl = document.getElementById('targetGoalCGPA');
+    const upEl = document.getElementById('targetUpcomingCredits');
+    const resEl = document.getElementById('targetResultCard');
+    if (goalEl) goalEl.value = '';
+    if (upEl) upEl.value = '18';
+    if (resEl) resEl.hidden = true;
+    updateAllCalculations();
+  });
 }
 
 function initApp() {
