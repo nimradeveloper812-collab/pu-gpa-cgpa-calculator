@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Punjab University GPA Calculator | Official PU CGPA Tool</title>
-  <meta name="description" content="Calculate your Punjab University (PU) semester GPA and overall CGPA instantly. Updated with official PU grading scale, formula, &amp; marks table.">
-  <meta name="keywords" content="PU GPA calculator, Punjab University CGPA calculator, PU grading scale, PU semester GPA, PU marks to GPA, Punjab University Lahore, PU CGPA formula">
-  <meta name="author" content="PU GPA Calculator">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>GPA &amp; CGPA Calculator | Semester Grade Tool</title>
+  <meta name="description" content="Calculate your semester GPA and overall CGPA instantly with automatic ceiling rounding, grading scale table, and academic standing status.">
+  <meta name="keywords" content="GPA calculator, CGPA calculator, semester GPA, marks to GPA, grading scale, CGPA formula, target CGPA">
+  <meta name="author" content="GPA &amp; CGPA Calculator">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#08284d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/">
@@ -16,40 +18,40 @@
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PU GPA &amp; CGPA Calculator | Punjab University Grading Scale">
-  <meta property="og:description" content="Calculate your Punjab University (PU) semester GPA and cumulative CGPA instantly following official examination rules, ceiling rounding, and grading criteria.">
+  <meta property="og:title" content="GPA &amp; CGPA Calculator | Semester Grade Tool">
+  <meta property="og:description" content="Calculate your semester GPA and cumulative CGPA instantly with automatic ceiling rounding and grading scale criteria.">
   <meta property="og:url" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/">
-  <meta property="og:site_name" content="Punjab University GPA Calculator">
+  <meta property="og:site_name" content="GPA &amp; CGPA Calculator">
   <meta property="og:image" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/logo.svg">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Punjab University GPA &amp; CGPA Calculator Graduation Cap Logo">
+  <meta property="og:image:alt" content="GPA &amp; CGPA Calculator Graduation Cap Logo">
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="PU GPA &amp; CGPA Calculator | Punjab University">
-  <meta name="twitter:description" content="Calculate your Punjab University (PU) semester GPA and cumulative CGPA instantly following official examination rules.">
+  <meta name="twitter:title" content="GPA &amp; CGPA Calculator">
+  <meta name="twitter:description" content="Calculate your semester GPA and cumulative CGPA instantly with automatic ceiling rounding.">
   <meta name="twitter:image" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/logo.svg">
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Structured Data 1: WebApplication Schema with 5-Star AggregateRating -->
+  <!-- Structured Data 1: WebApplication Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Punjab University GPA & CGPA Calculator",
+    "name": "GPA & CGPA Calculator",
     "url": "https://punjab-university-gpa-cgpa-calculator.nimradev.site/",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires HTML5 and JavaScript",
-    "description": "Accurate Punjab University (PU) GPA and CGPA calculator built strictly per official PU examination statutes, ceiling rounding rules, and academic probation guidelines.",
+    "description": "Accurate semester GPA and cumulative CGPA calculator with 4.00 grading scale, ceiling rounding rules, and academic standing guidelines.",
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "4.9",
@@ -61,41 +63,45 @@
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "PKR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "NimraDev Labs",
+      "url": "https://nimradev.site/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "NimraDev Labs",
+      "url": "https://nimradev.site/"
     }
   }
   </script>
 
-  <!-- Structured Data 2: HowTo Schema (Triggers Google AI Overviews) -->
+  <!-- Structured Data 2: HowTo Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "How to Calculate Punjab University (PU) GPA Online",
-    "description": "Step-by-step instructions to compute semester GPA and cumulative CGPA according to official University of the Punjab examination rules.",
+    "name": "How to Calculate Semester GPA & CGPA Online",
+    "description": "Step-by-step instructions to compute semester GPA and cumulative CGPA.",
     "step": [
       {
         "@type": "HowToStep",
         "position": 1,
         "name": "Select Semester",
-        "text": "Click on any semester tab from Semester 1 to Semester 8."
+        "text": "Tap any semester pill from Sem 1 to Sem 8."
       },
       {
         "@type": "HowToStep",
         "position": 2,
-        "name": "Input Course Marks and Credit Hours",
-        "text": "Enter your obtained percentage marks (0-100) for each course. Any fractional mark (e.g., 64.1) is counted as 1 mark (65) per PU ceiling rule."
+        "name": "Input Course Marks or Grade",
+        "text": "Enter your obtained percentage marks (0-100) or select a grade for each subject. Fractional marks (e.g., 64.1) round up to 65 automatically."
       },
       {
         "@type": "HowToStep",
         "position": 3,
-        "name": "Evaluate Quality Points",
-        "text": "The calculator multiplies each course credit hours by its earned Grade Points (GP) to find Quality Points."
-      },
-      {
-        "@type": "HowToStep",
-        "position": 4,
-        "name": "View Semester GPA and Cumulative CGPA",
-        "text": "Instantly review your semester GPA and overall cumulative CGPA across selected semesters."
+        "name": "View Semester GPA and Overall CGPA",
+        "text": "Instantly see your semester GPA and overall cumulative CGPA in the top summary card."
       }
     ]
   }
@@ -116,20 +122,20 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "PU GPA Calculator",
+        "name": "GPA Calculator",
         "item": "https://punjab-university-gpa-cgpa-calculator.nimradev.site/#semesterPills"
       },
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "Overall CGPA Tool",
+        "name": "Quick CGPA Tool",
         "item": "https://punjab-university-gpa-cgpa-calculator.nimradev.site/#quickCgpaTool"
       }
     ]
   }
   </script>
 
-  <!-- Structured Data: FAQPage Schema -->
+  <!-- Structured Data 4: FAQPage Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -137,42 +143,42 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How is GPA calculated at Punjab University (PU)?",
+        "name": "How is semester GPA calculated?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "At Punjab University, semester GPA is calculated by multiplying each course's credit hours by its earned Grade Points (GP) to find Quality Points, summing all Quality Points, and dividing by total semester credit hours: GPA = ∑(Credit Hours × GP) / ∑(Credit Hours)."
+          "text": "Semester GPA is calculated by multiplying each course's credit hours by its earned Grade Points (GP) to find Quality Points, summing all Quality Points, and dividing by total semester credit hours: GPA = ∑(Credit Hours × GP) / ∑(Credit Hours)."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the Punjab University fraction ceiling rounding rule?",
+        "name": "What is the fraction ceiling rounding rule?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Under official PU examination regulations, any fraction of marks in a course is counted as 1 full mark. For instance, 64.1 or 64.9 marks are rounded up to 65 (Grade B-, GP 2.70), and 71.4 marks are rounded up to 72 (Grade B, GP 3.00)."
+          "text": "Any fraction of marks in a course is counted as 1 full mark. For instance, 64.1 or 64.9 marks are rounded up to 65 (Grade B-, GP 2.70), and 71.4 marks are rounded up to 72 (Grade B, GP 3.00)."
         }
       },
       {
         "@type": "Question",
-        "name": "How is CGPA calculated from multiple semesters at PU?",
+        "name": "How is CGPA calculated from multiple semesters?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Cumulative Grade Point Average (CGPA) is computed directly from all evaluated courses across all enrolled semesters: CGPA = ∑(All Course Credits × Course GP) / ∑(Total Evaluated Credits). PU examination statutes explicitly state that CGPA is NOT calculated by averaging semester GPAs."
+          "text": "Cumulative Grade Point Average (CGPA) is computed directly from all evaluated courses across all enrolled semesters: CGPA = ∑(All Course Credits × Course GP) / ∑(Total Evaluated Credits), rather than averaging semester GPAs."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the minimum CGPA required to graduate from Punjab University?",
+        "name": "What is the minimum CGPA required to graduate?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For the award of a 4-year Bachelor's degree (BS) or 2-year Associate Degree (ADP) at Punjab University, a student must achieve a minimum cumulative CGPA of 2.00 out of 4.00."
+          "text": "For the award of a 4-year Bachelor's degree (BS) or 2-year Associate Degree (ADP), a student must achieve a minimum cumulative CGPA of 2.00 out of 4.00."
         }
       },
       {
         "@type": "Question",
-        "name": "What are the academic probation and drop rules at Punjab University?",
+        "name": "What are the academic probation and drop rules?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "In the 1st semester, students with GPA ≥ 2.00 are promoted; students with GPA between 1.50 and 1.99 are placed on 1st probation; students with GPA < 1.50 are dropped from rolls. In 2nd semester onwards, students with CGPA ≥ 2.00 are in good standing; students with 1.70 ≤ CGPA < 2.00 are on probation (maximum 2 probations allowed in a degree); students with CGPA < 1.70 are dropped."
+          "text": "In the 1st semester, students with GPA ≥ 2.00 are promoted; students with GPA between 1.50 and 1.99 are placed on 1st probation; students with GPA < 1.50 are dropped. In 2nd semester onwards, students with CGPA ≥ 2.00 are in good standing; students with 1.70 ≤ CGPA < 2.00 are on probation (maximum 2 probations allowed); students with CGPA < 1.70 are dropped."
         }
       }
     ]
@@ -180,772 +186,425 @@
   </script>
 </head>
 <body>
-  <div class="app-container">
-    <!-- Header -->
-    <header class="pu-header">
-      <div class="header-inner">
-        <div class="pu-crest">
-          <div class="crest-logo-wrapper">
-            <img src="logo.svg" alt="Graduation Cap Logo" class="pu-logo-img">
-          </div>
-          <div class="header-titles">
-            <div class="university-name">UNIVERSITY OF THE PUNJAB</div>
-            <h1 class="portal-title">Punjab University GPA &amp; CGPA Calculator</h1>
-            <p class="portal-subtitle">PU Grading Rules &middot; 8 Semesters &middot; OPM &middot; Promotion Rules</p>
-          </div>
-        </div>
+  <div class="app-shell">
 
-        <div class="header-actions">
-          <button class="btn btn-help-guide" id="btnHowToUse" title="How to use this calculator">
-            <i class="fa-solid fa-circle-question"></i> <span>How to Use?</span>
-          </button>
-          <button class="btn btn-outline" id="btnRulesModal" title="Official PU Grading Scale & Statute">
-            <i class="fa-solid fa-book-open"></i> <span>PU Rules</span>
-          </button>
-          <button class="btn btn-outline" id="btnLoadExample" title="Load PU 2-Semester Statute Example">
-            <i class="fa-solid fa-flask"></i> <span>PU Example</span>
-          </button>
-          <button class="btn btn-outline" id="btnTargetPlanner" title="Target CGPA Estimator">
-            <i class="fa-solid fa-bullseye"></i> <span>Target CGPA</span>
-          </button>
-          <button class="btn btn-outline" id="btnPrintReport" title="Print or save PDF Transcript">
-            <i class="fa-solid fa-print"></i> <span>Transcript</span>
-          </button>
-          <button class="btn btn-outline btn-danger-outline" id="btnResetAll" title="Clear All Data">
-            <i class="fa-solid fa-rotate-left"></i> <span>Reset</span>
-          </button>
+    <!-- Sticky Mobile App Top Bar -->
+    <header class="app-topbar">
+      <div class="topbar-brand">
+        <img src="logo.svg" alt="GPA Calculator Logo" class="topbar-logo">
+        <div class="topbar-titles">
+          <h1 class="topbar-title">GPA &amp; CGPA Calculator</h1>
+          <span class="topbar-subtitle" id="topbarSubtitle">4.00 Grading Scale</span>
         </div>
+      </div>
+
+      <!-- Compact live pill shown when scrolled past hero card -->
+      <div class="topbar-mini-score" id="topbarMiniScore" aria-live="polite">
+        <span id="miniSemLabel">S1</span>
+        <strong id="miniSemGPA">0.00</strong>
+        <span class="mini-sep">·</span>
+        <span>CGPA <strong id="miniCGPA">0.00</strong></span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnPrintReport" title="Print / Save PDF Result" aria-label="Print or save PDF transcript">
+          <i class="fa-solid fa-print"></i>
+        </button>
+        <button class="icon-btn icon-btn-danger" id="btnResetAll" title="Reset All Data" aria-label="Reset all data">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
       </div>
     </header>
 
-    <!-- Quick-Start Steps Banner -->
-    <div class="quickstart-banner" id="quickstartBanner">
-      <div class="quickstart-inner">
-        <div class="qs-step">
-          <div class="qs-num">1</div>
-          <div class="qs-text">
-            <strong>Select Semester</strong>
-            <span>Click any Sem 1–8 button below</span>
-          </div>
-        </div>
-        <div class="qs-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-        <div class="qs-step">
-          <div class="qs-num">2</div>
-          <div class="qs-text">
-            <strong>Enter Marks</strong>
-            <span>Type each subject's marks (0–100)</span>
-          </div>
-        </div>
-        <div class="qs-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-        <div class="qs-step">
-          <div class="qs-num">3</div>
-          <div class="qs-text">
-            <strong>View GPA</strong>
-            <span>Semester GPA card updates instantly</span>
-          </div>
-        </div>
-        <div class="qs-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-        <div class="qs-step">
-          <div class="qs-num">4</div>
-          <div class="qs-text">
-            <strong>Calculate CGPA</strong>
-            <span>Check multiple semester chips — done!</span>
-          </div>
-        </div>
-        <button class="qs-close" id="btnCloseQuickstart" title="Close guide"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-    </div>
+    <!-- Main Scrollable App Viewport -->
+    <main class="app-body">
 
-    <section class="hero-summary-section">
-      <div class="hero-cards-grid">
-        
-        <!-- ================= CARD 1: SEMESTER GPA CARD ================= -->
-        <div class="dash-card gpa-hero-card" id="gpaHeroCard">
-          <div class="dash-card-header">
-            <div class="dash-card-title-group">
-              <span class="card-badge card-badge-gpa"><i class="fa-solid fa-graduation-cap"></i> SEMESTER GPA</span>
-              <h2 class="card-sem-name" id="heroSemTitle">Semester 1</h2>
-            </div>
-            <div class="sem-standing-badge" id="heroSemStandingBadge">
-              <i class="fa-solid fa-circle-info"></i> <span id="heroSemStandingText">Ready</span>
-            </div>
-          </div>
+      <!-- ==============================================================
+           TAB 1: GPA CALCULATOR (Default Home Screen)
+           ============================================================== -->
+      <section class="app-view active" id="viewCalculator" role="tabpanel" aria-labelledby="navCalculator">
 
-          <div class="dash-card-body">
-            <div class="score-display-row">
-              <div class="hero-score-wrapper">
-                <span class="hero-score-val" id="heroSemGPA">0.00</span>
-                <span class="hero-score-max">/ 4.00</span>
+        <!-- Unified Live Score Card -->
+        <div class="score-hero-card" id="scoreHeroCard">
+          <div class="score-hero-grid">
+            <!-- Left: Active Semester GPA -->
+            <div class="score-col">
+              <div class="score-eyebrow" id="heroSemTitle">Semester 1 GPA</div>
+              <div class="score-big-row">
+                <span class="score-big-num" id="heroSemGPA">0.00</span>
+                <span class="score-big-max">/ 4.00</span>
               </div>
-              <div class="hero-score-metrics">
-                <div class="score-metric-box">
-                  <span class="metric-label">Semester OPM</span>
-                  <strong class="metric-value" id="heroSemOPM">0.00%</strong>
-                </div>
-                <div class="score-metric-box">
-                  <span class="metric-label">Credit Hours</span>
-                  <strong class="metric-value" id="heroSemCredits">0 CH</strong>
-                </div>
-                <div class="score-metric-box">
-                  <span class="metric-label">Weighted Points</span>
-                  <strong class="metric-value" id="heroSemTotalGP">0.00</strong>
-                </div>
-                <div class="score-metric-box">
-                  <span class="metric-label">Courses</span>
-                  <strong class="metric-value" id="heroSemCourses">0</strong>
-                </div>
+              <div class="score-meta-line">
+                <span id="heroSemCredits">0 CH</span>
+                <span>·</span>
+                <span id="heroSemOPM">0.0%</span>
+              </div>
+            </div>
+
+            <div class="score-divider"></div>
+
+            <!-- Right: Overall Cumulative CGPA -->
+            <div class="score-col score-col-right">
+              <div class="score-eyebrow">Overall CGPA</div>
+              <div class="score-big-row">
+                <span class="score-big-num cgpa-accent" id="displayCGPA">0.00</span>
+              </div>
+              <div class="score-meta-line">
+                <span id="activeSemesterCountText">0 Sems</span>
+                <span>·</span>
+                <span id="displayTotalCredits">0 CH</span>
               </div>
             </div>
           </div>
 
-          <div class="dash-card-footer">
-            <div class="standing-hint" id="heroSemStandingDetail">
-              Min 2.00 GPA for Promotion (1.50 - 1.99: 1st Probation).
+          <!-- Status Pill + Thin Progress Bar -->
+          <div class="score-status-row">
+            <div class="status-pill" id="heroSemStandingBadge">
+              <i class="fa-solid fa-circle-info"></i>
+              <span id="heroSemStandingText">Enter marks below</span>
             </div>
+            <button class="score-overview-link" id="btnGoSemesters">
+              <span>All Sems</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <div class="score-progress-track" title="CGPA Progress towards 4.00">
+            <div class="score-progress-fill" id="cgpaBarFill" style="width: 0%;"></div>
           </div>
         </div>
 
-        <!-- ================= CARD 2: CUMULATIVE CGPA CARD ================= -->
-        <div class="dash-card cgpa-hero-card" id="cgpaHeroCard">
-          <div class="dash-card-header">
-            <div class="dash-card-title-group">
-              <span class="card-badge card-badge-cgpa"><i class="fa-solid fa-award"></i> CUMULATIVE CGPA</span>
-              <h2 class="card-sem-name">Overall Degree</h2>
-            </div>
-            <div class="cgpa-count-tag" id="activeSemesterCountText">
-              1 Active Semester
-            </div>
-          </div>
-
-          <div class="dash-card-body">
-            <div class="score-display-row">
-              <div class="hero-score-wrapper">
-                <span class="hero-score-val cgpa-highlight" id="displayCGPA">0.00</span>
-                <span class="hero-score-max">/ 4.00</span>
-              </div>
-              <div class="hero-score-metrics">
-                <div class="score-metric-box">
-                  <span class="metric-label">Degree OPM</span>
-                  <strong class="metric-value" id="displayOPM">0.00%</strong>
-                </div>
-                <div class="score-metric-box">
-                  <span class="metric-label">Total Credits</span>
-                  <strong class="metric-value" id="displayTotalCredits">0 CH</strong>
-                </div>
-                <div class="score-metric-box double-width">
-                  <span class="metric-label">Academic Status</span>
-                  <strong class="metric-value" id="displayStandingText">Ready for input</strong>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tri-color progress bar -->
-            <div class="cgpa-bar-wrapper" title="CGPA Progress towards 4.00">
-              <div class="cgpa-bar-fill" id="cgpaBarFill" style="width: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="dash-card-footer">
-            <div class="cgpa-sem-selector">
-              <div class="sem-selector-top">
-                <span class="sem-selector-title"><i class="fa-solid fa-check-double"></i> Include in CGPA:</span>
-                <div class="sem-quick-btns">
-                  <button class="btn-micro" id="btnSelectAllSemesters">Select All</button>
-                  <button class="btn-micro" id="btnClearSelectedSemesters">None</button>
-                </div>
-              </div>
-              <div class="sem-chips-row" id="cgpaSemChips">
-                <!-- Generated by JS: Sem 1 to 8 toggle chips -->
-              </div>
-            </div>
+        <!-- Horizontal Semester Pill Strip -->
+        <div class="sem-strip-wrapper">
+          <div class="sem-strip" id="semesterPills" role="tablist" aria-label="Select Semester">
+            <!-- Sem 1 to 8 rendered by JS -->
           </div>
         </div>
 
-      </div>
-    </section>
-
-    <!-- Main Content Area -->
-    <main class="main-content">
-      <!-- Semester Switcher Bar -->
-      <div class="semester-nav-bar">
-        <div class="semester-nav-label">
-          <i class="fa-solid fa-layer-group"></i> Semesters:
-        </div>
-        <div class="semester-pills-scroll" id="semesterPills">
-          <!-- Semester 1 to 8 pills -->
-        </div>
-        <div class="view-mode-pill">
-          <button class="btn-view-toggle active" id="btnViewTabs" title="Single Semester Tab View">
-            <i class="fa-solid fa-table-cells-large"></i> Tab
-          </button>
-          <button class="btn-view-toggle" id="btnViewAll" title="View All Semesters Stacked">
-            <i class="fa-solid fa-list-check"></i> All
-          </button>
-        </div>
-      </div>
-
-      <!-- Semesters Container -->
-      <div class="semesters-container" id="semestersContainer">
-        <!-- Rendered dynamically by JS -->
-      </div>
-
-      <!-- Quick Cumulative CGPA Calculator Widget -->
-      <section class="quick-cgpa-section" id="quickCgpaTool">
-        <div class="section-badge"><i class="fa-solid fa-calculator"></i> Quick Cumulative Tool</div>
-        <h2 class="seo-section-title">Overall CGPA Calculator (From Previous CGPA &amp; Current Semester)</h2>
-        <p class="seo-section-desc">Already know your previous CGPA? Enter your completed credit hours and current semester GPA to compute your updated cumulative degree CGPA in seconds.</p>
-        
-        <div class="quick-cgpa-grid">
-          <div class="quick-input-group">
-            <label for="qcPrevCGPA">Previous Cumulative CGPA (0.00 – 4.00)</label>
-            <input type="number" id="qcPrevCGPA" step="0.01" min="0" max="4.00" placeholder="e.g. 3.25">
+        <!-- Active Semester Header Strip -->
+        <div class="section-toolbar">
+          <div class="toolbar-title">
+            <span id="activeSemHeading">Semester 1 Subjects</span>
+            <span class="count-chip" id="activeSemCountChip">5</span>
           </div>
-          <div class="quick-input-group">
-            <label for="qcPrevCredits">Previous Completed Credits</label>
-            <input type="number" id="qcPrevCredits" step="1" min="1" max="160" placeholder="e.g. 36">
-          </div>
-          <div class="quick-input-group">
-            <label for="qcCurrentGPA">Current Semester GPA</label>
-            <input type="number" id="qcCurrentGPA" step="0.01" min="0" max="4.00" placeholder="e.g. 3.60">
-          </div>
-          <div class="quick-input-group">
-            <label for="qcCurrentCredits">Current Semester Credits</label>
-            <input type="number" id="qcCurrentCredits" step="1" min="1" max="30" placeholder="e.g. 18">
-          </div>
-        </div>
-
-        <div class="quick-cgpa-actions">
-          <button class="btn btn-primary" id="btnCalcQuickCGPA">
-            <i class="fa-solid fa-calculator"></i> Calculate Cumulative CGPA
-          </button>
-          <button class="btn btn-sm" id="btnResetQuickCGPA">
-            <i class="fa-solid fa-eraser"></i> Clear
+          <button class="text-btn-danger" id="btnClearActiveSem" title="Clear this semester's marks">
+            <i class="fa-solid fa-eraser"></i> Clear Sem
           </button>
         </div>
 
-        <div class="quick-cgpa-result" id="qcResultBox" style="display: none;">
-          <div class="qc-result-item">
-            <span>New Cumulative CGPA:</span>
-            <strong class="qc-val" id="qcResultCGPA">0.00</strong>
-          </div>
-          <div class="qc-result-item">
-            <span>Total Completed Credits:</span>
-            <strong id="qcResultCredits">0 CH</strong>
-          </div>
-          <div class="qc-result-item">
-            <span>Academic Standing:</span>
-            <span id="qcResultStanding" class="badge badge-success">Good Standing</span>
-          </div>
+        <!-- Subject Cards List -->
+        <div class="subjects-list" id="subjectsList">
+          <!-- Rendered dynamically by JS -->
         </div>
+
+        <!-- Add Subject CTA -->
+        <button class="btn-add-subject" id="btnAddCourse">
+          <i class="fa-solid fa-plus"></i> Add Subject
+        </button>
+
       </section>
 
-      <!-- Educational Content & SEO Ranking Section -->
-      <article class="seo-guide-section" id="puExamGuide">
-        
-        <!-- Section 1: How PU Calculates GPA -->
-        <section class="guide-card">
-          <h2 class="guide-heading"><i class="fa-solid fa-graduation-cap"></i> How to Calculate GPA &amp; CGPA at Punjab University</h2>
-          <p class="guide-lead">The University of the Punjab (PU), Lahore adheres to a standardized semester examination policy for all 4-year BS programs and 2-year Associate Degree Programs (ADP). Here is how numerical grades convert into Grade Points (GP) and cumulative averages:</p>
-          
-          <div class="formula-grid">
-            <div class="formula-box">
-              <div class="formula-title">1. Course Quality Points (QP)</div>
-              <div class="formula-equation">Quality Points = Credit Hours &times; Course Grade Point (GP)</div>
-              <p class="formula-explanation">For example, earning an <strong>A (4.00 GP)</strong> in a <strong>3 Credit Hour</strong> course yields 3 &times; 4.00 = <strong>12.00 Quality Points</strong>.</p>
-            </div>
-
-            <div class="formula-box">
-              <div class="formula-title">2. Semester GPA Formula</div>
-              <div class="formula-equation">Semester GPA = &sum; (Credit Hours &times; GP) &divide; Total Semester Credits</div>
-              <p class="formula-explanation">Sum the quality points of all registered courses in that semester and divide by the total registered credit hours.</p>
-            </div>
-
-            <div class="formula-box">
-              <div class="formula-title">3. Cumulative CGPA Formula</div>
-              <div class="formula-equation">Degree CGPA = &sum; (All Course Credits &times; GP) &divide; Total Degree Credits</div>
-              <p class="formula-explanation"><strong>Important Rule:</strong> Under PU examination statutes, CGPA is directly computed from individual courses across all semesters, <em>not</em> by averaging semester GPAs.</p>
-            </div>
-
-            <div class="formula-box">
-              <div class="formula-title">4. Obtained Percentage Marks (OPM)</div>
-              <div class="formula-equation">OPM (%) = &sum; (Credit Hours &times; Marks) &divide; Total Degree Credits</div>
-              <p class="formula-explanation">Weighted average percentage of marks obtained across all completed courses in the degree program.</p>
-            </div>
-          </div>
-
-          <!-- Highlight Alert: Fraction Ceiling Rule -->
-          <div class="seo-alert-box">
-            <i class="fa-solid fa-circle-info"></i>
-            <div>
-              <strong>Official PU Fraction Ceiling Rule (Section 5):</strong>
-              <p>A fraction of marks in a course is counted as &lsquo;1&rsquo; mark. For example, <strong>64.1 or 64.9</strong> marks are rounded up to <strong>65</strong> (Grade B-, 2.70 GP). A total of <strong>71.4</strong> is counted and recorded as <strong>72</strong> (Grade B, 3.00 GP). This calculator automatically implements this rule on every subject entry.</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Section 2: Official PU Grading Table -->
-        <section class="guide-card">
-          <h2 class="guide-heading"><i class="fa-solid fa-table-list"></i> Official Punjab University Grading Scale &amp; Criteria</h2>
-          <p class="guide-lead">The table below represents the official equivalence of numerical percentage marks, letter grades, and grade points according to Punjab University examination statutes:</p>
-          
-          <div class="table-responsive">
-            <table class="seo-table">
-              <thead>
-                <tr>
-                  <th scope="col">Percent Marks</th>
-                  <th scope="col">Letter Grade</th>
-                  <th scope="col">Grade Points (GP)</th>
-                  <th scope="col">Official Status / Remarks</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="grade-row-a">
-                  <td><strong>85% &amp; above</strong></td>
-                  <td><span class="badge-grade badge-a">A</span></td>
-                  <td><strong>4.00</strong></td>
-                  <td>Exceptional / Outstanding</td>
-                </tr>
-                <tr class="grade-row-a">
-                  <td><strong>80% &minus; 84%</strong></td>
-                  <td><span class="badge-grade badge-a">A-</span></td>
-                  <td><strong>3.70</strong></td>
-                  <td>Excellent</td>
-                </tr>
-                <tr class="grade-row-b">
-                  <td><strong>75% &minus; 79%</strong></td>
-                  <td><span class="badge-grade badge-b">B+</span></td>
-                  <td><strong>3.30</strong></td>
-                  <td>Very Good</td>
-                </tr>
-                <tr class="grade-row-b">
-                  <td><strong>70% &minus; 74%</strong></td>
-                  <td><span class="badge-grade badge-b">B</span></td>
-                  <td><strong>3.00</strong></td>
-                  <td>Good / Above Average</td>
-                </tr>
-                <tr class="grade-row-b">
-                  <td><strong>65% &minus; 69%</strong></td>
-                  <td><span class="badge-grade badge-b">B-</span></td>
-                  <td><strong>2.70</strong></td>
-                  <td>Average</td>
-                </tr>
-                <tr class="grade-row-c">
-                  <td><strong>61% &minus; 64%</strong></td>
-                  <td><span class="badge-grade badge-c">C+</span></td>
-                  <td><strong>2.30</strong></td>
-                  <td>Satisfactory / Below Average</td>
-                </tr>
-                <tr class="grade-row-c">
-                  <td><strong>58% &minus; 60%</strong></td>
-                  <td><span class="badge-grade badge-c">C</span></td>
-                  <td><strong>2.00</strong></td>
-                  <td>Pass (Minimum requirement)</td>
-                </tr>
-                <tr class="grade-row-c">
-                  <td><strong>55% &minus; 57%</strong></td>
-                  <td><span class="badge-grade badge-c">C-</span></td>
-                  <td><strong>1.70</strong></td>
-                  <td>Marginal Pass</td>
-                </tr>
-                <tr class="grade-row-d">
-                  <td><strong>50% &minus; 54%</strong></td>
-                  <td><span class="badge-grade badge-d">D</span></td>
-                  <td><strong>1.00</strong></td>
-                  <td>Low Pass (Repeat required if CGPA &lt; 2.00)</td>
-                </tr>
-                <tr class="grade-row-f">
-                  <td><strong>Below 50% / Absent</strong></td>
-                  <td><span class="badge-grade badge-f">F</span></td>
-                  <td><strong>0.00</strong></td>
-                  <td>Fail (Mandatory course repeat)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- Section 3: Academic Standing & Promotion Rules -->
-        <section class="guide-card">
-          <h2 class="guide-heading"><i class="fa-solid fa-scale-balanced"></i> Punjab University Promotion, Probation &amp; Drop Rules</h2>
-          <p class="guide-lead">Sections 12 and 13 of the Punjab University examination regulations govern promotion from one semester to the next:</p>
-
-          <div class="standing-rules-grid">
-            <div class="standing-rule-card">
-              <h3><i class="fa-solid fa-1"></i> First Semester Regulations</h3>
-              <ul>
-                <li><strong>GPA &ge; 2.00:</strong> Promoted to 2nd semester in Good Standing.</li>
-                <li><strong>1.50 &le; GPA &lt; 2.00:</strong> Promoted to 2nd semester on <strong>1st Academic Probation</strong>.</li>
-                <li><strong>GPA &lt; 1.50:</strong> Automatically <strong>Dropped from Rolls</strong> of the university.</li>
-              </ul>
-            </div>
-
-            <div class="standing-rule-card">
-              <h3><i class="fa-solid fa-layer-group"></i> 2nd Semester Onwards Regulations</h3>
-              <ul>
-                <li><strong>CGPA &ge; 2.00:</strong> Promoted to the next semester in Good Standing.</li>
-                <li><strong>1.70 &le; CGPA &lt; 2.00:</strong> Promoted on Academic Probation (maximum <strong>2 probations</strong> allowed throughout the degree).</li>
-                <li><strong>CGPA &lt; 1.70:</strong> Automatically <strong>Dropped from Rolls</strong>.</li>
-                <li><strong>Failing after 2 Probations:</strong> If a student fails to achieve 2.00 CGPA after consuming 2 probations, they are dropped.</li>
-              </ul>
-            </div>
-
-            <div class="standing-rule-card highlight-degree">
-              <h3><i class="fa-solid fa-award"></i> Degree Award Requirement</h3>
-              <p>For the conferment of an Associate Degree (2 years) or Bachelor of Science Degree (BS 4 years), the candidate must obtain a minimum <strong>CGPA of 2.00</strong> out of 4.00.</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Section 4: Frequently Asked Questions (Accordion) -->
-        <section class="guide-card">
-          <h2 class="guide-heading"><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions (PU GPA FAQs)</h2>
-          
-          <div class="faq-accordion" id="faqAccordion">
-            
-            <details class="faq-item" open>
-              <summary class="faq-question">
-                <span>How is GPA calculated at Punjab University (PU)?</span>
-                <i class="fa-solid fa-chevron-down faq-chevron"></i>
-              </summary>
-              <div class="faq-answer">
-                <p>Semester GPA is calculated by multiplying each course&rsquo;s earned Grade Point (GP) by its credit hours to get Quality Points, summing all Quality Points, and dividing by total enrolled credit hours: <code>GPA = &sum;(Credit Hours &times; GP) &divide; &sum;(Credit Hours)</code>.</p>
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-question">
-                <span>What is the Punjab University fraction ceiling rounding rule?</span>
-                <i class="fa-solid fa-chevron-down faq-chevron"></i>
-              </summary>
-              <div class="faq-answer">
-                <p>Under official PU examination regulations, any fraction of marks obtained in a course is counted as 1 full mark. For example, 64.1 or 64.9 marks are rounded up to 65 (Grade B-, GP 2.70), and 71.4 marks are counted as 72 (Grade B, GP 3.00). Our calculator applies this ceiling rule automatically.</p>
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-question">
-                <span>How is CGPA calculated from multiple semesters at PU?</span>
-                <i class="fa-solid fa-chevron-down faq-chevron"></i>
-              </summary>
-              <div class="faq-answer">
-                <p>Cumulative Grade Point Average (CGPA) is computed directly from all evaluated courses across all enrolled semesters: <code>CGPA = &sum;(All Course Credits &times; Course GP) &divide; &sum;(Total Evaluated Credits)</code>. PU examination statutes explicitly specify that CGPA is <strong>not</strong> calculated by simply averaging semester GPAs.</p>
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-question">
-                <span>What is the minimum CGPA required to graduate from Punjab University?</span>
-                <i class="fa-solid fa-chevron-down faq-chevron"></i>
-              </summary>
-              <div class="faq-answer">
-                <p>A minimum cumulative CGPA of <strong>2.00 out of 4.00</strong> is strictly required for the award of both 4-year Bachelor&rsquo;s degrees (BS) and 2-year Associate degrees (ADP) at Punjab University.</p>
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-question">
-                <span>What happens if a student receives an 'F' or 'D' grade?</span>
-                <i class="fa-solid fa-chevron-down faq-chevron"></i>
-              </summary>
-              <div class="faq-answer">
-                <p>An &lsquo;F&rsquo; grade (below 50% marks) has 0.00 Grade Points and requires mandatory repetition of the course in the immediate junior session. A &lsquo;D&rsquo; grade (50&ndash;54% marks, 1.00 GP) is a conditional low pass; repeating the course is mandatory only if the student&rsquo;s cumulative CGPA is below 2.00.</p>
-              </div>
-            </details>
-
-          </div>
-        </section>
-
-      </article>
-    </main>
-
-    <!-- Footer -->
-    <footer class="pu-footer">
-      <div class="footer-inner">
-        <p>&copy; University of the Punjab Examination System Regulations &middot; BS 4-Year & Associate 2-Year Programs</p>
-        <p class="footer-note">Rule Reminder: Fraction of marks in a course is counted as 1 mark (e.g. 64.1 &rarr; 65). Course code is optional. CGPA is directly computed from individual courses GPs.</p>
-      </div>
-    </footer>
-  </div>
-
-  <!-- MODAL: PU Grading Scale & Rules -->
-  <div class="modal-overlay" id="modalRules" role="dialog" aria-modal="true">
-    <div class="modal-window">
-      <div class="modal-header">
-        <div class="modal-title">
-          <i class="fa-solid fa-book-bookmark"></i> Punjab University Grading & Promotion Rules
+      <!-- ==============================================================
+           TAB 2: ALL SEMESTERS OVERVIEW
+           ============================================================== -->
+      <section class="app-view" id="viewSemesters" role="tabpanel" aria-labelledby="navSemesters" hidden>
+        <div class="view-header">
+          <h2 class="view-title">All Semesters Summary</h2>
+          <p class="view-subtitle">Semesters with entered marks are automatically counted in your CGPA.</p>
         </div>
-        <button class="modal-close" id="btnCloseRulesModal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="rules-section">
-          <h3>1. Equivalence in Marks, Letter Grades and Grade Points</h3>
-          <div class="table-responsive">
+
+        <div class="overview-banner">
+          <div class="overview-stat">
+            <span>CGPA</span>
+            <strong id="ovCGPA">0.00</strong>
+          </div>
+          <div class="overview-stat">
+            <span>Degree OPM</span>
+            <strong id="ovOPM">0.0%</strong>
+          </div>
+          <div class="overview-stat">
+            <span>Total Credits</span>
+            <strong id="ovCredits">0 CH</strong>
+          </div>
+          <div class="overview-standing">
+            <span id="ovStandingText">Ready for input</span>
+          </div>
+        </div>
+
+        <div class="semesters-overview-list" id="semestersOverviewList">
+          <!-- 8 semester summary cards rendered by JS -->
+        </div>
+
+        <button class="btn-primary-full" id="btnPrintFromOverview">
+          <i class="fa-solid fa-file-pdf"></i> Print / Save Result Sheet
+        </button>
+      </section>
+
+      <!-- ==============================================================
+           TAB 3: QUICK CGPA & TARGET ESTIMATOR
+           ============================================================== -->
+      <section class="app-view" id="viewQuick" role="tabpanel" aria-labelledby="navQuick" hidden>
+
+        <!-- Tool 1: Previous CGPA + Current GPA -->
+        <div class="app-card" id="quickCgpaTool">
+          <div class="card-head">
+            <div class="card-icon card-icon-blue"><i class="fa-solid fa-bolt"></i></div>
+            <div>
+              <h2 class="card-heading">Quick CGPA Calculator</h2>
+              <p class="card-sub">Combine your previous CGPA with this semester's GPA</p>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="qcPrevCGPA">Previous CGPA</label>
+              <input type="number" id="qcPrevCGPA" inputmode="decimal" step="0.01" min="0" max="4.00" placeholder="e.g. 3.25">
+            </div>
+            <div class="field-group">
+              <label for="qcPrevCredits">Previous Credits</label>
+              <input type="number" id="qcPrevCredits" inputmode="numeric" step="1" min="1" max="160" placeholder="e.g. 36">
+            </div>
+            <div class="field-group">
+              <label for="qcCurrentGPA">Current Sem GPA</label>
+              <input type="number" id="qcCurrentGPA" inputmode="decimal" step="0.01" min="0" max="4.00" placeholder="e.g. 3.60">
+            </div>
+            <div class="field-group">
+              <label for="qcCurrentCredits">Current Credits</label>
+              <input type="number" id="qcCurrentCredits" inputmode="numeric" step="1" min="1" max="30" placeholder="e.g. 18">
+            </div>
+          </div>
+
+          <div class="card-actions-row">
+            <button class="btn-primary-full" id="btnCalcQuickCGPA">Calculate New CGPA</button>
+            <button class="btn-ghost" id="btnResetQuickCGPA" title="Clear"><i class="fa-solid fa-eraser"></i></button>
+          </div>
+
+          <div class="inline-result-box" id="qcResultBox" hidden>
+            <div class="inline-result-main">
+              <span>New Cumulative CGPA</span>
+              <strong id="qcResultCGPA">0.00 / 4.00</strong>
+            </div>
+            <div class="inline-result-meta">
+              <span id="qcResultCredits">0 CH</span>
+              <span id="qcResultStanding" class="pill-badge pill-success">Good Standing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 2: Target CGPA Estimator -->
+        <div class="app-card">
+          <div class="card-head">
+            <div class="card-icon card-icon-gold"><i class="fa-solid fa-bullseye"></i></div>
+            <div>
+              <h2 class="card-heading">Target CGPA Estimator</h2>
+              <p class="card-sub">Find the GPA needed in upcoming semesters</p>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="targetCurrentCGPA">Current CGPA</label>
+              <input type="number" id="targetCurrentCGPA" inputmode="decimal" step="0.01" min="0" max="4.00" placeholder="e.g. 2.85">
+            </div>
+            <div class="field-group">
+              <label for="targetCurrentCredits">Completed Credits</label>
+              <input type="number" id="targetCurrentCredits" inputmode="numeric" step="1" min="0" max="160" placeholder="e.g. 30">
+            </div>
+            <div class="field-group">
+              <label for="targetGoalCGPA">Target CGPA</label>
+              <input type="number" id="targetGoalCGPA" inputmode="decimal" step="0.01" min="2.00" max="4.00" placeholder="e.g. 3.20">
+            </div>
+            <div class="field-group">
+              <label for="targetUpcomingCredits">Upcoming Credits</label>
+              <input type="number" id="targetUpcomingCredits" inputmode="numeric" step="1" min="1" max="150" value="18" placeholder="e.g. 18">
+            </div>
+          </div>
+
+          <div class="card-actions-row">
+            <button class="btn-primary-full" id="btnCalculateTarget">Check Required GPA</button>
+          </div>
+
+          <div class="inline-result-box" id="targetResultCard" hidden>
+            <div class="inline-result-main">
+              <span>Required Semester GPA</span>
+              <strong id="targetRequiredGPA">0.00</strong>
+            </div>
+            <div class="target-status-note" id="targetStatusText">Achievable!</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==============================================================
+           TAB 4: GRADING SCALE & RULES
+           ============================================================== -->
+      <section class="app-view" id="viewRules" role="tabpanel" aria-labelledby="navRules" hidden>
+        <div class="view-header">
+          <h2 class="view-title">Grading Scale &amp; Rules</h2>
+          <p class="view-subtitle">4.00 Semester Grading System for BS &amp; ADP Programs</p>
+        </div>
+
+        <!-- Ceiling Rule Highlight -->
+        <div class="info-callout">
+          <i class="fa-solid fa-circle-info"></i>
+          <div>
+            <strong>Ceiling Rounding Rule (Automatic)</strong>
+            <p>Any fraction in course marks counts as 1 full mark — e.g. <strong>71.4 → 72</strong> and <strong>64.1 → 65</strong>. This app applies it automatically.</p>
+          </div>
+        </div>
+
+        <!-- Grading Table -->
+        <div class="app-card">
+          <h3 class="card-heading-sm"><i class="fa-solid fa-table-list"></i> Grading Scale Table</h3>
+          <div class="table-wrap">
             <table class="rules-table">
               <thead>
                 <tr>
-                  <th>Percent Marks</th>
-                  <th>Letter Grade</th>
-                  <th>Grade Points (GP)</th>
-                  <th>Remarks / Status</th>
+                  <th>Marks %</th>
+                  <th>Grade</th>
+                  <th>GP</th>
+                  <th>Status</th>
                 </tr>
               </thead>
               <tbody>
-                <tr class="grade-row-a"><td>85 & above</td><td><strong>A</strong></td><td>4.00</td><td>Excellent</td></tr>
-                <tr class="grade-row-a"><td>80 &minus; 84</td><td><strong>A-</strong></td><td>3.70</td><td>Very Good</td></tr>
-                <tr class="grade-row-b"><td>75 &minus; 79</td><td><strong>B+</strong></td><td>3.30</td><td>Good</td></tr>
-                <tr class="grade-row-b"><td>70 &minus; 74</td><td><strong>B</strong></td><td>3.00</td><td>Above Average</td></tr>
-                <tr class="grade-row-b"><td>65 &minus; 69</td><td><strong>B-</strong></td><td>2.70</td><td>Average</td></tr>
-                <tr class="grade-row-c"><td>61 &minus; 64</td><td><strong>C+</strong></td><td>2.30</td><td>Satisfactory</td></tr>
-                <tr class="grade-row-c"><td>58 &minus; 60</td><td><strong>C</strong></td><td>2.00</td><td>Pass</td></tr>
-                <tr class="grade-row-c"><td>55 &minus; 57</td><td><strong>C-</strong></td><td>1.70</td><td>Marginal Pass</td></tr>
-                <tr class="grade-row-d"><td>50 &minus; 54</td><td><strong>D</strong></td><td>1.00</td><td>Low Pass (Repeat if CGPA &lt; 2.00)</td></tr>
-                <tr class="grade-row-f"><td>Below 50 or Absent</td><td><strong>F</strong></td><td>0.00</td><td>Fail (Mandatory Repeat)</td></tr>
+                <tr><td>85 &amp; above</td><td><span class="grade-pill badge-a">A</span></td><td><strong>4.00</strong></td><td>Excellent</td></tr>
+                <tr><td>80 – 84</td><td><span class="grade-pill badge-a">A-</span></td><td><strong>3.70</strong></td><td>Very Good</td></tr>
+                <tr><td>75 – 79</td><td><span class="grade-pill badge-b">B+</span></td><td><strong>3.30</strong></td><td>Good</td></tr>
+                <tr><td>70 – 74</td><td><span class="grade-pill badge-b">B</span></td><td><strong>3.00</strong></td><td>Above Avg</td></tr>
+                <tr><td>65 – 69</td><td><span class="grade-pill badge-b">B-</span></td><td><strong>2.70</strong></td><td>Average</td></tr>
+                <tr><td>61 – 64</td><td><span class="grade-pill badge-c">C+</span></td><td><strong>2.30</strong></td><td>Satisfactory</td></tr>
+                <tr><td>58 – 60</td><td><span class="grade-pill badge-c">C</span></td><td><strong>2.00</strong></td><td>Pass</td></tr>
+                <tr><td>55 – 57</td><td><span class="grade-pill badge-c">C-</span></td><td><strong>1.70</strong></td><td>Marginal Pass</td></tr>
+                <tr><td>50 – 54</td><td><span class="grade-pill badge-d">D</span></td><td><strong>1.00</strong></td><td>Low Pass</td></tr>
+                <tr><td>Below 50</td><td><span class="grade-pill badge-f">F</span></td><td><strong>0.00</strong></td><td>Fail (Repeat)</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div class="rules-section">
-          <h3>2. Key Evaluation & Calculation Rules</h3>
-          <ul class="rules-list">
-            <li><strong>Ceiling Rule for Fractions:</strong> A fraction of marks in a course is counted as '1' mark. E.g., 64.1 or 64.9 is counted and shown as <strong>65</strong>. Total 71.4 is counted as <strong>72</strong>.</li>
-            <li><strong>Individual Courses Only:</strong> Letter grades are only used for individual courses, not for semester GPA or CGPA.</li>
-            <li><strong>Semester GPA Formula:</strong> Multiply course GP by Credit Hours to obtain Weighted Grade Points. Divide sum of weighted points by total semester credit hours.</li>
-            <li><strong>Direct CGPA Computation:</strong> CGPA is directly computed from individual courses GPs across all enrolled and evaluated semesters (&sum; c<sub>i</sub> &middot; GP<sub>i</sub> / &sum; c<sub>i</sub>) and <strong>not</strong> by averaging semester GPAs.</li>
-            <li><strong>OPM (Obtained Percent Marks):</strong> OPM = &sum;(c<sub>i</sub> &middot; Marks<sub>i</sub>) / &sum; c<sub>i</sub>.</li>
+        <!-- Promotion & Probation -->
+        <div class="app-card">
+          <h3 class="card-heading-sm"><i class="fa-solid fa-scale-balanced"></i> Promotion &amp; Probation Rules</h3>
+          <ul class="clean-rules-list">
+            <li><strong>1st Semester:</strong> GPA &ge; 2.00 Promoted &middot; 1.50–1.99 1st Probation &middot; &lt; 1.50 Dropped.</li>
+            <li><strong>2nd Semester onwards:</strong> CGPA &ge; 2.00 Promoted &middot; 1.70–1.99 Probation (max 2 in degree) &middot; &lt; 1.70 Dropped.</li>
+            <li><strong>Degree Requirement:</strong> Minimum <strong>2.00 CGPA</strong> required for BS (4-Year) &amp; ADP (2-Year).</li>
+            <li><strong>CGPA Formula:</strong> Calculated directly across all individual courses: &sum;(Credits &times; GP) &divide; &sum;Credits (not by averaging semester GPAs).</li>
           </ul>
         </div>
 
-        <div class="rules-section">
-          <h3>3. Promotion, Probation & Drop Regulations</h3>
-          <div class="table-responsive">
-            <table class="rules-table">
-              <thead>
-                <tr>
-                  <th>Semester</th>
-                  <th>Promotion (Good Standing)</th>
-                  <th>Probation</th>
-                  <th>Drop From Rolls</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>1st Semester</strong></td>
-                  <td><span class="badge badge-success">GPA &ge; 2.00</span></td>
-                  <td><span class="badge badge-warning">1.50 &le; GPA &lt; 2.00</span> (1st Probation)</td>
-                  <td><span class="badge badge-danger">GPA &lt; 1.50</span></td>
-                </tr>
-                <tr>
-                  <td><strong>2nd Semester onwards</strong></td>
-                  <td><span class="badge badge-success">CGPA &ge; 2.00</span></td>
-                  <td><span class="badge badge-warning">1.70 &le; CGPA &lt; 2.00</span> (Max 2 Probations allowed)</td>
-                  <td><span class="badge badge-danger">CGPA &lt; 1.70</span> or fails to achieve 2.00 after 2 probations</td>
-                </tr>
-                <tr>
-                  <td><strong>Degree Award</strong></td>
-                  <td colspan="3"><strong>Minimum 2.00 CGPA</strong> is required for 4-year Bachelor or 2-year Associate Degree.</td>
-                </tr>
-              </tbody>
-            </table>
+        <!-- Compact FAQs -->
+        <div class="app-card">
+          <h3 class="card-heading-sm"><i class="fa-solid fa-circle-question"></i> Common Questions</h3>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>How is Semester GPA calculated?</summary>
+              <p>Multiply each subject's Credit Hours by its earned Grade Points (GP), sum them up, and divide by total credit hours: <code>GPA = &sum;(CH &times; GP) &divide; &sum;CH</code>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What happens if I get an F or D grade?</summary>
+              <p>An <strong>F</strong> (&lt;50%, 0.00 GP) requires mandatory course repetition. A <strong>D</strong> (50–54%, 1.00 GP) only needs to be repeated if your overall CGPA is below 2.00.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is OPM (Obtained Percentage Marks)?</summary>
+              <p>OPM is your credit-weighted average percentage across subjects: <code>OPM = &sum;(CH &times; Marks) &divide; &sum;CH</code>.</p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Clean Credit -->
+        <footer class="rules-footer">
+          <span>A <a href="https://nimradev.site/" target="_blank" rel="noopener">NimraDev Labs</a> Project &middot; Semester GPA &amp; CGPA</span>
+        </footer>
+      </section>
+
+    </main>
+
+    <!-- Bottom App Navigation Bar -->
+    <nav class="app-bottom-nav" role="tablist" aria-label="App Navigation">
+      <button class="nav-item active" id="navCalculator" data-view="viewCalculator" role="tab" aria-selected="true">
+        <i class="fa-solid fa-calculator"></i>
+        <span>GPA</span>
+      </button>
+      <button class="nav-item" id="navSemesters" data-view="viewSemesters" role="tab" aria-selected="false">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Semesters</span>
+      </button>
+      <button class="nav-item" id="navQuick" data-view="viewQuick" role="tab" aria-selected="false">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Quick CGPA</span>
+      </button>
+      <button class="nav-item" id="navRules" data-view="viewRules" role="tab" aria-selected="false">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Rules</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- BOTTOM SHEET: Component Marks Breakdown (Mid + Sessional + Final) -->
+  <div class="sheet-overlay" id="modalComponentHelper" role="dialog" aria-modal="true" aria-labelledby="compSheetTitle">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="compSheetTitle"><i class="fa-solid fa-calculator"></i> Subject Marks Breakdown</h3>
+        <button class="sheet-close" id="btnCloseComponentModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <p class="sheet-desc">Enter Mid, Sessional, and Final marks to calculate total rounded marks:</p>
+
+        <div class="sheet-fields">
+          <div class="field-group">
+            <label for="compMidMarks">Mid Term (out of 25)</label>
+            <input type="number" id="compMidMarks" inputmode="decimal" step="0.1" min="0" max="25" placeholder="0 – 25">
+          </div>
+          <div class="field-group">
+            <label for="compAssignmentMarks">Sessional / Quiz (out of 15)</label>
+            <input type="number" id="compAssignmentMarks" inputmode="decimal" step="0.1" min="0" max="15" placeholder="0 – 15">
+          </div>
+          <div class="field-group">
+            <label for="compFinalMarks">Final Exam (out of 60)</label>
+            <input type="number" id="compFinalMarks" inputmode="decimal" step="0.1" min="0" max="60" placeholder="0 – 60">
+          </div>
+        </div>
+
+        <div class="comp-preview-box">
+          <div>
+            <span>Raw: <strong id="compRawTotal">0.0</strong></span>
+            <span>Rounded: <strong id="compRoundedTotal">0</strong></span>
+          </div>
+          <div id="compGradePreview">
+            <span class="grade-pill badge-f">F (0.00)</span>
           </div>
         </div>
       </div>
-      <div class="modal-footer">
-        <button class="btn btn-primary" id="btnUnderstandRules">Got it, thanks</button>
+      <div class="sheet-footer">
+        <button class="btn-ghost" id="btnCancelComponent">Cancel</button>
+        <button class="btn-primary-full" id="btnApplyComponent">Apply Marks</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: Component Marks Helper (Mid, Assignment, Final) -->
-  <div class="modal-overlay" id="modalComponentHelper" role="dialog" aria-modal="true">
-    <div class="modal-window modal-sm">
-      <div class="modal-header">
-        <div class="modal-title">
-          <i class="fa-solid fa-calculator"></i> Course Marks Calculator
-        </div>
-        <button class="modal-close" id="btnCloseComponentModal">&times;</button>
+  <!-- BOTTOM SHEET: In-App Confirmation Dialog -->
+  <div class="sheet-overlay" id="modalConfirm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="bottom-sheet bottom-sheet-compact">
+      <div class="sheet-handle"></div>
+      <div class="sheet-body">
+        <h3 class="confirm-title" id="confirmTitle">Reset All Data?</h3>
+        <p class="confirm-desc" id="confirmDesc">This will clear all entered marks and grades across all semesters.</p>
       </div>
-      <div class="modal-body">
-        <p class="modal-desc">Enter marks obtained in components to calculate total course percentage:</p>
-        
-        <div class="comp-row">
-          <label>Mid Term Exam (25% weightage):</label>
-          <div class="input-with-max">
-            <input type="number" id="compMidMarks" step="0.1" min="0" max="25" placeholder="e.g. 22.0">
-            <span class="max-badge">/ 25</span>
-          </div>
-        </div>
-
-        <div class="comp-row">
-          <label>Assignments / Quizzes / Sessional (15% weightage):</label>
-          <div class="input-with-max">
-            <input type="number" id="compAssignmentMarks" step="0.1" min="0" max="15" placeholder="e.g. 13.4">
-            <span class="max-badge">/ 15</span>
-          </div>
-        </div>
-
-        <div class="comp-row">
-          <label>Final Examination (60% weightage):</label>
-          <div class="input-with-max">
-            <input type="number" id="compFinalMarks" step="0.1" min="0" max="60" placeholder="e.g. 36.0">
-            <span class="max-badge">/ 60</span>
-          </div>
-        </div>
-
-        <div class="comp-result-box">
-          <div class="comp-result-row">
-            <span>Raw Total:</span>
-            <strong id="compRawTotal">0.00</strong>
-          </div>
-          <div class="comp-result-row highlight">
-            <span>PU Rounded Marks (Ceiling Rule):</span>
-            <strong id="compRoundedTotal">0</strong>
-          </div>
-          <div class="comp-result-row">
-            <span>Equivalent Grade & GP:</span>
-            <span id="compGradePreview"><span class="badge badge-grade">F (0.00)</span></span>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-outline" id="btnCancelComponent">Cancel</button>
-        <button class="btn btn-primary" id="btnApplyComponent">Apply to Course</button>
+      <div class="sheet-footer">
+        <button class="btn-ghost" id="btnConfirmCancel">Cancel</button>
+        <button class="btn-danger-full" id="btnConfirmAccept">Yes, Clear</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: Target CGPA Planner -->
-  <div class="modal-overlay" id="modalTargetPlanner" role="dialog" aria-modal="true">
-    <div class="modal-window modal-sm">
-      <div class="modal-header">
-        <div class="modal-title">
-          <i class="fa-solid fa-bullseye"></i> Target CGPA Estimator
-        </div>
-        <button class="modal-close" id="btnCloseTargetModal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p class="modal-desc">Find out what GPA you need in your upcoming semesters to reach your target CGPA:</p>
-
-        <div class="comp-row">
-          <label>Current Completed Credits:</label>
-          <input type="number" id="targetCurrentCredits" readonly class="input-readonly">
-        </div>
-
-        <div class="comp-row">
-          <label>Current CGPA:</label>
-          <input type="number" id="targetCurrentCGPA" readonly class="input-readonly">
-        </div>
-
-        <div class="comp-row">
-          <label>Desired Target CGPA (Max 4.00):</label>
-          <input type="number" id="targetGoalCGPA" step="0.01" min="2.00" max="4.00" placeholder="e.g. 3.20">
-        </div>
-
-        <div class="comp-row">
-          <label>Total Upcoming Credits (e.g. 18 for 1 sem, 36 for 2 sems):</label>
-          <input type="number" id="targetUpcomingCredits" min="1" max="150" placeholder="e.g. 18">
-        </div>
-
-        <div class="target-result-card" id="targetResultCard" style="display: none;">
-          <div class="target-result-title">Required Performance:</div>
-          <div class="target-result-gpa" id="targetRequiredGPA">0.00</div>
-          <div class="target-result-status" id="targetStatusText">Target is achievable!</div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-outline" id="btnCancelTarget">Close</button>
-        <button class="btn btn-primary" id="btnCalculateTarget">Calculate Required GPA</button>
-      </div>
-    </div>
-  </div>
+  <!-- App Toast Notification -->
+  <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
 
   <!-- PRINT TRANSCRIPT CONTAINER (Only visible when printing) -->
   <div class="print-transcript" id="printTranscript"></div>
-
-  <!-- MODAL: Welcome / First Visit Guide -->
-  <div class="modal-overlay" id="modalWelcome" role="dialog" aria-modal="true">
-    <div class="modal-window welcome-modal">
-      <div class="modal-header welcome-header">
-        <div class="welcome-logo-row">
-          <img src="logo.svg" alt="Graduation Cap Logo" class="welcome-logo-img">
-          <div>
-            <div class="modal-title" style="font-size:1.15rem;">🎓 How to Use — PU GPA &amp; CGPA Calculator</div>
-            <p style="color:rgba(255,255,255,0.7); font-size:0.82rem; margin-top:2px;">Follow these 4 simple steps to calculate your GPA &amp; CGPA</p>
-          </div>
-        </div>
-        <button class="modal-close" id="btnCloseWelcome">&times;</button>
-      </div>
-      <div class="modal-body" style="padding: 0;">
-        <div class="welcome-steps">
-
-          <div class="welcome-step">
-            <div class="ws-icon" style="background:#e0f2fe; color:#0082ba;"><i class="fa-solid fa-layer-group"></i></div>
-            <div class="ws-content">
-              <div class="ws-num">Step 1</div>
-              <div class="ws-title">Select Your Semester</div>
-              <div class="ws-desc">Click any semester button (e.g. <strong>Sem 1</strong>) from the navigation bar below the cards. You can switch between all 8 semesters anytime.</div>
-            </div>
-          </div>
-
-          <div class="welcome-step">
-            <div class="ws-icon" style="background:#d1fae5; color:#065f46;"><i class="fa-solid fa-pen-to-square"></i></div>
-            <div class="ws-content">
-              <div class="ws-num">Step 2</div>
-              <div class="ws-title">Enter Your Marks</div>
-              <div class="ws-desc">Type your percentage marks (0–100) in the <strong>Marks</strong> field for each subject. Course name is optional. Set credit hours if different from default (3 CH).</div>
-            </div>
-          </div>
-
-          <div class="welcome-step">
-            <div class="ws-icon" style="background:#fef3c7; color:#b45309;"><i class="fa-solid fa-star"></i></div>
-            <div class="ws-content">
-              <div class="ws-num">Step 3</div>
-              <div class="ws-title">View Your Semester GPA</div>
-              <div class="ws-desc">Your <strong>Semester GPA card</strong> (top left) updates instantly as you type. It shows your GPA, OPM%, grade points, and promotion status — all calculated per PU rules.</div>
-            </div>
-          </div>
-
-          <div class="welcome-step">
-            <div class="ws-icon" style="background:#ffe4e6; color:#c92a2a;"><i class="fa-solid fa-award"></i></div>
-            <div class="ws-content">
-              <div class="ws-num">Step 4</div>
-              <div class="ws-title">Calculate CGPA Across Semesters</div>
-              <div class="ws-desc">In the <strong>Cumulative CGPA card</strong> (top right), check the semester chips (Sem 1, Sem 2…) you want to include. Your CGPA updates automatically.</div>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="welcome-tips">
-          <div class="tip-item tip-highlight">
-            <i class="fa-solid fa-square-poll-vertical" style="color:#0082ba;font-size:1rem;"></i>
-            <div>
-              <strong>Where to see your GPA?</strong><br>
-              After entering marks, look at the <strong>top-left blue card — "SEMESTER GPA"</strong>. It shows your GPA for the currently selected semester instantly.
-            </div>
-          </div>
-          <div class="tip-item tip-highlight">
-            <i class="fa-solid fa-chart-pie" style="color:#c92a2a;font-size:1rem;"></i>
-            <div>
-              <strong>Where to see your CGPA?</strong><br>
-              Look at the <strong>top-right card — "CUMULATIVE CGPA"</strong>. Tick the semester checkboxes at the bottom of that card to include whichever semesters you want — CGPA updates automatically.
-            </div>
-          </div>
-          <div class="tip-item"><i class="fa-solid fa-lightbulb" style="color:#be855c;"></i> <strong>Rounding rule:</strong> If you enter 71.4, the calculator shows 72 — following the PU ceiling rule (fractions count as 1 mark).</div>
-          <div class="tip-item"><i class="fa-solid fa-calculator" style="color:#0082ba;"></i> <strong>Component calculator:</strong> Click the <strong>🧮 button</strong> next to the marks field to enter Mid-term, Assignment, and Final marks separately.</div>
-          <div class="tip-item"><i class="fa-solid fa-flask" style="color:#065f46;"></i> Click the <strong>"PU Example"</strong> button in the header to load a real PU statute example with 2 semesters of data.</div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <label class="welcome-dont-show">
-          <input type="checkbox" id="chkDontShowWelcome"> Don't show this again
-        </label>
-        <button class="btn btn-primary" id="btnStartCalculating">
-          <i class="fa-solid fa-calculator"></i> Start Calculating!
-        </button>
-      </div>
-    </div>
-  </div>
 
   <script src="app.js"></script>
 </body>
