@@ -106,8 +106,7 @@
           <img src="pu_logo.png" alt="University of the Punjab Logo" class="topbar-logo" width="36" height="36" decoding="async">
         </div>
         <div class="topbar-titles">
-          <span class="topbar-uni">UNIVERSITY OF THE PUNJAB</span>
-          <h1 class="topbar-title">GPA &amp; CGPA Calculator</h1>
+          <span class="topbar-title">University of the Punjab</span>
           <span class="topbar-subtitle" id="topbarSubtitle">Gujranwala Campus</span>
         </div>
       </div>
@@ -120,18 +119,38 @@
         <span>CGPA <strong id="miniCGPA">0.00</strong></span>
       </div>
 
-      <div class="topbar-actions">
+    <!-- App navigation -->
+    <nav class="app-bottom-nav" role="tablist" aria-label="App Navigation">
+      <button class="nav-item active" id="navCalculator" data-view="viewCalculator" role="tab" aria-selected="true">
+        <i class="fa-solid fa-calculator"></i>
+        <span>Calculator</span>
+      </button>
+      <button class="nav-item" id="navSemesters" data-view="viewSemesters" role="tab" aria-selected="false">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Semesters</span>
+      </button>
+      <button class="nav-item" id="navQuick" data-view="viewQuick" role="tab" aria-selected="false">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Quick CGPA</span>
+      </button>
+      <button class="nav-item" id="navRules" data-view="viewRules" role="tab" aria-selected="false">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Rules</span>
+      </button>
+    </nav>
+    </header>
+    <main class="app-body">
+      <div class="page-heading">
+        <h1>GPA &amp; CGPA Calculator</h1>
+        <div class="topbar-actions">
         <button class="icon-btn" id="btnPrintReport" title="Print / Save PDF Result" aria-label="Print or save PDF transcript">
-          <i class="fa-solid fa-print"></i>
+          <i class="fa-solid fa-print"></i><span>Print result</span>
         </button>
         <button class="icon-btn icon-btn-danger" id="btnResetAll" title="Reset All Data" aria-label="Reset all data">
-          <i class="fa-solid fa-rotate-left"></i>
+          <i class="fa-solid fa-rotate-left"></i><span>Reset all</span>
         </button>
+        </div>
       </div>
-    </header>
-
-    <!-- Main Scrollable App Viewport -->
-    <main class="app-body">
 
       <!-- ==============================================================
            TAB 1: GPA CALCULATOR (Default Home Screen)
@@ -162,6 +181,7 @@
               <div class="score-eyebrow">Overall CGPA</div>
               <div class="score-big-row">
                 <span class="score-big-num cgpa-accent" id="displayCGPA">0.00</span>
+                <span class="score-big-max">/ 4.00</span>
               </div>
               <div class="score-meta-line">
                 <span id="activeSemesterCountText">0 Sems</span>
@@ -178,7 +198,7 @@
               <span id="heroSemStandingText">Enter marks below</span>
             </div>
             <button class="score-overview-link" id="btnGoSemesters">
-              <span>All Sems</span>
+              <span>All semesters</span>
               <i class="fa-solid fa-chevron-right"></i>
             </button>
           </div>
@@ -196,17 +216,20 @@
         </div>
 
         <!-- Active Semester Header Strip -->
+        <div class="course-panel">
         <div class="section-toolbar">
           <div class="toolbar-title">
             <span id="activeSemHeading">Semester 1 Subjects</span>
             <span class="count-chip" id="activeSemCountChip">4</span>
           </div>
           <button class="text-btn-danger" id="btnClearActiveSem" title="Clear this semester's marks">
-            <i class="fa-solid fa-eraser"></i> Clear Sem
+            <i class="fa-solid fa-eraser"></i> Clear semester
           </button>
         </div>
 
-        <!-- Subject Cards List -->
+        <div class="course-labels" aria-hidden="true">
+          <span>Subject name</span><span>Credit hours</span><span>Marks or grade</span><span>Result</span>
+        </div>
         <div class="subjects-list" id="subjectsList">
           <!-- Rendered dynamically by JS -->
         </div>
@@ -215,6 +238,7 @@
         <button class="btn-add-subject" id="btnAddCourse">
           <i class="fa-solid fa-plus"></i> Add Subject
         </button>
+        </div>
 
         <section class="app-card calculator-help" aria-labelledby="calculator-help-title">
           <h2 class="card-heading" id="calculator-help-title">How to calculate your PU GPA and CGPA</h2>
@@ -451,41 +475,22 @@
           <span class="dev-eyebrow">Developed by</span>
           <strong class="dev-author">NimraDev</strong>
         </div>
-        <p class="dev-hire-text">Want a website, web app, or custom tool built? Contact us:</p>
-        <p><a href="privacy.html">Privacy and advertising</a></p>
         <div class="dev-contact-list">
+          <a href="privacy.html" class="dev-contact-pill">Privacy and advertising</a>
           <a href="https://nimradev.site/" target="_blank" rel="noopener noreferrer" class="dev-contact-pill">
             <i class="fa-solid fa-globe"></i>
             <span>nimradev.site</span>
           </a>
           <a href="mailto:nimra.developer.8122005@gmail.com" class="dev-contact-pill">
             <i class="fa-solid fa-envelope"></i>
-            <span>nimra.developer.8122005@gmail.com</span>
+            <span>Contact</span>
           </a>
         </div>
       </footer>
 
     </main>
 
-    <!-- Bottom App Navigation Bar -->
-    <nav class="app-bottom-nav" role="tablist" aria-label="App Navigation">
-      <button class="nav-item active" id="navCalculator" data-view="viewCalculator" role="tab" aria-selected="true">
-        <i class="fa-solid fa-calculator"></i>
-        <span>GPA</span>
-      </button>
-      <button class="nav-item" id="navSemesters" data-view="viewSemesters" role="tab" aria-selected="false">
-        <i class="fa-solid fa-layer-group"></i>
-        <span>Semesters</span>
-      </button>
-      <button class="nav-item" id="navQuick" data-view="viewQuick" role="tab" aria-selected="false">
-        <i class="fa-solid fa-bolt"></i>
-        <span>Quick CGPA</span>
-      </button>
-      <button class="nav-item" id="navRules" data-view="viewRules" role="tab" aria-selected="false">
-        <i class="fa-solid fa-book-open"></i>
-        <span>Rules</span>
-      </button>
-    </nav>
+
 
   </div>
 

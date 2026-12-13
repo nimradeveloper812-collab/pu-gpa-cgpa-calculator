@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GPA & CGPA Calculator — Mobile-App UI Stylesheet
+   GPA & CGPA Calculator — Responsive UI
    Clean, intuitive app shell with bottom navigation & native bottom sheets
    ========================================================================== */
 
@@ -63,201 +63,73 @@ body {
 }
 
 /* ==========================================================================
-   App Shell (Mobile Edge-to-Edge / Desktop Centered App Frame)
+   App Shell (Responsive Layout)
    ========================================================================== */
 .app-shell {
-  width: 100%;
-  max-width: 480px;
+  --content-width: 1080px;
   min-height: 100dvh;
-  margin: 0 auto;
-  background: var(--bg-app);
-  display: flex;
-  flex-direction: column;
-  position: relative;
 }
 
-@media (min-width: 520px) {
-  body {
-    background: radial-gradient(circle at top left, #dce6f2 0%, #e7eef6 55%, #d6e2ef 100%);
-    padding: 14px 12px;
-  }
-
-  .app-shell {
-    min-height: calc(100dvh - 28px);
-    border-radius: 28px;
-    box-shadow: 0 22px 60px rgba(8, 40, 77, 0.16), 0 0 0 1px rgba(8, 40, 77, 0.08);
-    overflow-x: clip;
-  }
-}
-
-/* ==========================================================================
-   Sticky Top App Bar
-   ========================================================================== */
 .app-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 max(24px, (100% - var(--content-width)) / 2);
   position: sticky;
   top: 0;
   z-index: 40;
-  min-height: 64px;
-  padding: 8px 14px;
-  background: linear-gradient(135deg, var(--brand-navy-dark) 0%, var(--brand-navy) 100%);
-  border-bottom: 2px solid var(--brand-gold);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
 }
 
-.app-topbar.is-scrolled {
-  min-height: 54px;
-  padding: 6px 14px;
-}
-
-@media (min-width: 520px) {
-  .app-topbar {
-    border-radius: 28px 28px 0 0;
-  }
-}
-
-.topbar-brand {
+.topbar-brand, .topbar-actions, .page-heading, .icon-btn, .nav-item {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 0;
 }
 
-.topbar-logo-wrap {
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
-  background: #ffffff;
-  border: 1.5px solid var(--brand-gold);
-  padding: 2px;
-  display: flex;
-  align-items: center;
+.topbar-brand { min-height: 78px; }
+.topbar-logo { display: block; width: 48px; height: 50px; object-fit: contain; }
+.topbar-title { display: block; color: var(--brand-navy); font: bold 21px Georgia, serif; }
+.topbar-subtitle { color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.topbar-mini-score { display: none; }
+.app-bottom-nav { display: flex; align-self: stretch; gap: 24px; }
+.nav-item {
   justify-content: center;
-  flex-shrink: 0;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-}
-
-.topbar-logo {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.topbar-titles {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: 1px;
-  transition: opacity 0.18s ease;
-}
-
-.topbar-uni {
-  font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #f6d594;
-  line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.topbar-title {
-  font-size: 0.96rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1.18;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.topbar-subtitle {
-  font-size: 0.69rem;
-  font-weight: 700;
-  color: #a9e2ff;
-  letter-spacing: 0.02em;
-  line-height: 1.15;
-}
-
-/* Compact live score pill shown in top bar when scrolled down */
-.topbar-mini-score {
-  display: none;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  font-size: 0.76rem;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  white-space: nowrap;
-}
-
-.topbar-mini-score strong {
-  color: #ffffff;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.topbar-mini-score .mini-sep {
-  opacity: 0.45;
-}
-
-.app-topbar.is-scrolled .topbar-titles {
-  display: none;
-}
-
-.app-topbar.is-scrolled .topbar-mini-score {
-  display: inline-flex;
-}
-
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.icon-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 3px 6px 0;
   cursor: pointer;
-  transition: var(--transition);
 }
 
-.icon-btn:hover {
-  background: rgba(255, 255, 255, 0.22);
+.nav-item:hover, .nav-item.active { color: #1456a1; }
+.nav-item.active { border-color: #1456a1; font-weight: 800; }
+.app-body { max-width: var(--content-width); margin: auto; width: calc(100% - 48px); }
+.page-heading { justify-content: space-between; margin: 30px 0 20px; }
+.page-heading h1 { color: var(--brand-navy); font-size: clamp(22px, 3vw, 30px); letter-spacing: -.04em; }
+.icon-btn {
+  border: 1px solid #cedae7;
+  border-radius: 9px;
+  background: white;
+  color: var(--brand-navy);
+  padding: 0 15px;
+  height: 40px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
 }
-
-.icon-btn:active {
-  transform: scale(0.94);
-}
-
-.icon-btn-danger {
-  color: #ffd5d5;
-  border-color: rgba(255, 160, 160, 0.28);
-}
-
-/* ==========================================================================
-   Main App Viewport & Views
-   ========================================================================== */
-.app-body {
-  flex: 1;
-  padding: 14px 14px 20px;
+.icon-btn:hover { background: #edf4ff; }
+.icon-btn-danger { order: -1; color: var(--text-secondary); }
+.icon-btn-danger:hover { color: var(--brand-crimson); background: #fff5f5; }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid #2689dc;
+  outline-offset: 2px;
 }
 
 .app-view {
@@ -313,16 +185,17 @@ body {
    Tab 1: Unified Score Hero Card
    ========================================================================== */
 .score-hero-card {
-  background: linear-gradient(145deg, #061d38 0%, #0b3360 58%, #006696 100%);
-  border-radius: 20px;
-  padding: 16px 16px 0;
+  background: linear-gradient(90deg, #0b284f 35%, transparent 70%), #0b284f url("campus.jpg") bottom right / auto 98% no-repeat;
+  border-radius: 18px;
+  padding: 28px 34px 0;
   color: #ffffff;
-  box-shadow: var(--shadow-hero);
+  box-shadow: 0 6px 16px #08284d14;
   overflow: hidden;
   position: relative;
 }
 
 .score-hero-grid {
+  max-width: 460px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -336,21 +209,16 @@ body {
 }
 
 .score-col-right {
-  text-align: right;
-  align-items: flex-end;
+  padding-left: 32px;
 }
 
 .score-eyebrow {
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: #f6d594;
-  margin-bottom: 3px;
-}
-
-.score-col-right .score-eyebrow {
-  color: #9be0ff;
+  color: #d9e7fa;
+  margin-bottom: 9px;
 }
 
 .score-big-row {
@@ -361,7 +229,7 @@ body {
 }
 
 .score-big-num {
-  font-size: 2.15rem;
+  font-size: 3.1rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -369,7 +237,7 @@ body {
 }
 
 .score-big-num.cgpa-accent {
-  color: #7ee0ff;
+  color: #ffd384;
 }
 
 .score-big-max {
@@ -379,8 +247,8 @@ body {
 }
 
 .score-meta-line {
-  margin-top: 5px;
-  font-size: 0.74rem;
+  margin-top: 10px;
+  font-size: 0.82rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.78);
   display: flex;
@@ -391,14 +259,14 @@ body {
 
 .score-divider {
   width: 1px;
-  height: 54px;
+  height: 86px;
   background: rgba(255, 255, 255, 0.16);
 }
 
 .score-status-row {
-  margin-top: 13px;
-  padding-top: 10px;
-  padding-bottom: 12px;
+  max-width: 436px;
+  margin-top: 18px;
+  padding: 14px 0 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: center;
@@ -454,14 +322,14 @@ body {
 }
 
 .score-progress-track {
-  height: 4px;
-  margin: 0 -16px;
+  height: 3px;
+  margin: 0 -34px;
   background: rgba(255, 255, 255, 0.12);
 }
 
 .score-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #f59e0b 0%, #38bdf8 55%, #34d399 100%);
+  background: #eaba69;
   transition: width 0.35s ease;
 }
 
@@ -469,8 +337,7 @@ body {
    Horizontal Semester Pills Strip
    ========================================================================== */
 .sem-strip-wrapper {
-  margin: 14px -14px 12px;
-  padding: 0 14px;
+  margin: 20px 0 16px;
 }
 
 .sem-strip {
@@ -487,11 +354,12 @@ body {
 }
 
 .sem-pill-btn {
-  flex-shrink: 0;
+  flex: 1 0 auto;
+  justify-content: center;
   scroll-snap-align: start;
-  height: 38px;
-  padding: 0 13px;
-  border-radius: 999px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
   border: 1px solid var(--border-color);
   background: var(--bg-card);
   color: var(--text-secondary);
@@ -1439,12 +1307,6 @@ body {
   color: var(--brand-navy);
 }
 
-.dev-hire-text {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  margin-top: 4px;
-}
-
 .dev-contact-list {
   display: flex;
   flex-wrap: wrap;
@@ -1457,12 +1319,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
   color: var(--brand-navy);
-  font-size: 0.74rem;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
   transition: var(--transition);
@@ -1486,81 +1347,7 @@ body {
 }
 
 /* ==========================================================================
-   Sticky Bottom App Navigation Bar
-   ========================================================================== */
-.app-bottom-nav {
-  position: sticky;
-  bottom: 0;
-  z-index: 40;
-  margin-top: auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid var(--border-color);
-  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-}
-
-@media (min-width: 520px) {
-  .app-bottom-nav {
-    border-radius: 0 0 28px 28px;
-  }
-}
-
-.nav-item {
-  border: none;
-  background: transparent;
-  padding: 5px 4px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  color: var(--text-muted);
-  font-family: inherit;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.nav-item:focus {
-  outline: none;
-}
-
-.nav-item:focus-visible {
-  outline: 2px solid var(--brand-blue);
-  outline-offset: -2px;
-  border-radius: 12px;
-}
-
-.nav-item i {
-  font-size: 1.05rem;
-  width: 44px;
-  height: 26px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition);
-}
-
-.nav-item span {
-  font-size: 0.68rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.nav-item.active {
-  color: var(--brand-navy);
-}
-
-.nav-item.active i {
-  background: var(--brand-blue-soft);
-  color: var(--brand-blue);
-}
-
-/* ==========================================================================
-   Bottom Sheet Modals
+   Sticky Dialogs
    ========================================================================== */
 .sheet-overlay {
   position: fixed;
@@ -1736,6 +1523,163 @@ body {
 /* ==========================================================================
    Print / PDF Transcript Stylesheet
    ========================================================================== */
+.course-labels { display: none; }
+.course-panel { margin-bottom: 24px; }
+.calculator-help p, .grading-guide p { font-size: 15px; line-height: 1.75; }
+.grading-guide { max-width: 780px; padding-block: 32px; }
+.grading-guide header { margin-bottom: 26px; }
+.grading-guide header > p:first-child a, .grading-guide footer a { font-weight: 700; }
+.grading-guide h1, .grading-guide h2 { color: var(--brand-navy); letter-spacing: -.025em; }
+.grading-guide .rules-table :is(td, th) { padding: 11px; font-size: 14px; }
+.app-body a, .grading-guide a { color: #165593; text-underline-offset: 3px; }
+.section-toolbar { margin: 0 0 12px; }
+.toolbar-title { font-size: 17px; }
+.count-chip { color: #175694; background: #e5effc; }
+.subject-card { scroll-margin-block: 95px; }
+.score-meta-line { flex-wrap: wrap; }
+.subject-name-input::placeholder, .input-marks::placeholder { color: #697d93; font-weight: 500; }
+.btn-remove-course { color: #677e97; }
+.app-shell .nav-item:focus-visible { outline-offset: -4px; }
+.dev-footer { padding-bottom: 30px; }
+
+@media (min-width: 800px) {
+  .course-panel {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    padding: 22px 24px;
+    --columns: minmax(150px, 1.3fr) minmax(104px, .54fr) minmax(238px, 1.2fr) 86px 32px;
+  }
+  .course-labels, .subject-card {
+    display: grid;
+    grid-template-columns: var(--columns);
+    align-items: center;
+    gap: 18px;
+  }
+  .course-labels {
+    color: #53677f;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 20px 0 2px;
+  }
+  .course-labels span:last-child { text-align: center; }
+  .subjects-list { gap: 0; }
+  .subject-card, .subject-card:focus-within {
+    padding: 10px 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .subject-card + .subject-card { border-top: 1px solid #edf1f6; }
+  .subject-top, .subject-bottom { display: contents; }
+  .btn-remove-course { grid-column: 5; grid-row: 1; }
+  .subject-card :is(input,select,.btn-open-comp,.btn-mode-pill) {
+    border: 1px solid #d6e0ea;
+    border-radius: 8px;
+    height: 42px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .subject-card :is(input,select):focus { border-color: #2272be; box-shadow: 0 0 0 3px #2272be18; }
+  .subject-card .subject-name-input { padding: 0 13px; width: 100%; }
+  .subject-card .btn-mode-pill, .subject-card .btn-open-comp {
+    color: #175694;
+    background: #f0f6ff;
+    border-color: #d7e5f8;
+  }
+  .subject-card .btn-mode-pill { font-size: 12px; padding-inline: 14px; }
+  .subject-card :is(.btn-open-comp,.btn-mode-pill):hover { background: #dcecff; }
+  .marks-input-wrap { gap: 8px; }
+  .subject-result-box { border: none; background: transparent; padding: 0; }
+  .btn-add-subject { border-radius: 9px; background: #f6faff; color: #165593; border: 1px dashed #91afce; }
+  .app-card { padding: 24px; margin-bottom: 20px; }
+  .card-heading, .card-heading-sm { font-size: 18px; }
+  .card-sub, .field-group label, .faq-item summary, .faq-item p, .clean-rules-list { font-size: 14px; }
+  .semesters-overview-list, #viewQuick.active {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: start;
+    gap: 18px;
+  }
+  #viewRules { max-width: 850px; margin-inline: auto; }
+  .app-topbar.is-scrolled .topbar-mini-score {
+    display: flex;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--brand-navy);
+  }
+}
+
+@media (max-width: 1000px) {
+  .subject-card .input-marks { padding-inline: 6px; }
+  .input-marks::placeholder { font-size: 12px; }
+  .app-bottom-nav { gap: 10px; }
+  .nav-item { font-size: 13px; gap: 6px; }
+  .app-topbar.is-scrolled .topbar-mini-score { display: none; }
+  .score-hero-card { background-size: 100% 100%, 62% auto; }
+  .score-status-row { max-width: 375px; }
+  .score-hero-grid { max-width: 395px; }
+  .score-col-right { padding-left: 12px; }
+  .sem-pill-btn { padding-inline: 7px; }
+}
+
+@media (max-width: 799px) {
+  .app-body { width: min(100% - 28px, 600px); padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .app-topbar { padding: 0 14px; }
+  .topbar-brand { min-height: 64px; }
+  .topbar-title { font-size: 18px; }
+  .topbar-subtitle { font-size: 12px; }
+  .topbar-logo { width: 38px; height: 42px; }
+  .app-topbar.is-scrolled .topbar-titles { display: none; }
+  .app-topbar.is-scrolled .topbar-mini-score { display: flex; gap: 8px; font-size: 14px; }
+  .app-bottom-nav {
+    position: fixed;
+    inset: auto 0 0;
+    background: white;
+    border-top: 1px solid var(--border-color);
+    padding-bottom: env(safe-area-inset-bottom);
+    gap: 0;
+  }
+  .nav-item { flex: 1; flex-direction: column; min-height: 62px; font-size: 11px; white-space: nowrap; }
+  .nav-item i { font-size: 17px; }
+  .page-heading { margin: 18px 0 14px; }
+  .page-heading h1 { font-size: clamp(16px, 4.95vw, 23px); }
+  .icon-btn { height: 36px; padding: 0 10px; }
+  .icon-btn span { display: none; }
+  .topbar-actions { gap: 6px; }
+  .score-hero-card {
+    padding: 22px 18px 0;
+    background: linear-gradient(90deg,#0b284f 8%, #0b284fa8), #0b284f url("campus.jpg") bottom right / auto 98% no-repeat;
+  }
+  .score-hero-grid, .score-status-row { max-width: none; }
+  .score-big-num { font-size: 36px; }
+  .score-big-max { font-size: 12px; }
+  .score-eyebrow { font-size: 11px; letter-spacing: .04em; }
+  .score-meta-line { font-size: 11px; }
+  .score-col-right { padding-left: 2px; align-items: flex-end; }
+  .score-status-row { margin-top: 14px; padding: 12px 0; }
+  .score-overview-link, .status-pill { font-size: 11px; padding: 6px 8px; }
+  .sem-strip-wrapper { margin: 12px 0; }
+  .sem-pill-btn { height: 39px; padding-inline: 13px; }
+  .toolbar-title { font-size: 15px; }
+  .subject-result-box { min-width: 58px; padding-inline: 3px; }
+  .subject-name-input { width: 100%; }
+  .input-marks { padding-inline: 6px; }
+  .input-marks::placeholder { font-size: 12px; }
+  .grading-guide .rules-table :is(td, th) { padding: 8px 4px; font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .score-hero-card { padding-inline: 12px; }
+  .score-status-row > button, .status-pill { padding-inline: 4px; font-size: 10px; }
+  .toolbar-title { font-size: 13px; }
+  .text-btn-danger { font-size: 11px; }
+  .subject-bottom { flex-wrap: wrap; }
+  .subject-entry-area { flex-basis: 100%; }
+  .subject-result-box { flex-direction: row; width: 100%; min-height: 30px; gap: 8px; }
+}
+
 .print-transcript {
   display: none;
 }

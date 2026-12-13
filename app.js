@@ -359,13 +359,19 @@ function renderSemesterPills(metrics) {
 
     btn.appendChild(labelSpan);
     btn.appendChild(gpaSpan);
-    btn.addEventListener('click', () => setActiveTab(semNum));
+    btn.addEventListener('click', () => {
+      setActiveTab(semNum);
+      pillsContainer.querySelector('.active')?.focus({ preventScroll: true });
+    });
     pillsContainer.appendChild(btn);
   });
 
   const activePill = pillsContainer.querySelector('.sem-pill-btn.active');
-  if (activePill && typeof activePill.scrollIntoView === 'function') {
-    activePill.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+  if (activePill && pillsContainer.scrollWidth > pillsContainer.clientWidth) {
+    const offset = activePill.getBoundingClientRect().left - pillsContainer.getBoundingClientRect().left;
+    if (offset < 0 || offset + activePill.offsetWidth > pillsContainer.clientWidth) {
+      pillsContainer.scrollLeft += offset - (pillsContainer.clientWidth - activePill.offsetWidth) / 2;
+    }
   }
 }
 
@@ -400,7 +406,7 @@ function renderActiveSemesterSubjects() {
           ${[1, 2, 3, 4, 5, 6].map(ch => `<option value="${ch}" ${course.credits === ch ? 'selected' : ''}>${ch} CH</option>`).join('')}
         </select>
         <button class="btn-remove-course" title="Remove subject" aria-label="Remove Subject ${courseIdx + 1}">
-          <i class="fa-solid fa-xmark"></i>
+          <i class="fa-regular fa-trash-can"></i>
         </button>
       </div>
       <div class="subject-bottom">
@@ -634,7 +640,7 @@ function updateAllCalculations() {
 
   if (displayCGPA) displayCGPA.textContent = metrics.finalCGPA.toFixed(2);
   if (activeSemCountEl) {
-    activeSemCountEl.textContent = `${metrics.activeSemesterCount} Sem${metrics.activeSemesterCount === 1 ? '' : 's'}`;
+    activeSemCountEl.textContent = `${metrics.activeSemesterCount} semester${metrics.activeSemesterCount === 1 ? '' : 's'}`;
   }
   if (displayTotalCredits) displayTotalCredits.textContent = `${metrics.overallCredits} CH`;
 
@@ -731,7 +737,7 @@ function switchView(viewId, updateHash = true) {
 function updateTopbarScrollState() {
   const topbar = document.querySelector('.app-topbar');
   if (!topbar) return;
-  const shouldCompact = appState.activeView === 'viewCalculator' && window.scrollY > 125;
+  const shouldCompact = appState.activeView === 'viewCalculator' && window.scrollY > 260;
   topbar.classList.toggle('is-scrolled', shouldCompact);
 }
 
