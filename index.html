@@ -97,7 +97,39 @@
 
 </head>
 <body>
-  <div class="app-shell">
+  <section id="welcome" aria-labelledby="accountTitle">
+    <div class="welcome-card">
+      <div class="welcome-campus">
+        <div class="welcome-brand"><img src="pu_logo.png" alt="" width="48" height="55">University of the Punjab</div>
+        <h2>GPA &amp; CGPA Calculator</h2>
+        <p>Track your progress across all eight semesters.</p>
+      </div>
+      <div class="welcome-panel">
+        <form id="accountForm">
+          <div class="auth-switch" role="group" aria-label="Account options">
+            <button type="button" id="loginMode" aria-pressed="true">Log in</button>
+            <button type="button" id="signupMode" aria-pressed="false">Sign up</button>
+          </div>
+          <h2 id="accountTitle">Welcome back</h2>
+          <p id="accountMessage" role="status">Log in to access your saved results.</p>
+          <label class="field-group">Email address
+            <input id="accountEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </label>
+          <label class="field-group">Password
+            <input id="accountPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          </label>
+          <button type="submit" class="btn-primary-full" id="authSubmit" disabled>Log in</button>
+          <button type="button" id="guestEntry" disabled>Continue as guest</button>
+        </form>
+        <div id="loadProblem" hidden>
+          <p role="alert">Your saved results could not be loaded.</p>
+          <button type="button" class="btn-primary-full" id="reloadAccount">Try again</button>
+          <button type="button" id="leaveAccount">Logout</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="app-shell" hidden>
 
     <!-- Sticky Mobile App Top Bar -->
     <header class="app-topbar">
@@ -140,10 +172,9 @@
     </nav>
     </header>
     <main class="app-body">
-      <div class="account-bar" id="accountBar" hidden>
-        <span role="status" id="syncStatus">Checking account…</span>
-        <button id="retrySync" hidden>Retry</button>
-        <button id="accountButton">Sign in / Sign up</button>
+      <div id="syncIssue" hidden>
+        <span role="alert" id="syncStatus"></span>
+        <button id="retrySync">Retry</button>
       </div>
       <div class="page-heading">
         <h1>GPA &amp; CGPA Calculator</h1>
@@ -153,6 +184,9 @@
         </button>
         <button class="icon-btn icon-btn-danger" id="btnResetAll" title="Reset All Data" aria-label="Reset all data">
           <i class="fa-solid fa-rotate-left"></i><span>Reset all</span>
+        </button>
+        <button class="icon-btn" id="signOut" hidden title="Logout" aria-label="Logout">
+          <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i><span>Logout</span>
         </button>
         </div>
       </div>
@@ -520,26 +554,11 @@
   <!-- PRINT TRANSCRIPT CONTAINER (Only visible when printing) -->
   <div class="print-transcript" id="printTranscript"></div>
 
-  <dialog id="accountDialog" aria-labelledby="accountTitle">
-    <form id="accountForm">
-      <h2 id="accountTitle">Sign in to save your results</h2>
-      <p id="accountMessage" role="status"></p>
-      <div id="credentials">
-        <label class="field-group">Email
-          <input id="accountEmail" type="email" autocomplete="email" required>
-        </label>
-        <label class="field-group">Password
-          <input id="accountPassword" type="password" autocomplete="current-password" required>
-        </label>
-        <button type="submit" class="btn-primary-full" id="authSubmit">Sign in</button>
-        <button type="button" id="authMode">Create an account</button>
-      </div>
-      <div id="accountActions" hidden>
-        <button type="button" class="btn-primary-full" id="importGuest" hidden>Copy guest results to my account</button>
-        <button type="button" id="signOut">Sign out</button>
-      </div>
-      <button type="button" id="closeAccount">Close</button>
-    </form>
+  <dialog id="importDialog" aria-labelledby="importTitle">
+    <h2 id="importTitle">Use your guest results?</h2>
+    <p>Copy the semesters saved on this device into your new account. The original stays on this device.</p>
+    <button type="button" class="btn-primary-full" id="importGuest">Copy my results</button>
+    <button type="button" id="skipImport">Start fresh</button>
   </dialog>
   <script defer src="app.js"></script>
   <script defer src="accounts.js"></script>

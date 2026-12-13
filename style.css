@@ -110,41 +110,65 @@ body {
 .nav-item:hover, .nav-item.active { color: #1456a1; }
 .nav-item.active { border-color: #1456a1; font-weight: 800; }
 .app-body { max-width: var(--content-width); margin: auto; width: calc(100% - 48px); }
-.account-bar:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-  font-size: 13px;
-  color: var(--text-secondary);
+#welcome:not([hidden]) {
+  min-height: 100dvh;
+  padding: 32px 20px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at top left, #dceaf8, transparent 65%), #f3f6fa;
 }
-.account-bar span { flex: 1; }
-.account-bar button, #accountForm button:not(.btn-primary-full) {
-  border: none;
-  padding: 9px 12px;
-  color: #154e89;
-  background: var(--bg-muted);
-  font: inherit;
-  font-weight: 700;
-  border-radius: 9px;
-  cursor: pointer;
+.welcome-card {
+  width: min(100%, 940px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 24px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 20px 65px #08284d1c;
 }
-#accountBar #accountButton { color: white; background: var(--brand-navy); }
-#accountBar [hidden], #accountForm [hidden] { display: none; }
-#accountDialog {
-  width: min(92%, 410px);
-  margin: auto;
-  padding: 24px;
-  border: none;
-  border-radius: 18px;
-  color: var(--brand-navy);
-  box-shadow: var(--shadow-hero);
+.welcome-campus {
+  background: linear-gradient(#0b284f 40%, transparent 76%), #0b284f url("campus.jpg") center bottom / 100% auto no-repeat;
+  padding: 46px 40px;
+  color: white;
 }
-#accountDialog::backdrop { background: #05193099; }
-#accountForm { font-size: 14px; }
-#accountMessage { margin: 10px 0; color: var(--text-secondary); overflow-wrap: anywhere; }
-#accountForm label, #accountForm button { width: 100%; margin-top: 12px; }
-#accountForm button:disabled { opacity: .6; }
+.welcome-brand { display: flex; align-items: center; gap: 14px; font: bold 22px Georgia, serif; }
+.welcome-brand img { object-fit: contain; background: white; border-radius: 12px; padding: 5px; }
+.welcome-campus h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; letter-spacing: -.04em; margin: 58px 0 14px; max-width: 340px; }
+.welcome-campus p { color: #dae9fa; font-size: 16px; max-width: 290px; }
+.welcome-panel { align-self: center; padding: 48px clamp(30px, 4vw, 54px); }
+#accountForm, #importDialog, #loadProblem { font-size: 14px; color: var(--brand-navy); }
+.auth-switch { display: flex; padding: 4px; background: var(--bg-muted); border-radius: 12px; margin-bottom: 30px; }
+#welcome button:not(.btn-primary-full), #skipImport, #retrySync {
+  border: none; background: transparent; cursor: pointer; font: inherit; font-weight: 700;
+  color: #245785; padding: 11px; border-radius: 9px;
+}
+.auth-switch button { flex: 1; }
+#welcome .auth-switch button[aria-pressed="true"] { background: white; box-shadow: 0 1px 5px #08284d20; color: var(--brand-navy); }
+#accountTitle { font-size: 26px; letter-spacing: -.035em; }
+#accountMessage, #importDialog p { margin: 6px 0 20px; color: var(--text-secondary); overflow-wrap: anywhere; }
+#accountForm label { gap: 7px; margin: 16px 0; font-weight: 700; }
+#accountForm input { font-weight: 500; background: white; height: 48px; }
+#welcome .btn-primary-full { margin-top: 8px; background: #104b87; }
+#welcome .btn-primary-full:hover { background: var(--brand-navy); }
+#welcome button:disabled { opacity: .55; cursor: wait; }
+#guestEntry, #leaveAccount, #skipImport { width: 100%; margin-top: 10px; }
+#importDialog { width: min(92%, 410px); margin: auto; padding: 24px; border: none; border-radius: 18px; }
+#importDialog::backdrop { background: #05193099; }
+#syncIssue:not([hidden]) { margin-top: 12px; color: var(--brand-crimson); font-size: 14px; }
+#signOut[hidden] { display: none; }
+@media(max-width: 720px) {
+  #welcome:not([hidden]) { padding: 14px; }
+  .welcome-card { max-width: 450px; grid-template-columns: 1fr; border-radius: 18px; }
+  .welcome-campus { padding: 22px; background: linear-gradient(90deg,#0b284f 28%,#0b284f90), #0b284f url("campus.jpg") right bottom / auto 100% no-repeat; }
+  .welcome-brand { font-size: 17px; gap: 10px; }
+  .welcome-brand img { width: 34px; height: 39px; }
+  .welcome-campus h2 { font-size: 22px; margin: 16px 0 0; }
+  .welcome-campus p { display: none; }
+  .welcome-panel { padding: 24px 20px 16px; }
+  .auth-switch { margin-bottom: 18px; }
+  #accountTitle { font-size: 22px; }
+  .page-heading { flex-wrap: wrap; }
+}
 .page-heading { justify-content: space-between; margin: 30px 0 20px; }
 .page-heading h1 { color: var(--brand-navy); font-size: clamp(22px, 3vw, 30px); letter-spacing: -.04em; }
 .icon-btn {

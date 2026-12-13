@@ -6,16 +6,19 @@ const publishableKey = 'sb_publishable_O_oVeyfhLzz3cY-q1QMPPw_qcynkVVA';
 
 async function startAccounts() {
   const byId = id => document.getElementById(id);
-  const bar = byId('accountBar');
-  const dialog = byId('accountDialog');
+  const welcome = byId('welcome');
+  const issue = byId('syncIssue');
+  const dialog = byId('importDialog');
   const message = byId('accountMessage');
   const status = byId('syncStatus');
-  const account = byId('accountButton');
+  const logout = byId('signOut');
+  const guest = byId('guestEntry');
   const retry = byId('retrySync');
   const form = byId('accountForm');
   const password = byId('accountPassword');
   const submit = byId('authSubmit');
-  const mode = byId('authMode');
+  const login = byId('loginMode');
+  const signup = byId('signupMode');
   const guestCopy = byId('importGuest');
   const shell = document.querySelector('.app-shell');
   let client;
@@ -41,8 +44,7 @@ async function startAccounts() {
   function queueSave(record) {
     pending = structuredClone(record);
     if (conflict) return;
-    status.textContent = 'Saving…';
-    retry.hidden = true;
+    issue.hidden = true;
     clearTimeout(timer);
     timer = setTimeout(flush, 400);
   }
@@ -63,19 +65,17 @@ async function startAccounts() {
         conflict = true;
         status.textContent = 'Another save exists. Copy your edits before reloading.';
         retry.textContent = 'Reload saved results';
-        retry.hidden = false;
+        issue.hidden = false;
         return;
       }
       revision = data.revision;
-      guestCopy.hidden = true;
       if (pending === snapshot) {
         pending = null;
-        status.textContent = 'Saved to your account';
-        retry.hidden = true;
+        issue.hidden = true;
       }
     } catch {
       status.textContent = 'Unsaved changes. Check your connection.';
-      retry.hidden = false;
+      issue.hidden = false;
     } finally {
       writing = false;
       if (pending && pending !== snapshot && !conflict) flush();
@@ -98,27 +98,30 @@ async function startAccounts() {
 
   function setMode(create) {
     registering = create;
-    byId('accountTitle').textContent = create ? 'Create an account' : 'Sign in to save your results';
-    submit.textContent = create ? 'Create account' : 'Sign in';
-    mode.textContent = create ? 'Already registered? Sign in' : 'New here? Sign up';
+    login.setAttribute('aria-pressed', String(!create));
+    signup.setAttribute('aria-pressed', String(create));
+    byId('accountTitle').textContent = create ? 'Create your account' : 'Welcome back';
+    submit.textContent = create ? 'Create account' : 'Log in';
     password.autocomplete = create ? 'new-password' : 'current-password';
     password.minLength = create ? 8 : 1;
-    message.textContent = create ? 'Use at least 8 characters.' : 'Access your saved semesters on any device.';
+    password.placeholder = create ? 'At least 8 characters' : 'Enter your password';
+    message.textContent = create ? 'Save your semesters and access them on any device.' : 'Log in to access your saved results.';
   }
-  mode.onclick = () => setMode(!registering);
-  byId('closeAccount').onclick = () => dialog.close();
-  dialog.onclose = () => form.reset();
-  account.onclick = () => {
-    if (user) {
-      byId('accountTitle').textContent = 'Your account';
-      message.textContent = user.email;
-    } else setMode(false);
-    dialog.showModal();
-  };
+  function openCalculator() {
+    welcome.hidden = true;
+    shell.hidden = false;
+    logout.hidden = !user;
+    updateTopbarScrollState();
+  }
+  login.onclick = () => setMode(false);
+  signup.onclick = () => setMode(true);
+  guest.onclick = () => { form.reset(); openCalculator(); };
+  byId('skipImport').onclick = () => dialog.close();
+  byId('reloadAccount').onclick = () => location.reload();
   form.onsubmit = async event => {
     event.preventDefault();
     if (user || submit.disabled) return;
-    submit.disabled = mode.disabled = true;
+    submit.disabled = login.disabled = signup.disabled = guest.disabled = true;
     const details = { email: byId('accountEmail').value.trim(), password: password.value };
     try {
       const { data, error } = registering
@@ -132,20 +135,21 @@ async function startAccounts() {
     } catch (error) {
       message.textContent = error.message || 'Sign-in failed. Please retry.';
     } finally {
-      submit.disabled = mode.disabled = false;
+      submit.disabled = login.disabled = signup.disabled = guest.disabled = false;
     }
   };
-  byId('signOut').onclick = async () => {
+  logout.onclick = byId('leaveAccount').onclick = async () => {
+    if (writing) return showToast('Finishing your save. Try Logout again in a moment.');
     await flush();
     if (pending) {
-      message.textContent = 'Your changes are still unsaved. Close this panel and check the save status.';
+      showToast('Changes are unsaved. Please retry the save before logging out.');
       return;
     }
     signingOut = true;
     const { error } = await client.auth.signOut({ scope: 'local' });
     if (error) {
       signingOut = false;
-      message.textContent = 'Sign-out failed. Please retry.';
+      showToast('Logout failed. Please try again.');
     } else location.reload();
   };
   guestCopy.onclick = () => {
@@ -158,12 +162,12 @@ async function startAccounts() {
       dialog.close();
       showToast('Copied. Guest results also remain on this device.');
     } catch {
-      message.textContent = 'Could not read guest results.';
+      dialog.close();
+      showToast('Could not read guest results.');
     }
   };
 
-  bar.hidden = false;
-  shell.inert = true;
+
   try {
     const sdk = document.createElement('script');
     sdk.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
@@ -180,15 +184,13 @@ async function startAccounts() {
     if (error) throw error;
     user = data.session?.user;
     if (!user) {
-      status.textContent = 'Guest · Saved on this device';
+      submit.disabled = guest.disabled = false;
       return;
     }
     client.auth.onAuthStateChange(event => {
       if (event === 'SIGNED_OUT' && !signingOut) location.reload();
     });
-    account.textContent = 'My account';
-    byId('credentials').hidden = true;
-    byId('accountActions').hidden = false;
+    form.hidden = true;
     const result = await client.from('gpa_records').select('record,revision')
       .eq('user_id', user.id).maybeSingle();
     if (result.error) throw result.error;
@@ -197,20 +199,28 @@ async function startAccounts() {
       revision = result.data.revision;
     } else {
       resetStateToDefaults();
-      guestCopy.hidden = !localStorage.getItem(STORAGE_KEY);
     }
     redraw();
     window.saveAccountRecord = queueSave;
-    status.textContent = revision ? 'Saved to your account' : 'Signed in · Auto-save on';
-    if (!guestCopy.hidden) queueMicrotask(() => account.click());
+    openCalculator();
+    if (!revision && appHasGuestResults()) dialog.showModal();
   } catch {
-    status.textContent = 'Cloud unavailable · Guest mode';
-    retry.hidden = false;
-    account.hidden = !user;
-    loadStateFromStorage();
-    redraw();
-  } finally {
-    shell.inert = false;
+    if (user) {
+      byId('loadProblem').hidden = false;
+    } else {
+      login.disabled = signup.disabled = true;
+      message.textContent = 'Login is unavailable. Refresh to retry or continue as guest.';
+      guest.disabled = false;
+    }
+  }
+}
+
+function appHasGuestResults() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY))?.semesters.some(semester =>
+      semester.courses.some(course => course.name || course.rawMarks || course.mode === 'grade'));
+  } catch {
+    return false;
   }
 }
 
