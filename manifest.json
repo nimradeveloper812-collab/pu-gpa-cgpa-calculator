@@ -10,13 +10,13 @@
   "theme_color": "#08284d",
   "icons": [
     {
-      "src": "pu_logo.png",
-      "sizes": "436x448",
+      "src": "/favicon.png",
+      "sizes": "96x96",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "logo.svg",
+      "src": "/pu-emblem.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

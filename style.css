@@ -89,7 +89,7 @@ body {
 }
 
 .topbar-brand { min-height: 78px; }
-.topbar-logo { display: block; width: 48px; height: 50px; object-fit: contain; }
+.topbar-logo { display: block; width: 60px; height: 62px; object-fit: contain; }
 .topbar-title { display: block; color: var(--brand-navy); font: bold 21px Georgia, serif; }
 .topbar-subtitle { color: var(--text-secondary); font-size: 13px; font-weight: 600; }
 .topbar-mini-score { display: none; }
@@ -132,8 +132,18 @@ body {
   color: white;
 }
 .welcome-brand { display: flex; align-items: center; gap: 14px; font: bold 22px Georgia, serif; }
-.welcome-brand img { object-fit: contain; background: white; border-radius: 12px; padding: 5px; }
-.welcome-campus h1 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; letter-spacing: -.04em; margin: 58px 0 14px; max-width: 340px; }
+.welcome-brand img { flex: none; object-fit: contain; background: white; border-radius: 12px; padding: 4px; }
+.grading-guide .guide-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--brand-navy);
+  font: bold clamp(18px, 4vw, 22px) Georgia, serif;
+  text-decoration: none;
+}
+.guide-brand img { object-fit: contain; background: white; border-radius: 10px; padding: 3px; }
+.welcome-campus h1 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; letter-spacing: -.04em; margin: 39px 0 14px; max-width: 340px; }
 .welcome-campus p { color: #dae9fa; font-size: 16px; max-width: 290px; }
 .welcome-panel { align-self: center; padding: 48px clamp(30px, 4vw, 54px); }
 #accountForm, #importDialog, #loadProblem { font-size: 14px; color: var(--brand-navy); }
@@ -167,7 +177,7 @@ body {
   .welcome-card { max-width: 450px; grid-template-columns: 1fr; border-radius: 18px; }
   .welcome-campus { padding: 22px; background: linear-gradient(90deg,#0b284f 28%,#0b284f90), #0b284f url("campus.jpg") right bottom / auto 100% no-repeat; }
   .welcome-brand { font-size: 17px; gap: 10px; }
-  .welcome-brand img { width: 34px; height: 39px; }
+  .welcome-brand img { width: 52px; height: 54px; }
   .welcome-campus h1 { font-size: 22px; margin: 16px 0 0; }
   .welcome-campus p { display: none; }
   .welcome-panel { padding: 24px 20px 16px; }
@@ -1612,7 +1622,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   .topbar-brand { min-height: 64px; }
   .topbar-title { font-size: 18px; }
   .topbar-subtitle { font-size: 12px; }
-  .topbar-logo { width: 38px; height: 42px; }
+  .topbar-logo { width: 46px; height: 48px; }
   .app-topbar.is-scrolled .topbar-mini-score { display: flex; gap: 6px; font-size: clamp(12px, 3.5vw, 14px); }
   .app-bottom-nav {
     position: fixed;
