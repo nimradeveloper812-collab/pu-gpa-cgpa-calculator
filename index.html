@@ -60,7 +60,7 @@
     "featureList": [
       "Semester 1 to 8 GPA & Overall CGPA calculation",
       "Official PU fraction ceiling rounding rule (e.g. 71.4 to 72)",
-      "Mid, Sessional, and Final component marks breakdown",
+      "Live semester GPA and overall CGPA while entering marks",
       "Quick CGPA combiner and Target CGPA estimator",
       "Printable GPA & CGPA result sheet"
     ],
@@ -113,7 +113,7 @@
 
       <!-- Compact live pill shown when scrolled past hero card -->
       <div class="topbar-mini-score" id="topbarMiniScore" aria-live="polite">
-        <span id="miniSemLabel">S1</span>
+        <span id="miniSemLabel">Sem 1 GPA</span>
         <strong id="miniSemGPA">0.00</strong>
         <span class="mini-sep">·</span>
         <span>CGPA <strong id="miniCGPA">0.00</strong></span>
@@ -492,49 +492,6 @@
 
 
 
-  </div>
-
-  <!-- BOTTOM SHEET: Component Marks Breakdown (Mid + Sessional + Final) -->
-  <div class="sheet-overlay" id="modalComponentHelper" role="dialog" aria-modal="true" aria-labelledby="compSheetTitle">
-    <div class="bottom-sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <h3 class="sheet-title" id="compSheetTitle"><i class="fa-solid fa-calculator"></i> Subject Marks Breakdown</h3>
-        <button class="sheet-close" id="btnCloseComponentModal" aria-label="Close">&times;</button>
-      </div>
-      <div class="sheet-body">
-        <p class="sheet-desc">Enter Mid, Sessional, and Final marks to calculate total rounded marks:</p>
-
-        <div class="sheet-fields">
-          <div class="field-group">
-            <label for="compMidMarks">Mid Term (out of 25)</label>
-            <input type="number" id="compMidMarks" inputmode="decimal" step="0.1" min="0" max="25" placeholder="0 – 25">
-          </div>
-          <div class="field-group">
-            <label for="compAssignmentMarks">Sessional / Quiz (out of 15)</label>
-            <input type="number" id="compAssignmentMarks" inputmode="decimal" step="0.1" min="0" max="15" placeholder="0 – 15">
-          </div>
-          <div class="field-group">
-            <label for="compFinalMarks">Final Exam (out of 60)</label>
-            <input type="number" id="compFinalMarks" inputmode="decimal" step="0.1" min="0" max="60" placeholder="0 – 60">
-          </div>
-        </div>
-
-        <div class="comp-preview-box">
-          <div>
-            <span>Raw: <strong id="compRawTotal">0.0</strong></span>
-            <span>Rounded: <strong id="compRoundedTotal">0</strong></span>
-          </div>
-          <div id="compGradePreview">
-            <span class="grade-pill badge-f">F (0.00)</span>
-          </div>
-        </div>
-      </div>
-      <div class="sheet-footer">
-        <button class="btn-ghost" id="btnCancelComponent">Cancel</button>
-        <button class="btn-primary-full" id="btnApplyComponent">Apply Marks</button>
-      </div>
-    </div>
   </div>
 
   <!-- BOTTOM SHEET: In-App Confirmation Dialog -->

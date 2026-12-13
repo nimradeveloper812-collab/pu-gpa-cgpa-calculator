@@ -39,7 +39,6 @@ const appState = {
   semesters: []
 };
 
-let activeComponentTarget = null;
 let pendingConfirmAction = null;
 let toastTimer = null;
 let targetFieldsTouched = false;
@@ -414,9 +413,6 @@ function renderActiveSemesterSubjects() {
           ${course.mode === 'marks' ? `
             <div class="marks-input-wrap">
               <input type="number" inputmode="decimal" step="0.1" min="0" max="100" class="input-marks" placeholder="Marks 0–100" aria-label="Subject ${courseIdx + 1} marks">
-              <button type="button" class="btn-open-comp" title="Mid / Sessional / Final Calculator" aria-label="Open marks breakdown calculator">
-                <i class="fa-solid fa-calculator"></i>
-              </button>
               <button type="button" class="btn-mode-pill" data-next-mode="grade" title="Switch to Grade selection">Grade</button>
             </div>
             <div class="ceiling-hint" id="ceilHint_${semIdx}_${courseIdx}" ${ev.isOverMax ? 'style="color:#c92a2a;"' : ''} ${ev.roundedFrom !== null || ev.isOverMax ? '' : 'hidden'}>
@@ -476,8 +472,6 @@ function renderActiveSemesterSubjects() {
         updateAllCalculations();
       });
 
-      const compBtn = card.querySelector('.btn-open-comp');
-      compBtn.addEventListener('click', () => openComponentModal(semIdx, courseIdx));
     } else {
       const gradeSelect = card.querySelector('.select-grade');
       gradeSelect.addEventListener('change', e => {
@@ -653,7 +647,7 @@ function updateAllCalculations() {
   const miniSemLabel = document.getElementById('miniSemLabel');
   const miniSemGPA = document.getElementById('miniSemGPA');
   const miniCGPA = document.getElementById('miniCGPA');
-  if (miniSemLabel) miniSemLabel.textContent = `S${appState.activeTab}`;
+  if (miniSemLabel) miniSemLabel.textContent = `Sem ${appState.activeTab} GPA`;
   if (miniSemGPA) miniSemGPA.textContent = activeStats.evaluatedCourses > 0 ? activeStats.gpa.toFixed(2) : '0.00';
   if (miniCGPA) miniCGPA.textContent = metrics.finalCGPA.toFixed(2);
 
@@ -730,47 +724,22 @@ function switchView(viewId, updateHash = true) {
     }
   }
 
-  updateTopbarScrollState();
   window.scrollTo({ top: 0, behavior: 'instant' });
+  updateTopbarScrollState();
 }
 
 function updateTopbarScrollState() {
   const topbar = document.querySelector('.app-topbar');
   if (!topbar) return;
-  const shouldCompact = appState.activeView === 'viewCalculator' && window.scrollY > 260;
+  const score = document.getElementById('heroSemGPA');
+  const shouldCompact = appState.activeView === 'viewCalculator' &&
+    score.getBoundingClientRect().top <= topbar.getBoundingClientRect().bottom;
   topbar.classList.toggle('is-scrolled', shouldCompact);
 }
 
 // ==========================================================================
 // Modals / Bottom Sheets
 // ==========================================================================
-
-function openComponentModal(semIdx, courseIdx) {
-  activeComponentTarget = { semIdx, courseIdx };
-  const modal = document.getElementById('modalComponentHelper');
-  document.getElementById('compMidMarks').value = '';
-  document.getElementById('compAssignmentMarks').value = '';
-  document.getElementById('compFinalMarks').value = '';
-  updateComponentCalculatorPreview();
-  modal.classList.add('active');
-}
-
-function updateComponentCalculatorPreview() {
-  const mid = parseFloat(document.getElementById('compMidMarks').value) || 0;
-  const sessional = parseFloat(document.getElementById('compAssignmentMarks').value) || 0;
-  const finalMarks = parseFloat(document.getElementById('compFinalMarks').value) || 0;
-
-  const rawTotal = Math.max(0, mid + sessional + finalMarks);
-  const rounded = Math.min(100, Math.ceil(rawTotal));
-  const gradeData = getGradeDataFromMarks(rounded);
-
-  document.getElementById('compRawTotal').textContent = rawTotal.toFixed(1);
-  document.getElementById('compRoundedTotal').textContent = String(rounded);
-  document.getElementById('compGradePreview').innerHTML = `
-    <span class="grade-pill ${gradeData.css}">${gradeData.grade} (${gradeData.gp.toFixed(2)})</span>
-  `;
-  return rounded;
-}
 
 function openConfirmSheet(title, desc, confirmLabel, onConfirm) {
   document.getElementById('confirmTitle').textContent = title;
@@ -968,6 +937,7 @@ function prepareAndTriggerPrint() {
 
 function attachEventListeners() {
   window.addEventListener('scroll', updateTopbarScrollState, { passive: true });
+  window.addEventListener('resize', updateTopbarScrollState);
 
   // Bottom App Navigation
   document.querySelectorAll('.app-bottom-nav .nav-item').forEach(btn => {
@@ -1051,34 +1021,6 @@ function attachEventListeners() {
   document.getElementById('btnPrintReport')?.addEventListener('click', prepareAndTriggerPrint);
   document.getElementById('btnPrintFromOverview')?.addEventListener('click', prepareAndTriggerPrint);
 
-  // Component Marks Bottom Sheet
-  const modalComp = document.getElementById('modalComponentHelper');
-  const closeComp = () => modalComp?.classList.remove('active');
-  document.getElementById('btnCloseComponentModal')?.addEventListener('click', closeComp);
-  document.getElementById('btnCancelComponent')?.addEventListener('click', closeComp);
-  modalComp?.addEventListener('click', e => {
-    if (e.target === modalComp) closeComp();
-  });
-
-  ['compMidMarks', 'compAssignmentMarks', 'compFinalMarks'].forEach(id => {
-    document.getElementById(id)?.addEventListener('input', updateComponentCalculatorPreview);
-  });
-
-  document.getElementById('btnApplyComponent')?.addEventListener('click', () => {
-    if (activeComponentTarget) {
-      const rounded = updateComponentCalculatorPreview();
-      const { semIdx, courseIdx } = activeComponentTarget;
-      const course = appState.semesters[semIdx].courses[courseIdx];
-      course.mode = 'marks';
-      course.rawMarks = String(rounded);
-      saveStateToStorage();
-      renderActiveSemesterSubjects();
-      updateAllCalculations();
-      showToast(`Applied ${rounded} marks`);
-    }
-    closeComp();
-  });
-
   // Quick CGPA Tool
   ['qcPrevCGPA', 'qcPrevCredits', 'qcCurrentGPA', 'qcCurrentCredits'].forEach(id => {
     document.getElementById(id)?.addEventListener('input', () => calculateQuickCGPA(true));
@@ -1117,6 +1059,7 @@ function initApp() {
   renderActiveSemesterSubjects();
   updateAllCalculations();
   attachEventListeners();
+  updateTopbarScrollState();
 
   const initialView = VIEW_HASH_MAP[window.location.hash];
   if (initialView) {

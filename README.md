@@ -43,8 +43,7 @@
    - **Marks Mode**: Enter percentage marks (0-100) — automatically applies ceiling rounding, determines the official letter grade, and assigns the correct grade points.
    - **Direct Grade Mode**: If percentage marks are not known, select Letter Grade directly from the dropdown.
 
-5. **Component Marks Breakdown Calculator**:
-   - Quickly compute Midterm (25%), Sessional/Assignment (15%), and Final (60%) marks with automatic rounding and apply directly to any course.
+5. **Live results**: Semester GPA and cumulative CGPA update as you enter marks and stay visible while scrolling.
 
 6. **Official Promotion & Probation Engine (Sections 12 & 13)**:
    - **Semester 1**: $\text{GPA} \ge 2.00$ (Promoted), $1.50 \le \text{GPA} < 2.00$ (1st Probation), $\text{GPA} < 1.50$ (Dropped from rolls).
