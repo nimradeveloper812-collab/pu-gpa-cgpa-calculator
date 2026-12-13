@@ -96,7 +96,43 @@ async function startAccounts() {
   });
   window.addEventListener('online', flush);
 
+  const feedback = byId('authFeedback');
+  const resend = byId('resendEmail');
+  const email = byId('accountEmail');
+  const redirect = { emailRedirectTo: location.origin + '/' };
+  const toggle = byId('togglePassword');
+  function showFeedback(text, notice = false) {
+    feedback.textContent = text;
+    feedback.classList.toggle('notice', notice);
+    feedback.hidden = !text;
+    resend.hidden = true;
+  }
+  function revealPassword(visible) {
+    password.type = visible ? 'text' : 'password';
+    toggle.textContent = visible ? 'Hide' : 'Show';
+    toggle.setAttribute('aria-label', toggle.textContent + ' password');
+  }
+  toggle.onclick = () => revealPassword(password.type === 'password');
+  form.oninput = () => showFeedback('');
+  resend.onclick = async () => {
+    if (!email.reportValidity()) return;
+    const address = email.value.trim();
+    resend.disabled = true;
+    try {
+      const { error } = await client.auth.resend({ type: 'signup', email: address, options: redirect });
+      if (address !== email.value.trim() || resend.hidden) return;
+      if (error) throw error;
+      showFeedback('Check your inbox and spam folder for a new confirmation link. Then log in here.', true);
+    } catch {
+      showFeedback('Could not send a confirmation link. Please wait a few minutes and try again.');
+      resend.hidden = false;
+    } finally {
+      resend.disabled = false;
+    }
+  };
   function setMode(create) {
+    showFeedback('');
+    revealPassword(false);
     registering = create;
     login.setAttribute('aria-pressed', String(!create));
     signup.setAttribute('aria-pressed', String(create));
@@ -113,6 +149,35 @@ async function startAccounts() {
     logout.hidden = !user;
     updateTopbarScrollState();
   }
+  async function enterAccount(session) {
+    user = session.user;
+    form.reset();
+    revealPassword(false);
+    submit.textContent = 'Loading your results…';
+    try {
+      client.auth.onAuthStateChange(event => {
+        if (event === 'SIGNED_OUT' && !signingOut) location.reload();
+      });
+      const result = await client.from('gpa_records').select('record,revision')
+        .eq('user_id', user.id).maybeSingle();
+      if (result.error) throw result.error;
+      if (result.data) {
+        restoreRecord(result.data.record);
+        revision = result.data.revision;
+      } else {
+        resetStateToDefaults();
+      }
+      redraw();
+      window.saveAccountRecord = queueSave;
+      form.hidden = true;
+      openCalculator();
+      if (!revision && appHasGuestResults()) dialog.showModal();
+    } catch {
+      form.hidden = true;
+      byId('loadProblem').hidden = false;
+    }
+  }
+
   login.onclick = () => setMode(false);
   signup.onclick = () => setMode(true);
   guest.onclick = () => { form.reset(); openCalculator(); };
@@ -122,19 +187,34 @@ async function startAccounts() {
     event.preventDefault();
     if (user || submit.disabled) return;
     submit.disabled = login.disabled = signup.disabled = guest.disabled = true;
-    const details = { email: byId('accountEmail').value.trim(), password: password.value };
+    showFeedback('');
+    submit.textContent = registering ? 'Creating account…' : 'Logging in…';
+    const details = { email: email.value.trim(), password: password.value };
     try {
       const { data, error } = registering
-        ? await client.auth.signUp({ ...details, options: { emailRedirectTo: location.origin + '/' } })
+        ? await client.auth.signUp({ ...details, options: redirect })
         : await client.auth.signInWithPassword(details);
       if (error) throw error;
-      if (data.session) return location.reload();
+      if (data.session) return await enterAccount(data.session);
+      if (!registering) throw new Error('Login did not complete. Please try again.');
       setMode(false);
       password.value = '';
-      message.textContent = 'Check your email to confirm your account, then sign in.';
+      showFeedback('Check your inbox and spam folder for a confirmation link. After confirming, log in here. If you already have an account, log in now.', true);
+      resend.hidden = false;
     } catch (error) {
-      message.textContent = error.message || 'Sign-in failed. Please retry.';
+      const messages = {
+        invalid_credentials: 'Email or password is incorrect. Check both or choose Sign up to create an account.',
+        email_not_confirmed: 'Confirm your email before logging in. Check your inbox and spam folder.',
+        user_already_exists: 'This email is registered. Choose Log in to continue.',
+        email_address_not_authorized: 'Email delivery is unavailable for this address. Please try again later.',
+        over_email_send_rate_limit: 'Email limit reached. Please wait before requesting another confirmation.',
+        over_request_rate_limit: 'Too many attempts. Please wait a few minutes and try again.',
+        weak_password: 'Choose a stronger password with at least 8 characters.'
+      };
+      showFeedback(messages[error.code] || (error.status ? error.message : 'Unable to connect. Check your internet connection and try again.'));
+      resend.hidden = error.code !== 'email_not_confirmed';
     } finally {
+      submit.textContent = registering ? 'Create account' : 'Log in';
       submit.disabled = login.disabled = signup.disabled = guest.disabled = false;
     }
   };
@@ -178,32 +258,18 @@ async function startAccounts() {
       document.head.append(sdk);
     });
     client = window.supabase.createClient(projectUrl, publishableKey, {
+      global: { fetch: (url, options = {}) => {
+        if (!AbortSignal.timeout || !AbortSignal.any) return fetch(url, options);
+        const timeout = AbortSignal.timeout(20000);
+        const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
+        return fetch(url, { ...options, signal });
+      } },
       auth: { storage: sessionStorage, flowType: 'pkce' }
     });
     const { data, error } = await client.auth.getSession();
     if (error) throw error;
-    user = data.session?.user;
-    if (!user) {
-      submit.disabled = guest.disabled = false;
-      return;
-    }
-    client.auth.onAuthStateChange(event => {
-      if (event === 'SIGNED_OUT' && !signingOut) location.reload();
-    });
-    form.hidden = true;
-    const result = await client.from('gpa_records').select('record,revision')
-      .eq('user_id', user.id).maybeSingle();
-    if (result.error) throw result.error;
-    if (result.data) {
-      restoreRecord(result.data.record);
-      revision = result.data.revision;
-    } else {
-      resetStateToDefaults();
-    }
-    redraw();
-    window.saveAccountRecord = queueSave;
-    openCalculator();
-    if (!revision && appHasGuestResults()) dialog.showModal();
+    if (data.session) await enterAccount(data.session);
+    else submit.disabled = guest.disabled = false;
   } catch {
     if (user) {
       byId('loadProblem').hidden = false;
@@ -218,7 +284,7 @@ async function startAccounts() {
 function appHasGuestResults() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY))?.semesters.some(semester =>
-      semester.courses.some(course => course.name || course.rawMarks || course.mode === 'grade'));
+      semester.courses.some(course => course.code || course.rawMarks || course.mode === 'grade'));
   } catch {
     return false;
   }

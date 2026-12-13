@@ -148,6 +148,12 @@ body {
 #accountMessage, #importDialog p { margin: 6px 0 20px; color: var(--text-secondary); overflow-wrap: anywhere; }
 #accountForm label { gap: 7px; margin: 16px 0; font-weight: 700; }
 #accountForm input { font-weight: 500; background: white; height: 48px; }
+#accountForm label[for="accountPassword"] { margin-bottom: 7px; }
+.password-field { position: relative; margin-bottom: 16px; }
+#accountForm #accountPassword { padding-right: 72px; }
+#togglePassword { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); }
+#authFeedback { padding: 10px 12px; margin-bottom: 8px; background: #fff2f1; color: #962520; border-radius: 9px; }
+#authFeedback.notice { background: #e6f6f1; color: #12614c; }
 #welcome .btn-primary-full { margin-top: 8px; background: #104b87; }
 #welcome .btn-primary-full:hover { background: var(--brand-navy); }
 #welcome button:disabled { opacity: .55; cursor: wait; }

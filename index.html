@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- Calculator and site identity -->
@@ -115,9 +115,13 @@
           <label class="field-group">Email address
             <input id="accountEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
           </label>
-          <label class="field-group">Password
+          <label class="field-group" for="accountPassword">Password</label>
+          <div class="field-group password-field">
             <input id="accountPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-          </label>
+            <button type="button" id="togglePassword" aria-controls="accountPassword" aria-label="Show password">Show</button>
+          </div>
+          <p id="authFeedback" role="alert" hidden></p>
+          <button type="button" id="resendEmail" hidden>Resend confirmation email</button>
           <button type="submit" class="btn-primary-full" id="authSubmit" disabled>Log in</button>
           <button type="button" id="guestEntry" disabled>Continue as guest</button>
         </form>
@@ -561,6 +565,6 @@
     <button type="button" id="skipImport">Start fresh</button>
   </dialog>
   <script defer src="app.js"></script>
-  <script defer src="accounts.js"></script>
+  <script defer src="accounts.js?v=3"></script>
 </body>
 </html>
