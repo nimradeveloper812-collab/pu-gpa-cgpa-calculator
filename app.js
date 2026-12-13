@@ -86,17 +86,13 @@ function resetStateToDefaults() {
   }
 }
 
-function loadStateFromStorage() {
+function restoreRecord(parsed) {
   resetStateToDefaults();
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
-    const parsed = JSON.parse(raw);
     if (!parsed || !Array.isArray(parsed.semesters) || parsed.semesters.length !== TOTAL_SEMESTERS) {
-      return;
+      throw new Error('Invalid semester record');
     }
 
-    if (typeof parsed.activeTab === 'number' && parsed.activeTab >= 1 && parsed.activeTab <= TOTAL_SEMESTERS) {
+    if (Number.isInteger(parsed.activeTab) && parsed.activeTab >= 1 && parsed.activeTab <= TOTAL_SEMESTERS) {
       appState.activeTab = parsed.activeTab;
     }
 
@@ -107,7 +103,7 @@ function loadStateFromStorage() {
             credits: [1, 2, 3, 4, 5, 6].includes(Number(c.credits)) ? Number(c.credits) : 3,
             mode: c.mode === 'grade' ? 'grade' : 'marks',
             rawMarks: c.rawMarks !== undefined && c.rawMarks !== null ? String(c.rawMarks) : '',
-            grade: GRADE_TO_GP_MAP[c.grade] ? c.grade : 'A'
+            grade: Object.hasOwn(GRADE_TO_GP_MAP, c.grade) ? c.grade : 'A'
           }))
         : [createEmptyCourse()];
 
@@ -117,19 +113,26 @@ function loadStateFromStorage() {
         courses
       };
     });
+}
+
+function loadStateFromStorage() {
+  try {
+    restoreRecord(JSON.parse(localStorage.getItem(STORAGE_KEY)));
   } catch {
     resetStateToDefaults();
   }
 }
 
 function saveStateToStorage() {
+  const record = { activeTab: appState.activeTab, semesters: appState.semesters };
+  if (window.saveAccountRecord) {
+    window.saveAccountRecord(record);
+    return;
+  }
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      activeTab: appState.activeTab,
-      semesters: appState.semesters
-    }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
   } catch {
-    // Ignore storage quota / private mode failures
+    showToast('Browser storage unavailable. Changes are temporary.');
   }
 }
 
@@ -994,9 +997,9 @@ function attachEventListeners() {
       'This will clear all entered marks and grades across all 8 semesters.',
       'Yes, Reset All',
       () => {
-        localStorage.removeItem(STORAGE_KEY);
         targetFieldsTouched = false;
         resetStateToDefaults();
+        saveStateToStorage();
         renderActiveSemesterSubjects();
         updateAllCalculations();
         switchView('viewCalculator');

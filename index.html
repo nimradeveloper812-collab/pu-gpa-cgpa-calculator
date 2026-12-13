@@ -140,6 +140,11 @@
     </nav>
     </header>
     <main class="app-body">
+      <div class="account-bar" id="accountBar" hidden>
+        <span role="status" id="syncStatus">Checking account…</span>
+        <button id="retrySync" hidden>Retry</button>
+        <button id="accountButton">Sign in / Sign up</button>
+      </div>
       <div class="page-heading">
         <h1>GPA &amp; CGPA Calculator</h1>
         <div class="topbar-actions">
@@ -515,6 +520,28 @@
   <!-- PRINT TRANSCRIPT CONTAINER (Only visible when printing) -->
   <div class="print-transcript" id="printTranscript"></div>
 
-  <script src="app.js" defer></script>
+  <dialog id="accountDialog" aria-labelledby="accountTitle">
+    <form id="accountForm">
+      <h2 id="accountTitle">Sign in to save your results</h2>
+      <p id="accountMessage" role="status"></p>
+      <div id="credentials">
+        <label class="field-group">Email
+          <input id="accountEmail" type="email" autocomplete="email" required>
+        </label>
+        <label class="field-group">Password
+          <input id="accountPassword" type="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="btn-primary-full" id="authSubmit">Sign in</button>
+        <button type="button" id="authMode">Create an account</button>
+      </div>
+      <div id="accountActions" hidden>
+        <button type="button" class="btn-primary-full" id="importGuest" hidden>Copy guest results to my account</button>
+        <button type="button" id="signOut">Sign out</button>
+      </div>
+      <button type="button" id="closeAccount">Close</button>
+    </form>
+  </dialog>
+  <script defer src="app.js"></script>
+  <script defer src="accounts.js"></script>
 </body>
 </html>

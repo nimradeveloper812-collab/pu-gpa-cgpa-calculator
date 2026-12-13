@@ -110,6 +110,41 @@ body {
 .nav-item:hover, .nav-item.active { color: #1456a1; }
 .nav-item.active { border-color: #1456a1; font-weight: 800; }
 .app-body { max-width: var(--content-width); margin: auto; width: calc(100% - 48px); }
+.account-bar:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.account-bar span { flex: 1; }
+.account-bar button, #accountForm button:not(.btn-primary-full) {
+  border: none;
+  padding: 9px 12px;
+  color: #154e89;
+  background: var(--bg-muted);
+  font: inherit;
+  font-weight: 700;
+  border-radius: 9px;
+  cursor: pointer;
+}
+#accountBar #accountButton { color: white; background: var(--brand-navy); }
+#accountBar [hidden], #accountForm [hidden] { display: none; }
+#accountDialog {
+  width: min(92%, 410px);
+  margin: auto;
+  padding: 24px;
+  border: none;
+  border-radius: 18px;
+  color: var(--brand-navy);
+  box-shadow: var(--shadow-hero);
+}
+#accountDialog::backdrop { background: #05193099; }
+#accountForm { font-size: 14px; }
+#accountMessage { margin: 10px 0; color: var(--text-secondary); overflow-wrap: anywhere; }
+#accountForm label, #accountForm button { width: 100%; margin-top: 12px; }
+#accountForm button:disabled { opacity: .6; }
 .page-heading { justify-content: space-between; margin: 30px 0 20px; }
 .page-heading h1 { color: var(--brand-navy); font-size: clamp(22px, 3vw, 30px); letter-spacing: -.04em; }
 .icon-btn {
