@@ -1057,7 +1057,33 @@ function attachEventListeners() {
   });
 }
 
+function initGradeLookup() {
+  const marks = document.getElementById('lookupMarks');
+  const credits = document.getElementById('lookupCredits');
+  const result = document.getElementById('lookupResult');
+  const math = document.getElementById('lookupMath');
+  function update() {
+    const score = marks.valueAsNumber;
+    const hours = credits.valueAsNumber;
+    if (!Number.isFinite(score) || score < 0 || score > 100 ||
+        !Number.isInteger(hours) || hours < 1 || hours > 6) {
+      result.textContent = 'Enter marks from 0 to 100 and 1–6 whole credit hours.';
+      math.textContent = '';
+      return;
+    }
+    const rounded = roundMarks(score);
+    const { grade, gp } = getGradeDataFromMarks(rounded);
+    result.textContent = `${rounded} marks · ${grade} · ${gp.toFixed(2)} / 4.00`;
+    const note = rounded === score ? '' : `${score} rounds up to ${rounded}. `;
+    math.textContent = `${note}${gp.toFixed(2)} × ${hours} = ${(gp * hours).toFixed(2)} weighted points.`;
+  }
+  marks.addEventListener('input', update);
+  credits.addEventListener('input', update);
+  update();
+}
+
 function initApp() {
+  initGradeLookup();
   loadStateFromStorage();
   renderActiveSemesterSubjects();
   updateAllCalculations();

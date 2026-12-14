@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>Punjab University GPA &amp; CGPA Calculator | PU Gujranwala</title>
+  <title>PU GPA &amp; CGPA Calculator | Punjab University Gujranwala</title>
   <meta name="description" content="Calculate your Punjab University GPA and CGPA from marks or grades and credit hours. See live results for up to 8 semesters. Free to use without an account.">
   <meta name="author" content="NimraDev (nimradev.site)">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- Calculator and site identity -->
@@ -60,6 +60,7 @@
     "browserRequirements": "Requires HTML5 and JavaScript",
     "description": "Calculate semester GPA and cumulative CGPA on a 4.00 scale for Punjab University Gujranwala Campus. Use guest mode or sign in to save results.",
     "featureList": [
+      "Convert marks to a letter grade, grade points and weighted points before signing in",
       "Semester 1 to 8 GPA & Overall CGPA calculation",
       "Course mark fraction ceiling rounding rule (e.g. 71.4 to 72)",
       "Live semester GPA and overall CGPA while entering marks",
@@ -106,7 +107,7 @@
     <div class="welcome-card">
       <div class="welcome-campus">
         <div class="welcome-brand"><img src="pu_logo.png" alt="PU emblem" width="72" height="74" fetchpriority="high">University of the Punjab</div>
-        <h1>GPA &amp; CGPA Calculator</h1>
+        <h1>PU GPA &amp; CGPA Calculator</h1>
         <p>Calculate semester GPA and overall CGPA for up to eight semesters.</p>
       </div>
       <div class="welcome-panel">
@@ -129,6 +130,7 @@
           <button type="button" id="resendEmail" hidden>Resend confirmation email</button>
           <button type="submit" class="btn-primary-full" id="authSubmit" disabled>Log in</button>
           <button type="button" id="guestEntry" disabled>Continue as guest</button>
+          <a class="lookup-link" href="#marks-to-grade">Check a subject’s grade ↓</a>
         </form>
         <div id="loadProblem" hidden>
           <p role="alert">Your saved results could not be loaded.</p>
@@ -139,6 +141,21 @@
     </div>
     </div>
     <section class="public-intro" aria-labelledby="pu-help">
+      <section id="marks-to-grade" aria-labelledby="lookup-title">
+        <h2 id="lookup-title">Punjab University marks to grade calculator</h2>
+        <p>Enter one subject’s marks and credit hours to see how much it contributes to your GPA. This quick check is private and isn’t saved.</p>
+        <div class="lookup-grid">
+          <label class="field-group">Marks out of 100
+            <input id="lookupMarks" type="number" min="0" max="100" step="any" inputmode="decimal" value="74.5">
+          </label>
+          <label class="field-group">Credit hours
+            <input id="lookupCredits" type="number" min="1" max="6" step="1" inputmode="numeric" value="3">
+          </label>
+          <output id="lookupResult" for="lookupMarks lookupCredits">75 marks · B+ · 3.30 / 4.00</output>
+        </div>
+        <p id="lookupMath">74.5 rounds up to 75. 3.30 × 3 = 9.90 weighted points.</p>
+        <p>For a full semester, divide the sum of weighted points by the total credit hours. <a href="#accountForm">Open the full calculator as a guest or log in</a>.</p>
+      </section>
       <h2 id="pu-help">How to calculate GPA and CGPA at Punjab University</h2>
       <p>This free calculator uses a 4.00 scale for University of the Punjab, Gujranwala Campus (PUGC). Choose <strong>Continue as guest</strong> to calculate on this device, or sign in to save your semesters across devices.</p>
       <div class="intro-grid">
@@ -591,7 +608,7 @@
     <button type="button" class="btn-primary-full" id="importGuest">Copy my results</button>
     <button type="button" id="skipImport">Start fresh</button>
   </dialog>
-  <script defer src="app.js"></script>
-  <script defer src="accounts.js?v=3"></script>
+  <script defer src="app.js?v=6"></script>
+  <script defer src="accounts.js?v=6"></script>
 </body>
 </html>

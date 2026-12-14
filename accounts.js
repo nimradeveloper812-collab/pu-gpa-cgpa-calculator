@@ -147,6 +147,14 @@ async function startAccounts() {
     welcome.hidden = true;
     shell.hidden = false;
     logout.hidden = !user;
+    if (location.hash === '#marks-to-grade') {
+      const lookup = byId('marks-to-grade');
+      lookup.querySelector('a').parentElement.hidden = true;
+      byId('viewCalculator').prepend(lookup);
+      lookup.scrollIntoView({ block: 'center' });
+    } else {
+      window.scrollTo(0, 0);
+    }
     updateTopbarScrollState();
   }
   async function enterAccount(session) {
