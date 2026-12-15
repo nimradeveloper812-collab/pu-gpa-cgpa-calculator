@@ -115,25 +115,9 @@ function restoreRecord(parsed) {
     });
 }
 
-function loadStateFromStorage() {
-  try {
-    restoreRecord(JSON.parse(localStorage.getItem(STORAGE_KEY)));
-  } catch {
-    resetStateToDefaults();
-  }
-}
-
 function saveStateToStorage() {
   const record = { activeTab: appState.activeTab, semesters: appState.semesters };
-  if (window.saveAccountRecord) {
-    window.saveAccountRecord(record);
-    return;
-  }
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
-  } catch {
-    showToast('Browser storage unavailable. Changes are temporary.');
-  }
+  window.saveAccountRecord?.(record);
 }
 
 function showToast(message) {
@@ -1084,7 +1068,7 @@ function initGradeLookup() {
 
 function initApp() {
   initGradeLookup();
-  loadStateFromStorage();
+  resetStateToDefaults();
   renderActiveSemesterSubjects();
   updateAllCalculations();
   attachEventListeners();

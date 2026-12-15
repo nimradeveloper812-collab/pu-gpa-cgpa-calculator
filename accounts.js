@@ -13,6 +13,7 @@ async function startAccounts() {
   const status = byId('syncStatus');
   const logout = byId('signOut');
   const guest = byId('guestEntry');
+  const guestSessionKey = 'pu:guest-session';
   const retry = byId('retrySync');
   const form = byId('accountForm');
   const password = byId('accountPassword');
@@ -134,6 +135,7 @@ async function startAccounts() {
     showFeedback('');
     revealPassword(false);
     registering = create;
+    guest.hidden = byId('guestHint').hidden = create;
     login.setAttribute('aria-pressed', String(!create));
     signup.setAttribute('aria-pressed', String(create));
     byId('accountTitle').textContent = create ? 'Create your account' : 'Welcome back';
@@ -157,15 +159,40 @@ async function startAccounts() {
     }
     updateTopbarScrollState();
   }
-  async function enterAccount(session) {
+  async function enterAccount(session, localOnly) {
     user = session.user;
     form.reset();
     revealPassword(false);
     submit.textContent = 'Loading your results…';
     try {
-      client.auth.onAuthStateChange(event => {
-        if (event === 'SIGNED_OUT' && !signingOut) location.reload();
+      client.auth.onAuthStateChange((event, current) => {
+        if (event === 'SIGNED_OUT' || (current && current.user.id !== user.id)) {
+          shell.hidden = true;
+          window.saveAccountRecord = null;
+          sessionStorage.removeItem(guestSessionKey);
+          if (!signingOut) location.reload();
+        }
       });
+      if (localOnly) {
+        sessionStorage.setItem(guestSessionKey, user.id);
+        const key = STORAGE_KEY + ':guest:' + user.id;
+        const saved = localStorage.getItem(key);
+        if (saved) restoreRecord(JSON.parse(saved));
+        else resetStateToDefaults();
+        redraw();
+        window.saveAccountRecord = record => {
+          try {
+            localStorage.setItem(key, JSON.stringify(record));
+          } catch {
+            showToast('Guest results could not be saved. Check browser storage.');
+          }
+        };
+        form.hidden = true;
+        openCalculator();
+        showToast('Guest mode · Results stay on this device');
+        return;
+      }
+      sessionStorage.removeItem(guestSessionKey);
       const result = await client.from('gpa_records').select('record,revision')
         .eq('user_id', user.id).maybeSingle();
       if (result.error) throw result.error;
@@ -188,22 +215,23 @@ async function startAccounts() {
 
   login.onclick = () => setMode(false);
   signup.onclick = () => setMode(true);
-  guest.onclick = () => { form.reset(); openCalculator(); };
   byId('skipImport').onclick = () => dialog.close();
   byId('reloadAccount').onclick = () => location.reload();
   form.onsubmit = async event => {
     event.preventDefault();
     if (user || submit.disabled) return;
+    const localOnly = !registering && event.submitter === guest;
     submit.disabled = login.disabled = signup.disabled = guest.disabled = true;
     showFeedback('');
-    submit.textContent = registering ? 'Creating account…' : 'Logging in…';
+    if (localOnly) guest.textContent = 'Logging in…';
+    else submit.textContent = registering ? 'Creating account…' : 'Logging in…';
     const details = { email: email.value.trim(), password: password.value };
     try {
       const { data, error } = registering
         ? await client.auth.signUp({ ...details, options: redirect })
         : await client.auth.signInWithPassword(details);
       if (error) throw error;
-      if (data.session) return await enterAccount(data.session);
+      if (data.session?.user?.id) return await enterAccount(data.session, localOnly);
       if (!registering) throw new Error('Login did not complete. Please try again.');
       setMode(false);
       password.value = '';
@@ -222,6 +250,7 @@ async function startAccounts() {
       showFeedback(messages[error.code] || (error.status ? error.message : 'Unable to connect. Check your internet connection and try again.'));
       resend.hidden = error.code !== 'email_not_confirmed';
     } finally {
+      guest.textContent = 'Log in for guest mode';
       submit.textContent = registering ? 'Create account' : 'Log in';
       submit.disabled = login.disabled = signup.disabled = guest.disabled = false;
     }
@@ -238,7 +267,10 @@ async function startAccounts() {
     if (error) {
       signingOut = false;
       showToast('Logout failed. Please try again.');
-    } else location.reload();
+    } else {
+      sessionStorage.removeItem(guestSessionKey);
+      location.reload();
+    }
   };
   guestCopy.onclick = () => {
     if (revision || pending) return;
@@ -276,15 +308,25 @@ async function startAccounts() {
     });
     const { data, error } = await client.auth.getSession();
     if (error) throw error;
-    if (data.session) await enterAccount(data.session);
-    else submit.disabled = guest.disabled = false;
+    if (data.session) {
+      const verified = await client.auth.getUser();
+      if (verified.error || !verified.data.user || verified.data.user.id !== data.session.user.id) {
+        showFeedback('Your session could not be verified. Log in again.');
+        submit.disabled = guest.disabled = false;
+        return;
+      }
+      await enterAccount(data.session, sessionStorage.getItem(guestSessionKey) === verified.data.user.id);
+    } else {
+      sessionStorage.removeItem(guestSessionKey);
+      submit.disabled = guest.disabled = false;
+    }
   } catch {
     if (user) {
       byId('loadProblem').hidden = false;
     } else {
       login.disabled = signup.disabled = true;
-      message.textContent = 'Login is unavailable. Refresh to retry or continue as guest.';
-      guest.disabled = false;
+      submit.disabled = guest.disabled = true;
+      message.textContent = 'Login is unavailable. Check your connection and refresh to retry.';
     }
   }
 }

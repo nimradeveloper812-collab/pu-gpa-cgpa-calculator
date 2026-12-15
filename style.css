@@ -168,6 +168,8 @@ body {
 #welcome .btn-primary-full:hover { background: var(--brand-navy); }
 #welcome button:disabled { opacity: .55; cursor: wait; }
 #guestEntry, #leaveAccount, #skipImport { width: 100%; margin-top: 10px; }
+#welcome #guestEntry { background: var(--bg-muted); }
+#guestHint { font-size: 12px; line-height: 1.5; margin: 8px 0 14px; color: var(--text-secondary); }
 #importDialog { width: min(92%, 410px); margin: auto; padding: 24px; border: none; border-radius: 18px; }
 #importDialog::backdrop { background: #05193099; }
 #syncIssue:not([hidden]) { margin-top: 12px; color: var(--brand-crimson); font-size: 14px; }
