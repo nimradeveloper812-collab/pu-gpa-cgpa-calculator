@@ -47,7 +47,7 @@
       <nav aria-label="Breadcrumb"><a href="./">PU GPA &amp; CGPA Calculator</a> / Grading scale</nav>
       <h1>Punjab University grading scale and GPA formulas</h1>
       <p>Look up the grade points for each course, then use your credit hours to calculate GPA for one semester or CGPA across semesters. This guide accompanies the NimraDev calculator for University of the Punjab, Gujranwala Campus students.</p>
-      <nav aria-label="Guide sections"><a href="#scale">Grading scale</a> · <a href="#gpa-formula">GPA</a> · <a href="#cgpa-formula">CGPA</a> · <a href="#target-cgpa">Target GPA</a> · <a href="#opm-formula">OPM</a></nav>
+      <nav aria-label="Guide sections"><a href="#scale">Grading scale</a> · <a href="#gpa-formula">GPA</a> · <a href="#semester-example">Semester example</a> · <a href="#cgpa-formula">CGPA</a> · <a href="#target-cgpa">Target GPA</a> · <a href="#opm-formula">OPM</a></nav>
     </header>
 
     <section class="app-card" aria-labelledby="scale">
@@ -83,6 +83,28 @@
       <p>If you earn an A in a 3-credit course and a B in a 2-credit course, calculate (3 × 4.00 + 2 × 3.00) ÷ 5. Your semester GPA is <strong>3.60</strong>.</p>
     </section>
 
+    <section class="app-card" aria-labelledby="semester-example">
+      <h2 id="semester-example">Semester GPA example with a separate lab</h2>
+      <p>Suppose your result card lists programming theory and its lab separately. Enter each as its own subject with the credit hours on the card. In this example, a theory grade carries three times the weight of the lab grade.</p>
+      <div class="table-wrap">
+        <table class="rules-table">
+          <caption>Six sample results across 15 credit hours</caption>
+          <thead><tr><th scope="col">Subject</th><th scope="col">Marks</th><th scope="col">Grade</th><th scope="col">Credits × points</th></tr></thead>
+          <tbody>
+            <tr><td>Programming</td><td>88</td><td>A</td><td>3 × 4.00 = 12.00</td></tr>
+            <tr><td>Calculus</td><td>82</td><td>A−</td><td>3 × 3.70 = 11.10</td></tr>
+            <tr><td>English</td><td>76</td><td>B+</td><td>3 × 3.30 = 9.90</td></tr>
+            <tr><td>Physics</td><td>72</td><td>B</td><td>3 × 3.00 = 9.00</td></tr>
+            <tr><td>Statistics</td><td>68</td><td>B−</td><td>2 × 2.70 = 5.40</td></tr>
+            <tr><td>Programming lab</td><td>90</td><td>A</td><td>1 × 4.00 = 4.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The semester total is 51.40 weighted points. Divide by 15 credit hours to get a <strong>3.43 GPA</strong>. If your result card combines the lab and theory into one grade, enter the combined course once.</p>
+      <p>To find the new CGPA after a previous 3.00 across 30 credits, use (3.00 × 30 + 51.40) ÷ 45 = <strong>3.14</strong>. Keep the original weighted points until the last step to avoid rounding twice.</p>
+      <p><a href="./#gpa">Use the GPA calculator with your own marks</a></p>
+    </section>
+
     <section class="app-card" aria-labelledby="cgpa-formula">
       <h2 id="cgpa-formula">How to calculate cumulative CGPA</h2>
       <p>Use the same formula across every graded course in the semesters you include. Credit hours determine how much each course contributes to your result.</p>
@@ -115,6 +137,8 @@
     </script>
 
     <footer>
+      <p>This independent guide explains how the NimraDev calculator estimates results. For questions about a repeated course or an exemption, check the credit hours counted on your transcript with your department.</p>
+      <p><a href="mailto:nimra.developer.8122005@gmail.com">Report a calculation issue to NimraDev</a>. Please use sample marks and omit your name and roll number.</p>
       <p>See the University of the Punjab’s <a href="https://pu.edu.pk/page/show/undergraduate-semester-rules-regulations.html">undergraduate semester rules and regulations</a> for the official policy.</p>
       <p><a href="./">Calculate your semester GPA or cumulative CGPA</a></p>
       <p><a href="privacy.html">Privacy and advertising</a></p>
