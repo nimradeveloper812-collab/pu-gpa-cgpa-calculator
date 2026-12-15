@@ -238,6 +238,32 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .grading-guide .app-card {
   margin-top: 16px;
 }
+.plan-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+  margin: 20px 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+#plan-result {
+  display: block;
+  background: var(--brand-navy);
+  color: white;
+  padding: 18px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.public-ad {
+  margin: 32px auto;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.public-ad > span { display: block; margin-bottom: 10px; }
+.public-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
+@media print { .public-ad { display: none; } }
 
 .grading-guide p,
 .calculator-help p {

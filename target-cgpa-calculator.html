@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Target CGPA Calculator | Required Semester GPA for PU</title>
+  <meta name="description" content="Find the GPA you need next semester to reach your target CGPA on a 4.00 scale. Compare credit loads and see the highest CGPA you can reach.">
+  <link rel="canonical" href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/target-cgpa-calculator.html">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script defer src="target-cgpa.js"></script>
+</head>
+<body>
+  <main class="grading-guide">
+    <header>
+      <a class="guide-brand" href="./"><img src="/pu_logo.png" width="58" height="60" alt="PU emblem">University of the Punjab</a>
+      <nav aria-label="Breadcrumb"><a href="./">PU GPA &amp; CGPA Calculator</a> / Target CGPA</nav>
+      <h1>Target CGPA calculator</h1>
+      <p>What GPA do you need next semester? Enter the CGPA and credit hours counted on your last transcript, then try a target on the 4.00 scale. These estimates stay on this page.</p>
+    </header>
+    <section class="app-card" aria-labelledby="plan-title">
+      <h2 id="plan-title">Plan your next semester</h2>
+      <div class="plan-fields">
+        <label class="field-group">Current CGPA<input type="number" id="current" min="0" max="4" step="any" value="2.90" required></label>
+        <label class="field-group">Completed credits<input type="number" id="completed" min="0" step="1" value="30" required></label>
+        <label class="field-group">Target CGPA<input type="number" id="goal" min="0" max="4" step="any" value="3.20" required></label>
+        <label class="field-group">Upcoming credits<input type="number" id="upcoming" min="1" step="1" value="15" required></label>
+      </div>
+      <output id="plan-result" for="current completed goal upcoming">Required semester GPA: 3.80 / 4.00</output>
+      <p id="plan-limit">With a 4.00 GPA, your highest possible CGPA would be 3.27.</p>
+      <noscript>Enable JavaScript to update the example with your own numbers.</noscript>
+    </section>
+    <section class="app-card">
+      <h2>How credit hours change your target</h2>
+      <p>Suppose you have a 2.90 CGPA after 30 credits. You have earned 87 weighted points. To finish 45 credits at 3.20, you need 144 points. That leaves 57 points to earn over the next 15 credits, or a semester GPA of 3.80.</p>
+      <table class="rules-table">
+        <caption>Same starting CGPA and goal, three possible course loads</caption>
+        <thead><tr><th scope="col">Next credits</th><th scope="col">GPA needed</th><th scope="col">Within 4.00?</th></tr></thead>
+        <tbody>
+          <tr><td>9</td><td>4.20</td><td>No</td></tr>
+          <tr><td>12</td><td>3.95</td><td>Yes</td></tr>
+          <tr><td>15</td><td>3.80</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+      <p>If your goal needs more than 4.00, try planning across two semesters. Enter their combined credits to find the weighted average GPA you would need across both.</p>
+    </section>
+    <aside class="public-ad" aria-label="Advertisements">
+      <span>Advertisements</span>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4933513982054789" crossorigin="anonymous"></script>
+    <ins class="adsbygoogle"
+         style="display: block"
+         data-ad-client="ca-pub-4933513982054789"
+         data-ad-slot="8039609133"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+    </aside>
+    <section class="app-card">
+      <h2>How to check your estimate</h2>
+      <p>Multiply the target CGPA by all credits including the upcoming semester. Subtract the current CGPA multiplied by completed credits. Divide by upcoming credits. The calculator rounds the required GPA up to the next hundredth so you can plan for the full target.</p>
+      <p>Use only credits included in your university’s CGPA calculation. If a repeated course replaces an earlier grade, check with your department before adding its credits again. A rounded transcript CGPA can also make the estimate differ slightly from your final result.</p>
+      <p><a href="pu-grading-scale.html#semester-example">See how individual subject grades contribute to GPA</a> or <a href="./#gpa">calculate GPA from marks</a>.</p>
+    </section>
+    <footer><p>Independent calculator by <a href="https://nimradev.site/">NimraDev</a> · <a href="privacy.html">Privacy and advertising</a></p></footer>
+  </main>
+</body>
+</html>
