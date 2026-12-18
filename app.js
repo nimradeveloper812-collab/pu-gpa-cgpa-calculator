@@ -1046,6 +1046,7 @@ function initGradeLookup() {
   const credits = document.getElementById('lookupCredits');
   const result = document.getElementById('lookupResult');
   const math = document.getElementById('lookupMath');
+  const boundary = document.getElementById('lookupNext');
   function update() {
     const score = marks.valueAsNumber;
     const hours = credits.valueAsNumber;
@@ -1053,10 +1054,15 @@ function initGradeLookup() {
         !Number.isInteger(hours) || hours < 1 || hours > 6) {
       result.textContent = 'Enter marks from 0 to 100 and 1–6 whole credit hours.';
       math.textContent = '';
+      boundary.textContent = '';
       return;
     }
     const rounded = roundMarks(score);
     const { grade, gp } = getGradeDataFromMarks(rounded);
+    const next = GRADE_SCALE[GRADE_SCALE.findIndex(item => item.grade === grade) - 1];
+    boundary.textContent = next
+      ? `The next grade is ${next.grade} at ${next.min} rounded marks. That adds ${((next.gp - gp) * hours).toFixed(2)} weighted points for this subject.`
+      : 'A is the highest grade. Higher marks within this band do not increase your GPA.';
     result.textContent = `${rounded} marks · ${grade} · ${gp.toFixed(2)} / 4.00`;
     const note = rounded === score ? '' : `${score} rounds up to ${rounded}. `;
     math.textContent = `${note}${gp.toFixed(2)} × ${hours} = ${(gp * hours).toFixed(2)} weighted points.`;
