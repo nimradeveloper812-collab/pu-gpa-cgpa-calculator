@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Punjab University GPA &amp; CGPA Calculator | PU Gujranwala</title>
-  <meta name="description" content="Check PU marks, grade points and your next grade boundary for free. Log in to calculate semester GPA and overall CGPA for up to eight semesters at PU Gujranwala.">
+  <meta name="description" content="Calculate Punjab University GPA and CGPA free from marks or grades and credit hours. See live results for up to eight semesters on the PU 4.00 scale.">
   <meta name="author" content="NimraDev (nimradev.site)">
   <meta name="google-adsense-account" content="ca-pub-4933513982054789">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -21,7 +21,7 @@
   <meta property="og:locale" content="en_PK">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Punjab University GPA &amp; CGPA Calculator | PU Gujranwala">
-  <meta property="og:description" content="Check PU marks, grade points and your next grade boundary for free. Log in to calculate semester GPA and overall CGPA for up to eight semesters at PU Gujranwala.">
+  <meta property="og:description" content="Calculate Punjab University GPA and CGPA free from marks or grades and credit hours. See live results for up to eight semesters on the PU 4.00 scale.">
   <meta property="og:url" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/">
   <meta property="og:site_name" content="PU Gujranwala Campus GPA &amp; CGPA Calculator">
   <meta property="og:image" content="https://punjab-university-gpa-cgpa-calculator.nimradev.site/pu_logo.png">
@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
 
   <!-- Calculator and site identity -->
@@ -59,9 +59,9 @@
     "image": "https://punjab-university-gpa-cgpa-calculator.nimradev.site/pu_logo.png",
     "operatingSystem": "All",
     "browserRequirements": "Requires HTML5 and JavaScript",
-    "description": "Calculate semester GPA and cumulative CGPA on a 4.00 scale for Punjab University Gujranwala Campus. Log in for device-only guest mode or cloud saving.",
+    "description": "Calculate semester GPA and cumulative CGPA on a 4.00 scale for Punjab University Gujranwala Campus.",
     "featureList": [
-      "Convert marks to a letter grade, grade points and weighted points before signing in",
+      "Convert marks to a letter grade, grade points and weighted points",
       "Semester 1 to 8 GPA & Overall CGPA calculation",
       "Course mark fraction ceiling rounding rule (e.g. 71.4 to 72)",
       "Live semester GPA and overall CGPA while entering marks",
@@ -103,91 +103,7 @@
 
 </head>
 <body>
-  <main id="welcome">
-    <div class="welcome-stage">
-    <div class="welcome-card">
-      <div class="welcome-campus">
-        <div class="welcome-brand"><img src="pu_logo.png" alt="PU emblem" width="72" height="74" fetchpriority="high">University of the Punjab</div>
-        <h1>PU GPA &amp; CGPA Calculator</h1>
-        <p>Track up to eight semesters on the Punjab University Gujranwala Campus 4.00 scale.</p>
-        <nav class="study-links" aria-label="Free tools and grading guide">
-          <a href="#marks-to-grade">Marks to grade</a>
-          <a href="pu-grading-scale.html">PU grading scale</a>
-          <a href="target-cgpa-calculator.html">Target CGPA</a>
-        </nav>
-      </div>
-      <div class="welcome-panel">
-        <form id="accountForm">
-          <div class="auth-switch" role="group" aria-label="Account options">
-            <button type="button" id="loginMode" aria-pressed="true">Log in</button>
-            <button type="button" id="signupMode" aria-pressed="false">Sign up</button>
-          </div>
-          <h2 id="accountTitle">Welcome back</h2>
-          <p id="accountMessage" role="status">Log in to access your saved results.</p>
-          <label class="field-group">Email address
-            <input id="accountEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
-          </label>
-          <label class="field-group" for="accountPassword">Password</label>
-          <div class="field-group password-field">
-            <input id="accountPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-            <button type="button" id="togglePassword" aria-controls="accountPassword" aria-label="Show password">Show</button>
-          </div>
-          <p id="authFeedback" role="alert" hidden></p>
-          <button type="button" id="resendEmail" hidden>Resend confirmation email</button>
-          <button type="submit" class="btn-primary-full" id="authSubmit" disabled>Log in</button>
-          <button type="submit" id="guestEntry" aria-describedby="guestHint" disabled>Log in for guest mode</button>
-          <p id="guestHint">Use your existing email and password. Guest results stay on this device, separate from your cloud results.</p>
-        </form>
-        <div id="loadProblem" hidden>
-          <p role="alert">Your saved results could not be loaded.</p>
-          <button type="button" class="btn-primary-full" id="reloadAccount">Try again</button>
-          <button type="button" id="leaveAccount">Logout</button>
-        </div>
-      </div>
-    </div>
-    </div>
-    <section class="public-intro" aria-labelledby="pu-help">
-      <section id="marks-to-grade" aria-labelledby="lookup-title">
-        <h2 id="lookup-title">Punjab University marks to grade calculator</h2>
-        <p>Enter one subject’s marks and credit hours to see its grade, its contribution to your GPA and the next grade boundary. This check isn’t saved.</p>
-        <div class="lookup-grid">
-          <label class="field-group">Marks out of 100
-            <input id="lookupMarks" type="number" min="0" max="100" step="any" inputmode="decimal" value="74.5">
-          </label>
-          <label class="field-group">Credit hours
-            <input id="lookupCredits" type="number" min="1" max="6" step="1" inputmode="numeric" value="3">
-          </label>
-          <output id="lookupResult" for="lookupMarks lookupCredits">75 marks · B+ · 3.30 / 4.00</output>
-        </div>
-        <p id="lookupMath">74.5 rounds up to 75. 3.30 × 3 = 9.90 weighted points.</p>
-        <p id="lookupNext" aria-live="polite">The next grade is A- at 80 rounded marks. That adds 1.20 weighted points for this subject.</p>
-        <p>For a full semester, divide the sum of weighted points by the total credit hours. <a href="#accountForm">Log in to use the full calculator</a>.</p>
-      </section>
-      <h2 id="pu-help">How to calculate GPA and CGPA at Punjab University</h2>
-      <p>This free calculator uses a 4.00 scale for University of the Punjab, Gujranwala Campus (PUGC). Log in to sync across devices, or choose <strong>Log in for guest mode</strong> to keep a separate set of results in this browser.</p>
-      <div class="intro-grid">
-        <div>
-          <h3>Calculate your semester GPA</h3>
-          <p>Select a semester and enter each subject’s credit hours and marks out of 100 or letter grade. Your GPA updates as you type. Check the <a href="pu-grading-scale.html#scale">PU grading scale</a> to see how marks convert to grade points.</p>
-        </div>
-        <div>
-          <h3>Combine semesters into CGPA</h3>
-          <p>Enter each semester separately or use Quick CGPA if you already have your totals. A 3.00 GPA over 18 credits and a 3.50 GPA over 12 credits give a <strong>3.20 CGPA</strong> because the first semester carries more weight.</p>
-        </div>
-      </div>
-      <nav aria-label="Calculator resources">
-        <a href="pu-grading-scale.html">GPA and CGPA formulas</a>
-        <a href="pu-grading-scale.html#semester-example">15-credit semester example</a>
-        <a href="target-cgpa-calculator.html">Target CGPA calculator</a>
-        <a href="privacy.html">Privacy and advertising</a>
-      </nav>
-      <h3>Still waiting for a subject result?</h3>
-      <p>Leave its marks blank to see your GPA for completed subjects. Entering zero counts the subject as an F and includes its credit hours. For a 3-credit A and a pending 1-credit lab, your provisional GPA is 4.00. Entering zero for the lab would lower it to 3.00.</p>
-      <p class="intro-note">NimraDev built this independent calculator for estimates. Refer to your university transcript for official results.</p>
-      <noscript>Enable JavaScript to use the calculator, or follow the worked examples in the grading guide.</noscript>
-    </section>
-  </main>
-  <div class="app-shell" hidden>
+  <div class="app-shell">
 
     <!-- Sticky Mobile App Top Bar -->
     <header class="app-topbar">
@@ -230,21 +146,14 @@
     </nav>
     </header>
     <main class="app-body">
-      <div id="syncIssue" hidden>
-        <span role="alert" id="syncStatus"></span>
-        <button id="retrySync">Retry</button>
-      </div>
       <div class="page-heading">
-        <h2>GPA &amp; CGPA Calculator</h2>
+        <h1>PU GPA &amp; CGPA Calculator</h1>
         <div class="topbar-actions">
         <button class="icon-btn" id="btnPrintReport" title="Print / Save PDF Result" aria-label="Print or save PDF transcript">
           <i class="fa-solid fa-print"></i><span>Print result</span>
         </button>
         <button class="icon-btn icon-btn-danger" id="btnResetAll" title="Reset All Data" aria-label="Reset all data">
           <i class="fa-solid fa-rotate-left"></i><span>Reset all</span>
-        </button>
-        <button class="icon-btn" id="signOut" hidden title="Logout" aria-label="Logout">
-          <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i><span>Logout</span>
         </button>
         </div>
       </div>
@@ -253,6 +162,7 @@
            TAB 1: GPA CALCULATOR (Default Home Screen)
            ============================================================== -->
       <section class="app-view active" id="viewCalculator" role="tabpanel" aria-labelledby="navCalculator">
+        <p class="storage-note" id="storageNote">Semester entries stay in this tab. Print or save a PDF before closing it. On a shared device, use Reset all when finished.</p>
 
         <!-- Unified Live Score Card -->
         <div class="score-hero-card" id="scoreHeroCard">
@@ -337,13 +247,61 @@
         </button>
         </div>
 
-        <section class="app-card calculator-help" aria-labelledby="calculator-help-title">
-          <h2 class="card-heading" id="calculator-help-title">How to calculate your PU GPA and CGPA</h2>
-          <p>Choose a semester and enter each subject’s credit hours and either its marks out of 100 or its letter grade. The calculator uses Punjab University’s 4.00 grading scale to work out your semester GPA and cumulative CGPA across the semesters you include.</p>
-          <p>Use this free tool for up to eight semesters at Punjab University Gujranwala Campus. For example, 64.1 marks rounds up to 65 and earns a B− worth 2.70 grade points. See the full <a href="pu-grading-scale.html">PU grading scale and worked GPA and CGPA examples</a>.</p>
-          <p>Already know your GPA and credit totals? Open <a href="#quick-cgpa">Quick CGPA</a> to combine your results or work out the GPA you need next semester.</p>
-        </section>
-        <noscript><p>Enable JavaScript to calculate your results, or use the <a href="pu-grading-scale.html">GPA and CGPA formulas</a> to calculate them by hand.</p></noscript>
+
+    <section class="public-intro" aria-labelledby="pu-help">
+      <section id="marks-to-grade" aria-labelledby="lookup-title">
+        <h2 id="lookup-title">Punjab University marks to grade calculator</h2>
+        <p>Enter one subject’s marks and credit hours to see its grade, its contribution to your GPA and the next grade boundary. This check isn’t saved.</p>
+        <div class="lookup-grid">
+          <label class="field-group">Marks out of 100
+            <input id="lookupMarks" type="number" min="0" max="100" step="any" inputmode="decimal" value="74.5">
+          </label>
+          <label class="field-group">Credit hours
+            <input id="lookupCredits" type="number" min="1" max="6" step="1" inputmode="numeric" value="3">
+          </label>
+          <output id="lookupResult" for="lookupMarks lookupCredits">75 marks · B+ · 3.30 / 4.00</output>
+        </div>
+        <p id="lookupMath">74.5 rounds up to 75. 3.30 × 3 = 9.90 weighted points.</p>
+        <p id="lookupNext" aria-live="polite">The next grade is A- at 80 rounded marks. That adds 1.20 weighted points for this subject.</p>
+        <p>For a full semester, divide the sum of weighted points by the total credit hours. <a href="#gpa">Return to the semester calculator</a>.</p>
+      </section>
+      <h2 id="pu-help">How to calculate GPA and CGPA at Punjab University</h2>
+      <p>This free calculator uses a 4.00 scale for University of the Punjab, Gujranwala Campus (PUGC). Your semester GPA and overall CGPA update as you enter marks.</p>
+      <div class="intro-grid">
+        <div>
+          <h3>Calculate your semester GPA</h3>
+          <p>Select a semester and enter each subject’s credit hours and marks out of 100 or letter grade. Your GPA updates as you type. Check the <a href="pu-grading-scale.html#scale">PU grading scale</a> to see how marks convert to grade points.</p>
+        </div>
+        <div>
+          <h3>Combine semesters into CGPA</h3>
+          <p>Enter each semester separately or use Quick CGPA if you already have your totals. A 3.00 GPA over 18 credits and a 3.50 GPA over 12 credits give a <strong>3.20 CGPA</strong> because the first semester carries more weight.</p>
+        </div>
+      </div>
+    <aside class="public-ad" aria-label="Advertisements">
+      <span>Advertisements</span>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4933513982054789" crossorigin="anonymous"></script>
+    <ins class="adsbygoogle"
+         style="display: block"
+         data-ad-client="ca-pub-4933513982054789"
+         data-ad-slot="8039609133"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+    </aside>
+      <nav aria-label="Calculator resources">
+        <a href="pu-grading-scale.html">GPA and CGPA formulas</a>
+        <a href="pu-grading-scale.html#semester-example">15-credit semester example</a>
+        <a href="target-cgpa-calculator.html">Target CGPA calculator</a>
+        <a href="privacy.html">Privacy and advertising</a>
+      </nav>
+      <h3>Still waiting for a subject result?</h3>
+      <p>Leave its marks blank to see your GPA for completed subjects. Entering zero counts the subject as an F and includes its credit hours. For a 3-credit A and a pending 1-credit lab, your provisional GPA is 4.00. Entering zero for the lab would lower it to 3.00.</p>
+      <p class="intro-note">NimraDev built this independent calculator for estimates. Refer to your university transcript for official results.</p>
+      <noscript>Enable JavaScript to use the calculator, or follow the worked examples in the grading guide.</noscript>
+    </section>
+
 
       </section>
 
@@ -612,13 +570,6 @@
   <!-- PRINT TRANSCRIPT CONTAINER (Only visible when printing) -->
   <div class="print-transcript" id="printTranscript"></div>
 
-  <dialog id="importDialog" aria-labelledby="importTitle">
-    <h2 id="importTitle">Use your guest results?</h2>
-    <p>Copy the semesters saved on this device into your new account. The original stays on this device.</p>
-    <button type="button" class="btn-primary-full" id="importGuest">Copy my results</button>
-    <button type="button" id="skipImport">Start fresh</button>
-  </dialog>
-  <script defer src="app.js?v=9"></script>
-  <script defer src="accounts.js?v=8"></script>
+  <script defer src="app.js?v=10"></script>
 </body>
 </html>

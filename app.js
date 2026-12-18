@@ -29,7 +29,7 @@ const GRADE_TO_GP_MAP = {
   'F':  { gp: 0.00, defaultMarks: 0,  css: 'badge-f' }
 };
 
-const STORAGE_KEY = 'GPA_CGPA_MOBILE_V1';
+const STORAGE_KEY = 'PU_PUBLIC_TAB_V1';
 const TOTAL_SEMESTERS = 8;
 const DEFAULT_COURSES_PER_SEM = 4;
 
@@ -117,7 +117,11 @@ function restoreRecord(parsed) {
 
 function saveStateToStorage() {
   const record = { activeTab: appState.activeTab, semesters: appState.semesters };
-  window.saveAccountRecord?.(record);
+  try {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+  } catch {
+    document.getElementById('storageNote').textContent = 'Storage is unavailable. Print or save a PDF before refreshing or closing this page.';
+  }
 }
 
 function showToast(message) {
@@ -1074,7 +1078,13 @@ function initGradeLookup() {
 
 function initApp() {
   initGradeLookup();
-  resetStateToDefaults();
+  try {
+    const record = sessionStorage.getItem(STORAGE_KEY);
+    if (record) restoreRecord(JSON.parse(record));
+    else resetStateToDefaults();
+  } catch {
+    resetStateToDefaults();
+  }
   renderActiveSemesterSubjects();
   updateAllCalculations();
   attachEventListeners();

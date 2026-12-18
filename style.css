@@ -110,29 +110,6 @@ body {
 .nav-item:hover, .nav-item.active { color: #1456a1; }
 .nav-item.active { border-color: #1456a1; font-weight: 800; }
 .app-body { max-width: var(--content-width); margin: auto; width: calc(100% - 48px); }
-.welcome-stage {
-  min-height: 100dvh;
-  padding: 32px 20px;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at top left, #dceaf8, transparent 65%), #f3f6fa;
-}
-.welcome-card {
-  width: min(100%, 940px);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-radius: 24px;
-  overflow: hidden;
-  background: white;
-  box-shadow: 0 20px 65px #08284d1c;
-}
-.welcome-campus {
-  background: linear-gradient(#0b284f 40%, transparent 76%), #0b284f url("campus.jpg") center bottom / 100% auto no-repeat;
-  padding: 46px 40px;
-  color: white;
-}
-.welcome-brand { display: flex; align-items: center; gap: 14px; font: bold 22px Georgia, serif; }
-.welcome-brand img { flex: none; object-fit: contain; background: white; border-radius: 12px; padding: 4px; }
 .grading-guide .guide-brand {
   display: inline-flex;
   align-items: center;
@@ -143,64 +120,12 @@ body {
   text-decoration: none;
 }
 .guide-brand img { object-fit: contain; background: white; border-radius: 10px; padding: 3px; }
-.welcome-campus h1 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; letter-spacing: -.04em; margin: 39px 0 14px; max-width: 340px; }
-.welcome-campus p { color: #dae9fa; font-size: 16px; max-width: 290px; }
-.study-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.study-links a {
-  background: #123b66;
-  border: 1px solid #7799bc;
-  border-radius: 8px;
-  padding: 9px 10px;
-  font-size: 13px;
-  font-weight: 600;
-  color: white;
-  text-decoration: none;
-}
-.study-links a:hover, .study-links a:focus-visible { background: white; color: #123b66; }
-.welcome-panel { align-self: center; padding: 48px clamp(30px, 4vw, 54px); }
-#accountForm, #importDialog, #loadProblem { font-size: 14px; color: var(--brand-navy); }
-.auth-switch { display: flex; padding: 4px; background: var(--bg-muted); border-radius: 12px; margin-bottom: 30px; }
-#welcome button:not(.btn-primary-full), #skipImport, #retrySync {
-  border: none; background: transparent; cursor: pointer; font: inherit; font-weight: 700;
-  color: #245785; padding: 11px; border-radius: 9px;
-}
-.auth-switch button { flex: 1; }
-#welcome .auth-switch button[aria-pressed="true"] { background: white; box-shadow: 0 1px 5px #08284d20; color: var(--brand-navy); }
-#accountTitle { font-size: 26px; letter-spacing: -.035em; }
-#accountMessage, #importDialog p { margin: 6px 0 20px; color: var(--text-secondary); overflow-wrap: anywhere; }
-#accountForm label { gap: 7px; margin: 16px 0; font-weight: 700; }
-#accountForm input { font-weight: 500; background: white; height: 48px; }
-#accountForm label[for="accountPassword"] { margin-bottom: 7px; }
-.password-field { position: relative; margin-bottom: 16px; }
-#accountForm #accountPassword { padding-right: 72px; }
-#togglePassword { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); }
-#authFeedback { padding: 10px 12px; margin-bottom: 8px; background: #fff2f1; color: #962520; border-radius: 9px; }
-#authFeedback.notice { background: #e6f6f1; color: #12614c; }
-#welcome .btn-primary-full { margin-top: 8px; background: #104b87; }
-#welcome .btn-primary-full:hover { background: var(--brand-navy); }
-#welcome button:disabled { opacity: .55; cursor: wait; }
-#guestEntry, #leaveAccount, #skipImport { width: 100%; margin-top: 10px; }
-#welcome #guestEntry { background: var(--bg-muted); }
-#guestHint { font-size: 12px; line-height: 1.5; margin: 8px 0 14px; color: var(--text-secondary); }
-#importDialog { width: min(92%, 410px); margin: auto; padding: 24px; border: none; border-radius: 18px; }
-#importDialog::backdrop { background: #05193099; }
-#syncIssue:not([hidden]) { margin-top: 12px; color: var(--brand-crimson); font-size: 14px; }
-#signOut[hidden] { display: none; }
+.storage-note { color: var(--text-secondary); font-size: 13px; line-height: 1.5; margin: 0 0 14px; }
 @media(max-width: 720px) {
-  .welcome-stage { padding: 14px; }
-  .welcome-card { max-width: 450px; grid-template-columns: 1fr; border-radius: 18px; }
-  .welcome-campus { padding: 22px; background: linear-gradient(90deg,#0b284f 28%,#0b284f90), #0b284f url("campus.jpg") right bottom / auto 100% no-repeat; }
-  .welcome-brand { font-size: 17px; gap: 10px; }
-  .welcome-brand img { width: 52px; height: 54px; }
-  .welcome-campus h1 { font-size: 22px; margin: 16px 0 0; }
-  .welcome-campus p { display: none; }
-  .welcome-panel { padding: 24px 20px 16px; }
-  .auth-switch { margin-bottom: 18px; }
-  #accountTitle { font-size: 22px; }
   .page-heading { flex-wrap: wrap; }
 }
 .page-heading { justify-content: space-between; margin: 30px 0 20px; }
-.page-heading h2 { color: var(--brand-navy); font-size: clamp(22px, 3vw, 30px); letter-spacing: -.04em; }
+.page-heading h1 { color: var(--brand-navy); font-size: clamp(22px, 3vw, 30px); letter-spacing: -.04em; }
 .icon-btn {
   border: 1px solid #cedae7;
   border-radius: 9px;
@@ -1675,7 +1600,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   .nav-item { flex: 1; flex-direction: column; min-height: 62px; font-size: 11px; white-space: nowrap; }
   .nav-item i { font-size: 17px; }
   .page-heading { margin: 18px 0 14px; }
-  .page-heading h2 { font-size: clamp(16px, 4.95vw, 23px); }
+  .page-heading h1 { font-size: clamp(16px, 4.95vw, 23px); }
   .icon-btn { height: 36px; padding: 0 10px; }
   .icon-btn span { display: none; }
   .topbar-actions { gap: 6px; }
@@ -1732,7 +1657,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   }
 }
 
-.public-intro { max-width: 940px; width: calc(100% - 40px); margin: auto; padding: 38px 0 44px; color: var(--brand-navy); }
+.public-intro { max-width: 940px; width: 100%; margin: auto; padding: 38px 0 44px; color: var(--brand-navy); }
 .public-intro h2 { font-size: clamp(21px, 3vw, 28px); letter-spacing: -.03em; }
 .public-intro p { margin-top: 10px; font-size: 15px; line-height: 1.75; color: var(--text-secondary); }
 .intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 24px 40px; margin: 26px auto; }
@@ -1740,7 +1665,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .public-intro a { color: #154e89; font-weight: 700; text-underline-offset: 3px; }
 .public-intro nav { display: flex; gap: 12px 26px; flex-wrap: wrap; padding: 20px 0; font-size: 14px; border-top: 1px solid var(--border-color); }
 .public-intro .intro-note { font-size: 13px; }
-#marks-to-grade { background: white; border: 1px solid var(--border-color); padding: clamp(18px, 4vw, 32px); border-radius: 18px; margin-bottom: 36px; scroll-margin-top: 20px; }
+#marks-to-grade { background: white; border: 1px solid var(--border-color); padding: clamp(18px, 4vw, 32px); border-radius: 18px; margin-bottom: 36px; scroll-margin-top: 96px; }
 .lookup-grid { display: grid; grid-template-columns: 1fr 1fr 2fr; align-items: end; gap: 14px; margin: 20px 0 12px; }
 .lookup-grid label { min-width: 0; font-weight: 700; font-size: 14px; }
 #lookupResult { border-radius: 11px; background: var(--brand-navy); color: white; padding: 12px; text-align: center; font-weight: 700; }
