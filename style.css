@@ -201,6 +201,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   color: var(--text-secondary);
 }
 .public-ad > span { display: block; margin-bottom: 10px; }
+.public-ad:not(:has(ins[data-ad-status="filled"])) > span { display: none; }
 .public-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
 @media print { .public-ad { display: none; } }
 
