@@ -36,12 +36,10 @@
   <meta name="twitter:image:alt" content="University of the Punjab emblem">
 
   <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/campus.jpg" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
 
   <!-- Calculator and site identity -->
@@ -163,8 +161,7 @@
            TAB 1: GPA CALCULATOR (Default Home Screen)
            ============================================================== -->
       <section class="app-view active" id="viewCalculator" role="tabpanel" aria-labelledby="navCalculator">
-        <p class="storage-note">Enter marks or grades and credit hours to see your semester GPA and overall CGPA. Use the <a href="pu-grading-scale.html#scale">PU grading scale</a> to check a grade or <a href="target-cgpa-calculator.html">plan your target CGPA</a>.</p>
-        <p class="storage-note" data-nosnippet id="storageNote">Semester entries stay in this tab. Print or save a PDF before closing it. On a shared device, use Reset all when finished.</p>
+        <p class="calc-lead">Enter marks or grades and credit hours to see your semester GPA and overall CGPA update as you type.</p>
 
         <!-- Unified Live Score Card -->
         <div class="score-hero-card" id="scoreHeroCard">
@@ -217,6 +214,11 @@
           </div>
         </div>
 
+        <nav class="study-tools" aria-label="GPA planning tools">
+          <a href="pu-grading-scale.html#scale">Grading scale</a>
+          <a href="required-grade-calculator.html">Grade needed</a>
+          <a href="target-cgpa-calculator.html">Target CGPA</a>
+        </nav>
         <!-- Horizontal Semester Pill Strip -->
         <div class="sem-strip-wrapper">
           <div class="sem-strip" id="semesterPills" role="tablist" aria-label="Select Semester">
@@ -250,6 +252,7 @@
         </div>
 
 
+        <p class="storage-note" data-nosnippet id="storageNote">Your entries stay in this tab. Save a PDF before closing it. On a shared device, use Reset all when finished.</p>
     <section class="public-intro" aria-labelledby="pu-help">
       <section id="marks-to-grade" aria-labelledby="lookup-title">
         <h2 id="lookup-title">Punjab University marks to grade calculator</h2>
@@ -302,6 +305,7 @@
       <p><strong>GPA = (3 × 3.70 + 1 × 3.30) ÷ 4 = 3.60</strong>. Averaging the two grade points equally would give 3.50 and overstate the lab’s weight.</p>
       <p>For two separate grades, enter the course and lab on separate rows. If your transcript lists one combined grade, enter it once with the combined credits.</p>
       <h3>Still waiting for a subject result?</h3>
+      <p>With one grade left, use the <a href="required-grade-calculator.html">required grade calculator</a> to find the lowest grade that reaches your semester goal.</p>
       <p>Leave its marks blank to see your GPA for completed subjects. Entering zero counts the subject as an F and includes its credit hours. For a 3-credit A and a pending 1-credit lab, your provisional GPA is 4.00. Entering zero for the lab would lower it to 3.00.</p>
       <p class="intro-note">NimraDev built this independent calculator for estimates. Refer to your university transcript for official results.</p>
       <noscript>Enable JavaScript to use the calculator, or follow the worked examples in the grading guide.</noscript>
@@ -575,6 +579,7 @@
   <!-- PRINT TRANSCRIPT CONTAINER (Only visible when printing) -->
   <div class="print-transcript" id="printTranscript"></div>
 
-  <script defer src="app.js?v=10"></script>
+  <script defer src="grade-scale.js"></script>
+  <script defer src="app.js?v=12"></script>
 </body>
 </html>

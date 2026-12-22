@@ -25,7 +25,7 @@
 
   --text-primary: #0b2239;
   --text-secondary: #435b74;
-  --text-muted: #70879e;
+  --text-muted: #506881;
 
   --grade-a-bg: #d1fae5;
   --grade-a-text: #065f46;
@@ -55,7 +55,7 @@ html, body {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg-app);
   color: var(--text-primary);
   line-height: 1.45;
@@ -1673,4 +1673,32 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 @media (max-width: 700px) {
   .lookup-grid { grid-template-columns: 1fr 1fr; }
   #lookupResult { grid-column: 1 / -1; }
+}
+
+/* Calculator navigation and semester selector */
+.calc-lead { color: var(--text-secondary); font-size: 15px; line-height: 1.55; margin: -8px 0 18px; }
+.study-tools { display:flex; gap: 20px; align-items:center; margin:16px 0; }
+.study-tools a { display:flex; align-items:center; gap:7px; font-size:14px; font-weight:650; text-decoration:none; padding-block:6px; }
+.study-tools a::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:2px 2px 0 0; transform:rotate(45deg); }
+.study-tools a:hover { text-decoration:underline; }
+.study-next { margin-block:18px; }
+.storage-note { margin:18px 0 0; }
+.score-big-num, .subject-result-box { font-variant-numeric: tabular-nums; }
+:focus-visible { outline:3px solid #2780c7; outline-offset:3px; }
+.sem-strip { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); padding:4px; overflow:visible; }
+.sem-pill-btn { flex-direction:column; height:52px; gap:1px; padding:0; }
+.sem-pill-btn:focus-visible { outline-offset:1px; }
+@media(max-width:799px){
+  .calc-lead { font-size:14px; margin:0 0 14px; }
+  .study-tools { margin:10px 0 6px; justify-content:space-between; gap:4px; }
+  .study-tools a { font-size:clamp(11px,3.3vw,14px); gap:4px; min-height:36px; }
+  .study-tools a::after { width:5px; height:5px; }
+  .sem-strip-wrapper { margin:0 0 15px; }
+  .sem-strip { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:2px; }
+  .sem-pill-btn { height:44px; border-radius:9px; font-size:13px; }
+  .sem-pill-gpa { padding:0 5px; font-size:11px; }
+  .section-toolbar .text-btn-danger { min-height:32px; }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
 }
