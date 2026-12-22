@@ -22,13 +22,11 @@ async function test(){
     const page=await browser.newPage();
     const errors=[];
     page.on('pageerror',err=>errors.push(err.message));
-    let widthForIcons = true;
-    await page.route('**/*',r=>r.request().url().startsWith(origin)||r.request().url().startsWith('https://cdnjs.cloudflare.com/') && widthForIcons ? r.continue():r.abort());
+    await page.route('**/*',r=>r.request().url().startsWith(origin) ? r.continue():r.abort());
     page.setDefaultTimeout(6500);
     const urls=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
     const titles=new Set(),descs=new Set();
     for(const width of [390,1366,320]){
-      widthForIcons = width !== 320;
       await page.setViewportSize({width,height:850});
       for(const url of urls){
         const response=await page.goto(url.replace(site,origin));
@@ -49,6 +47,7 @@ async function test(){
       await page.goto(origin);
       if(fs.existsSync('.seo-audit'))await page.screenshot({path:'.seo-audit/home'+width+'.jpg',quality:75});
       assert.equal(await page.locator('.sem-pill-btn').count(),8);
+      assert(await page.locator('#btnPrintReport i').evaluate(el=>getComputedStyle(el).maskImage.startsWith('url(')));
       assert(await page.locator('[data-sem="8"]').evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
       const score=async(gpa,cgpa)=>{
         assert.equal(await page.innerText('#heroSemGPA'),gpa);
