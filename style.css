@@ -1685,7 +1685,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .storage-note { margin:18px 0 0; }
 .score-big-num, .subject-result-box { font-variant-numeric: tabular-nums; }
 :focus-visible { outline:3px solid #2780c7; outline-offset:3px; }
-.sem-strip { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); padding:4px; overflow:visible; }
+.sem-strip { min-height:60px; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); padding:4px; overflow:visible; }
 .sem-pill-btn { flex-direction:column; height:52px; gap:1px; padding:0; }
 .sem-pill-btn:focus-visible { outline-offset:1px; }
 @media(max-width:799px){
@@ -1694,7 +1694,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   .study-tools a { font-size:clamp(11px,3.3vw,14px); gap:4px; min-height:36px; }
   .study-tools a::after { width:5px; height:5px; }
   .sem-strip-wrapper { margin:0 0 15px; }
-  .sem-strip { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:2px; }
+  .sem-strip { min-height:98px; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:2px; }
   .sem-pill-btn { height:44px; border-radius:9px; font-size:13px; }
   .sem-pill-gpa { padding:0 5px; font-size:11px; }
   .section-toolbar .text-btn-danger { min-height:32px; }
