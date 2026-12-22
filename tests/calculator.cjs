@@ -24,6 +24,7 @@ async function test(){
     page.on('pageerror',err=>errors.push(err.message));
     await page.route('**/*',r=>r.request().url().startsWith(origin) ? r.continue():r.abort());
     page.setDefaultTimeout(6500);
+    if (process.env.LIVE) page.setDefaultNavigationTimeout(30000);
     const urls=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
     const titles=new Set(),descs=new Set();
     for(const width of [390,1366,320]){
