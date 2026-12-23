@@ -20,6 +20,7 @@ async function test(){
   const browser = await chromium.launch({channel:'chrome',headless:true});
   try {
     const page=await browser.newPage();
+    await page.addInitScript(() => { window.print = () => {}; });
     const errors=[];
     page.on('pageerror',err=>errors.push(err.message));
     await page.route('**/*',r=>r.request().url().startsWith(origin) ? r.continue():r.abort());
@@ -36,6 +37,14 @@ async function test(){
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);
         assert(!/noindex/i.test(response.headers()['x-robots-tag']||''));
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),url+' overflow '+width);
+        const ads = page.locator('ins.adsbygoogle');
+        const monetized = [site,site+'pu-grading-scale.html',site+'target-cgpa-calculator.html'].includes(url);
+        assert.equal(await ads.count(),monetized ? 1 : 0, url);
+        if (monetized) {
+          assert.equal(await page.locator('aside.public-ad a,aside.public-ad button,aside.public-ad input').count(),0);
+          assert.equal(await page.locator('aside.public-ad > span').textContent(),'Advertisements');
+        }
+        if (url!==site+'method.html') assert(await page.locator('a[href="method.html"]').count()>0);
         if(width===390){
           titles.add(await page.title());
           descs.add(await page.locator('meta[name=description]').getAttribute('content'));
@@ -58,11 +67,40 @@ async function test(){
       await page.locator('.select-credits').nth(1).selectOption('1');
       await page.locator('.input-marks').nth(1).fill('74.5');
       await score('3.60','3.60');
+      await page.selectOption('#compare-grade','A');
+      assert.match(await page.innerText('#compare-result'),/GPA 3.60 → 3.83/);
+      await page.selectOption('#compare-course','1-2');
+      assert.match(await page.innerText('#compare-result'),/3.77/);
+      await score('3.60','3.60');
       await page.click('[data-sem="2"]');
       await page.locator('.input-marks').first().fill('85');
       await score('4.00','3.77');
+      await page.selectOption('#compare-grade','B');
+      assert.match(await page.innerText('#compare-result'),/CGPA 3.77 → 3.34/);
+      await page.click('#navSemesters');
+      await page.locator('label[title="Include Semester 2 in CGPA"] .toggle-slider').click();
+      await page.click('#navCalculator');
+      assert.match(await page.innerText('#compare-math'),/excluded/);
+      await score('4.00','3.60');
+      await page.click('#navSemesters');
+      await page.locator('label[title="Include Semester 2 in CGPA"] .toggle-slider').click();
+      await page.click('#navCalculator');
       await page.reload();
       await score('4.00','3.77');
+      await page.click('#btnResetAll');
+      await page.click('#btnConfirmAccept');
+      await score('0.00','0.00');
+      await page.locator('.btn-mode-pill').first().click();
+      await page.locator('.select-grade').first().selectOption('A');
+      assert.equal(await page.innerText('#heroSemOPM'),'OPM —');
+      await score('4.00','4.00');
+      await page.selectOption('#compare-grade','F');
+      await page.click('#btnPrintReport');
+      const print = page.locator('#printTranscript');
+      assert.match(await print.textContent(),/UNOFFICIAL GPA ESTIMATE/);
+      assert.match(await print.textContent(),/CGPA: 4.00/);
+      assert.equal(await print.locator('tbody tr td').nth(2).textContent(),'—');
+      console.log('PASS ad placement, preview, exclusions and unofficial grade-only report');
       await page.click('#btnResetAll');
       await page.click('#btnConfirmAccept');
       await score('0.00','0.00');

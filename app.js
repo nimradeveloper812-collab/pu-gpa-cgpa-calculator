@@ -6,16 +6,16 @@
 // GRADE_SCALE is shared with the required grade calculator.
 
 const GRADE_TO_GP_MAP = {
-  'A':  { gp: 4.00, defaultMarks: 85, css: 'badge-a' },
-  'A-': { gp: 3.70, defaultMarks: 80, css: 'badge-a' },
-  'B+': { gp: 3.30, defaultMarks: 75, css: 'badge-b' },
-  'B':  { gp: 3.00, defaultMarks: 70, css: 'badge-b' },
-  'B-': { gp: 2.70, defaultMarks: 65, css: 'badge-b' },
-  'C+': { gp: 2.30, defaultMarks: 61, css: 'badge-c' },
-  'C':  { gp: 2.00, defaultMarks: 58, css: 'badge-c' },
-  'C-': { gp: 1.70, defaultMarks: 55, css: 'badge-c' },
-  'D':  { gp: 1.00, defaultMarks: 50, css: 'badge-d' },
-  'F':  { gp: 0.00, defaultMarks: 0,  css: 'badge-f' }
+  'A':  { gp: 4.00, css: 'badge-a' },
+  'A-': { gp: 3.70, css: 'badge-a' },
+  'B+': { gp: 3.30, css: 'badge-b' },
+  'B':  { gp: 3.00, css: 'badge-b' },
+  'B-': { gp: 2.70, css: 'badge-b' },
+  'C+': { gp: 2.30, css: 'badge-c' },
+  'C':  { gp: 2.00, css: 'badge-c' },
+  'C-': { gp: 1.70, css: 'badge-c' },
+  'D':  { gp: 1.00, css: 'badge-d' },
+  'F':  { gp: 0.00,  css: 'badge-f' }
 };
 
 const STORAGE_KEY = 'PU_PUBLIC_TAB_V1';
@@ -68,6 +68,7 @@ function createDefaultSemester(semNum) {
 }
 
 function resetStateToDefaults() {
+  document.getElementById('compare-grade').value = '';
   appState.activeTab = 1;
   appState.semesters = [];
   for (let s = 1; s <= TOTAL_SEMESTERS; s++) {
@@ -183,7 +184,7 @@ function getCourseEvaluation(course) {
     grade: course.grade,
     gp: gradeInfo.gp,
     css: gradeInfo.css,
-    effectiveMarks: gradeInfo.defaultMarks,
+    effectiveMarks: null,
     roundedFrom: null,
     isOverMax: false
   };
@@ -215,7 +216,7 @@ function calculateSemesterStats(semester) {
     totalWeightedGP,
     totalWeightedMarks,
     gpa: totalCredits > 0 ? totalWeightedGP / totalCredits : 0,
-    opm: totalCredits > 0 ? totalWeightedMarks / totalCredits : 0,
+    opm: semester.courses.some(c => c.mode === 'grade') ? null : totalCredits > 0 ? totalWeightedMarks / totalCredits : 0,
     evaluatedCourses,
     fCount,
     dCount
@@ -229,33 +230,33 @@ function getAcademicStanding(semNumber, scoreForCheck, totalCreditsEvaluated, pr
 
   if (semNumber === 1) {
     if (scoreForCheck >= 2.00) {
-      return { status: 'promoted', badgeText: 'Promoted (Good Standing)', badgeClass: 'status-promoted' };
+      return { status: 'promoted', badgeText: 'At or above 2.00', badgeClass: 'status-promoted' };
     }
     if (scoreForCheck >= 1.50) {
-      return { status: 'probation', badgeText: '1st Probation (1.50–1.99)', badgeClass: 'status-probation' };
+      return { status: 'probation', badgeText: 'GPA 1.50–1.99', badgeClass: 'status-probation' };
     }
-    return { status: 'dropped', badgeText: 'Dropped (< 1.50 GPA)', badgeClass: 'status-drop' };
+    return { status: 'dropped', badgeText: 'GPA below 1.50', badgeClass: 'status-drop' };
   }
 
   if (scoreForCheck >= 2.00) {
     return {
       status: 'promoted',
-      badgeText: semNumber === 8 ? 'Degree Eligible (≥ 2.00)' : 'Promoted (Good Standing)',
+      badgeText: semNumber === 8 ? 'CGPA ≥ 2.00' : 'At or above 2.00',
       badgeClass: 'status-promoted'
     };
   }
   if (scoreForCheck >= 1.70) {
     const probNum = probationsBefore + 1;
     if (probNum > 2) {
-      return { status: 'dropped', badgeText: 'Dropped (>2 Probations)', badgeClass: 'status-drop' };
+      return { status: 'dropped', badgeText: 'Check probation limit', badgeClass: 'status-drop' };
     }
     return {
       status: 'probation',
-      badgeText: probNum === 2 ? '2nd Probation (Last)' : '1st Probation (1.70–1.99)',
+      badgeText: probNum === 2 ? 'Below 2.00 again' : 'CGPA 1.70–1.99',
       badgeClass: 'status-probation'
     };
   }
-  return { status: 'dropped', badgeText: 'Dropped (< 1.70 CGPA)', badgeClass: 'status-drop' };
+  return { status: 'dropped', badgeText: 'CGPA below 1.70', badgeClass: 'status-drop' };
 }
 
 function computeAllMetrics() {
@@ -293,7 +294,7 @@ function computeAllMetrics() {
   });
 
   const finalCGPA = overallCredits > 0 ? overallWeightedGP / overallCredits : 0;
-  const finalOPM = overallCredits > 0 ? overallWeightedMarks / overallCredits : 0;
+  const finalOPM = perSem.some(row => row.sem.included && row.stats.opm === null) ? null : overallCredits > 0 ? overallWeightedMarks / overallCredits : 0;
   const overallStanding = getAcademicStanding(
     highestIncludedSem === 1 && activeSemesterCount === 1 ? 1 : Math.max(2, highestIncludedSem),
     finalCGPA,
@@ -422,6 +423,7 @@ function renderActiveSemesterSubjects() {
     nameInput.value = course.code || '';
     nameInput.addEventListener('input', e => {
       course.code = e.target.value;
+      renderComparison();
       saveStateToStorage();
     });
 
@@ -469,6 +471,7 @@ function renderActiveSemesterSubjects() {
         return;
       }
       sem.courses.splice(courseIdx, 1);
+      document.getElementById('compare-grade').value = '';
       saveStateToStorage();
       renderActiveSemesterSubjects();
       updateAllCalculations();
@@ -532,7 +535,7 @@ function renderSemestersOverview(metrics) {
   const listEl = document.getElementById('semestersOverviewList');
 
   if (ovCGPA) ovCGPA.textContent = metrics.finalCGPA.toFixed(2);
-  if (ovOPM) ovOPM.textContent = `${metrics.finalOPM.toFixed(1)}%`;
+  if (ovOPM) ovOPM.textContent = metrics.finalOPM === null ? "—" : `${metrics.finalOPM.toFixed(1)}%`;
   if (ovCredits) ovCredits.textContent = `${metrics.overallCredits} CH`;
   if (ovStandingText) ovStandingText.textContent = metrics.overallStanding.badgeText;
 
@@ -554,7 +557,7 @@ function renderSemestersOverview(metrics) {
         </div>
         <div class="sem-ov-meta">
           ${hasMarks
-            ? `${stats.evaluatedCourses} subject${stats.evaluatedCourses === 1 ? '' : 's'} · ${stats.totalCredits} CH · ${stats.opm.toFixed(1)}% OPM${!sem.included ? ' (Excluded)' : ''}`
+            ? `${stats.evaluatedCourses} subject${stats.evaluatedCourses === 1 ? '' : 's'} · ${stats.totalCredits} CH · ${stats.opm === null ? "OPM unavailable" : stats.opm.toFixed(1) + "% OPM"}${!sem.included ? ' (Excluded)' : ''}`
             : 'Tap to add marks'}
         </div>
       </div>
@@ -610,7 +613,7 @@ function updateAllCalculations() {
   if (heroSemTitle) heroSemTitle.textContent = `Semester ${appState.activeTab} GPA`;
   if (heroSemGPA) heroSemGPA.textContent = activeStats.evaluatedCourses > 0 ? activeStats.gpa.toFixed(2) : '0.00';
   if (heroSemCredits) heroSemCredits.textContent = `${activeStats.totalCredits} CH`;
-  if (heroSemOPM) heroSemOPM.textContent = activeStats.evaluatedCourses > 0 ? `${activeStats.opm.toFixed(1)}%` : '0.0%';
+  if (heroSemOPM) heroSemOPM.textContent = activeStats.opm === null ? "OPM —" : activeStats.evaluatedCourses > 0 ? `${activeStats.opm.toFixed(1)}%` : '0.0%';
 
   if (displayCGPA) displayCGPA.textContent = metrics.finalCGPA.toFixed(2);
   if (activeSemCountEl) {
@@ -653,6 +656,7 @@ function updateAllCalculations() {
     if (tCreds) tCreds.value = metrics.overallCredits > 0 ? String(metrics.overallCredits) : '';
   }
 
+  renderComparison(metrics);
   renderSemesterPills(metrics);
   renderSemestersOverview(metrics);
 }
@@ -775,10 +779,10 @@ function calculateQuickCGPA(silent = false) {
     standingEl.textContent = 'Good Standing';
   } else if (newCGPA >= 1.7) {
     standingEl.className = 'pill-badge pill-warning';
-    standingEl.textContent = 'Probation';
+    standingEl.textContent = 'Below 2.00';
   } else {
     standingEl.className = 'pill-badge pill-danger';
-    standingEl.textContent = 'Dropped (<1.70)';
+    standingEl.textContent = 'Below 1.70';
   }
 }
 
@@ -856,7 +860,7 @@ function prepareAndTriggerPrint() {
         <tr>
           <td style="border:1px solid #cbd5e1;padding:8px 12px;text-align:left;">${name}</td>
           <td style="border:1px solid #cbd5e1;padding:8px 12px;text-align:center;">${ev.credits}</td>
-          <td style="border:1px solid #cbd5e1;padding:8px 12px;text-align:center;">${ev.effectiveMarks}</td>
+          <td style="border:1px solid #cbd5e1;padding:8px 12px;text-align:center;">${ev.effectiveMarks ?? "—"}</td>
           <td style="border:1px solid #cbd5e1;padding:8px 12px;text-align:center;font-weight:700;">${ev.grade}</td>
           <td style="border:1px solid #cbd5e1;padding:8px 12px;text-align:center;">${ev.gp.toFixed(2)}</td>
           <td style="border:1px solid #cbd5e1;padding:8px 12px;text-align:center;">${wgp}</td>
@@ -895,10 +899,9 @@ function prepareAndTriggerPrint() {
   container.innerHTML = `
     <div style="font-family:Arial,sans-serif;padding:24px;max-width:850px;margin:0 auto;color:#0f172a;">
       <div style="display:flex;align-items:center;justify-content:center;gap:14px;border-bottom:2.5px solid #08284d;padding-bottom:12px;margin-bottom:20px;">
-        <img src="pu_logo.png" alt="University of the Punjab" style="width:52px;height:52px;object-fit:contain;">
         <div style="text-align:left;">
-          <div style="font-size:13pt;font-weight:800;color:#08284d;letter-spacing:0.03em;">UNIVERSITY OF THE PUNJAB</div>
-          <div style="font-size:10.5pt;font-weight:700;color:#0082ba;">Gujranwala Campus &middot; GPA &amp; CGPA Result Sheet</div>
+          <div style="font-size:13pt;font-weight:800;color:#08284d;letter-spacing:0.03em;">UNOFFICIAL GPA ESTIMATE</div>
+          <div style="font-size:10.5pt;font-weight:700;color:#0082ba;">NimraDev &middot; Based on student entries &middot; Not a university transcript</div>
         </div>
       </div>
       ${semHtml}
@@ -953,6 +956,7 @@ function attachEventListeners() {
       'Clear Semester',
       () => {
         const sem = appState.semesters[semNum - 1];
+        document.getElementById('compare-grade').value = '';
         sem.courses.forEach(c => {
           c.rawMarks = '';
           c.code = '';
@@ -1067,6 +1071,7 @@ function initGradeLookup() {
 
 function initApp() {
   initGradeLookup();
+  initComparison();
   try {
     const record = sessionStorage.getItem(STORAGE_KEY);
     if (record) restoreRecord(JSON.parse(record));
@@ -1090,3 +1095,51 @@ function initApp() {
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
+
+// Preview one course without writing the hypothetical grade into the student record.
+function initComparison() {
+  const subjects = document.getElementById('compare-course');
+  const grades = document.getElementById('compare-grade');
+  grades.add(new Option('Choose a grade', ''));
+  for (const row of GRADE_SCALE) {
+    grades.add(new Option(row.grade + ' (' + row.gp.toFixed(2) + ')', row.grade));
+  }
+  subjects.addEventListener('change', () => renderComparison());
+  grades.addEventListener('change', () => renderComparison());
+}
+
+function renderComparison(metrics = computeAllMetrics()) {
+  const { sem, stats, semNum } = metrics.perSem[appState.activeTab - 1];
+  const subjects = document.getElementById('compare-course');
+  const grades = document.getElementById('compare-grade');
+  const output = document.getElementById('compare-result');
+  const detail = document.getElementById('compare-math');
+  const selection = subjects.value;
+  const options = sem.courses.map((course, i) => {
+    const ev = getCourseEvaluation(course);
+    const name = course.code.trim() || 'Subject ' + (i + 1);
+    return new Option(name + ' · ' + ev.credits + ' CH · ' + (ev.hasValue ? ev.grade : 'pending'), semNum + '-' + i);
+  });
+  subjects.replaceChildren(...options);
+  if (options.some(option => option.value === selection)) subjects.value = selection;
+  else grades.value = '';
+  const next = GRADE_SCALE.find(row => row.grade === grades.value);
+  if (!next) {
+    output.textContent = 'Select a possible grade to preview semester ' + semNum + '.';
+    detail.textContent = 'Use a blank row for a pending result. Set its credit hours in the subject list above.';
+    return;
+  }
+  const current = getCourseEvaluation(sem.courses[subjects.selectedIndex]);
+  const change = current.credits * (next.gp - (current.hasValue ? current.gp : 0));
+  const added = current.hasValue ? 0 : current.credits;
+  const credits = stats.totalCredits + added;
+  const points = stats.totalWeightedGP + change;
+  const cgpaCredits = metrics.overallCredits + (sem.included ? added : 0);
+  const cgpaPoints = metrics.overallWeightedGP + (sem.included ? change : 0);
+  const display = (value, count) => count ? value.toFixed(2) : '—';
+  output.textContent = 'GPA ' + display(stats.gpa, stats.totalCredits) + ' → ' + (points / credits).toFixed(2)
+    + '  ·  CGPA ' + display(metrics.finalCGPA, metrics.overallCredits) + ' → ' + display(cgpaPoints / cgpaCredits, cgpaCredits);
+  detail.textContent = 'Semester ' + semNum + ' would have ' + points.toFixed(2) + ' weighted points over ' + credits + ' credits. '
+    + (sem.included ? 'Overall total would be ' + cgpaPoints.toFixed(2) + ' points over ' + cgpaCredits + ' credits.'
+      : 'This semester is excluded from your CGPA. Include it in Semesters to see its impact.');
+}

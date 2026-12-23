@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check Your PU GPA Against a Transcript | NimraDev</title>
+  <meta name="description" content="Reconcile a Punjab University GPA estimate with a transcript. Check lab credits, pending marks, repeats, rounding and the limits of grade-only entries.">
+  <link rel="canonical" href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/method.html">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+  <link rel="stylesheet" href="style.css?v=14">
+</head>
+<body>
+  <main class="grading-guide method-copy">
+    <header>
+      <a class="guide-brand" href="./"><img src="/favicon.png" width="58" height="60" alt="PU emblem">PU GPA Calculator by NimraDev</a>
+      <nav aria-label="Breadcrumb"><a href="./">Calculator</a> / About &amp; methodology</nav>
+      <h1>Why does my GPA differ from my transcript?</h1>
+      <p>Start with the credit total. If it differs, changing marks rarely fixes the problem. If it matches, compare each course’s weighted points before rounding the final GPA.</p>
+    </header>
+    <section class="app-card">
+      <h2>Find a missing lab credit</h2>
+      <p>Suppose your result lists a 3-credit lecture with a B, a 1-credit lab with an A and a 2-credit elective with a B+. Try these entries in the <a href="./">semester calculator</a>.</p>
+      <ol>
+        <li>The lecture contributes 3 × 3.00 = 9.00 points.</li>
+        <li>The lab contributes 1 × 4.00 = 4.00 points.</li>
+        <li>The elective contributes 2 × 3.30 = 6.60 points.</li>
+      </ol>
+      <p><strong>19.60 points ÷ 6 credits = 3.27 GPA</strong> to two decimal places. If you see 3.12 over 5 credits, the lab is missing. If you see 3.10 over 6 credits, you may have entered the lab as part of a 4-credit B lecture.</p>
+      <p>Use separate rows only when you have separate grades. For a combined course, use its single grade and total credits.</p>
+    </section>
+    <section class="app-card">
+      <h2>Check the inputs in this order</h2>
+      <ol>
+        <li><strong>Pending or failed?</strong> A blank mark leaves credits out. A zero adds attempted credits with no points. Check the result status before deciding which to use.</li>
+        <li><strong>Repeated course?</strong> This calculator counts both rows if you enter both. Check which attempt your department includes. If only one counts, omit the other row from the estimate. Keep the rest of that semester.</li>
+        <li><strong>Grade or marks?</strong> An A can represent 85 or 100. Both mean 4.00, but the marks percentage differs. Enter numerical marks for every graded subject to see OPM.</li>
+        <li><strong>Rounded semester GPAs?</strong> The main calculator adds course points before division. Quick CGPA uses the semester GPAs you supply, so rounded inputs can change the last decimal.</li>
+      </ol>
+    </section>
+    <section class="app-card">
+      <h2>Test a grade without changing your record</h2>
+      <p>In the example above, choose the lecture in “What if one grade changes?” and try B+. Its points rise from 9.00 to 9.90, making the new GPA 20.50 ÷ 6 = 3.42. The preview leaves your original 3.27 in the result sheet.</p>
+      <p>Use the <a href="required-grade-calculator.html">required grade calculator</a> when only one result is missing. Use the <a href="target-cgpa-calculator.html">target CGPA planner</a> when you have a whole semester ahead.</p>
+    </section>
+    <section class="app-card">
+      <h2>Who runs this calculator?</h2>
+      <p><a href="https://nimradev.site/">NimraDev</a> builds and maintains this independent tool for students at the University of the Punjab, Gujranwala Campus. It has no access to university records and cannot award credit, declare probation or certify a degree.</p>
+      <p>Our <a href="pu-grading-scale.html#scale">grade bands</a> follow Section 11 of the <a href="https://pu.edu.pk/puac/download/Semester_Rules.pdf#page=9">University of the Punjab semester rules</a>. Check the policy for your intake with your department, especially for retakes, transfers and exemptions.</p>
+      <p>To <a href="mailto:nimra.developer.8122005@gmail.com?subject=GPA%20calculation%20feedback">report a calculation issue</a>, send sample credits, a grade, the expected result and what you saw. Leave out names, roll numbers and transcripts.</p>
+    </section>
+    <footer><p><a href="./">Back to calculator</a> · <a href="privacy.html">Privacy and advertising</a></p></footer>
+  </main>
+</body>
+</html>
